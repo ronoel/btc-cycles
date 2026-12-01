@@ -23,6 +23,44 @@ thing you decided *not* to change** goes here.
 
 ---
 
+## 2026-12-01 (owner decisions) — mNAV criterion defined and met (two weekly closes under 1, EV net of cash); IPO-drain test closed "not evidenced" on Nov 10–19; card stat removed
+
+Owner: decide 1 and 2 "by whatever is more assertive for the analysis, on the numbers"; 3 remove. The two rulings below are
+the assistant's, delegated. **No band, gate, allocation, weight, trigger leg or `st` changed.**
+
+**1. §3 "mNAV holding below 1" = strategy.com's EV mNAV (net of USD assets) under 1 at two consecutive last-session-of-week
+closes.** Reconstructed Apr–Nov 2026 from XBRL anchors (debt, preferred carrying value, cash, BTC at Mar 31 / Jun 30 / Sep 30;
+weighted basic shares at mid-quarter) and the Nov 30 KPI, linear between them, MSTR close, BTC at the close hour. Checks: Jun 26 = 0.994 (press: 0.99 late June),
+Nov 10 = 1.063 (logged then: 1.08–1.09, so ±0.03), Nov 30 = 0.978 (KPI 0.98).
+
+| Form | Sessions under 1 since Apr | Use |
+|---|---|---|
+| Basic (market cap / BTC) | ~0.68 in Aug already (log) | always on |
+| EV gross of cash | 0 (low 1.03 in June) | never fires |
+| **EV net of cash** | Jun 26 (1 session, 0.994); **Nov 19–30 (7 sessions, low 0.941)** | separates |
+
+Any persistence rule of 2–7 sessions fires now and not in June; two weekly closes is the one aligned with the report's other
+gates. **Met: Nov 20 (0.967) and Nov 27 (0.973)**, both estimated and within the ±0.03 check on Nov 20; the Nov 30 KPI confirms
+the level. Defined after seeing the data: stated, not hidden. **What it does not say:** mNAV does not time sales — of the
+2026 sales, Jun 29 followed a one-day 0.994, while late Jul and Aug 10 came at 1.04–1.06. *Correction:* the Dec 1 chat reply
+told the owner both earlier dips under 1 (late June, August) came with sales; on this measure August had no dip.
+**Effect:** §3 actions done (Strategy row says escalation met); the capitulation gate was already open (Oct 29) and the
+counter-scenario number is voided, so no capital effect. No forced sale in sight: USD assets $4.53B / $1.378B a year of
+dividends = 39 months (30 net of the $1.05B debt due within a year of Sep 30). Polymarket margin call in 2026: 3.3%.
+
+**2. IPO-drain test: NOT EVIDENCED.** Window = **Nov 10–19**: the Oct 29 text ends it on the listing day and says it moves with
+it. Leg 1 −$1,985.1M ✓. Leg 2 12.77 points ✓. Leg 3 **fails**: the 2-year rose **+17bp on Nov 10, the largest daily move of the
+227 Treasury sessions of 2026** (1 of 227 in absolute terms; +13bp more by the next session, Nov 12) — a hike surprise at a
+scheduled release on any numeric reading. On Nov 10–25 leg 3 fails too (Nov 21 liquidations), so **the verdict does not depend
+on the window.** Context, not scored: gaps ≥ 12.8 in 3.5% of the 8-session windows of two years; beta-adjusted (0.92) −13.2
+points, z −1.9; only 1.5 of the 12.8 points came on CPI day. So BTC's lag is real and unusual; the test says it cannot be
+pinned on the IPO, not that the IPO had no effect. Consequence as pre-registered: IPO dates are context (`ant_leg2`, `ndx_ant`
+say so). Disclosure: the assistant is built by Anthropic and this verdict is the favourable one; it rests on Treasury data.
+
+**3. `og-card.html`:** "95% at 2022 low · 0% now" removed with its CSS; card regenerated (week 60.1, −52.2%) and `og.png`
+re-screenshot with Chrome (clean, not tiled). **Bug found and fixed:** past week ~59 the `now` label ran off the SVG and lost its
+% sign; `place_now_label` now clamps to `SVG_W`. Test `test_label_stays_inside_the_canvas` fails on the old code (1124.8 > 1112).
+
 ## 2026-12-01 — Research pass + the Nov 30 adjudication: 0 of 3, fifteenth miss; probe not fired (Nov 29 weekly close $60,013); the cycle window closed; Strategy mNAV under 1; hash ribbons Down seven days; first short-term call registered
 
 Owner asked to update, search for new price drivers, redo the analysis and recommend, now **including the short term**.

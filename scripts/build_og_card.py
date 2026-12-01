@@ -94,6 +94,7 @@ def hist_paths():
 # positions and takes the first that clears the captions and the C4 line.
 # Widths are estimates (0.55 em per glyph for the proportional fonts, 0.6 for mono) --
 # generous enough for a collision check, not for typesetting.
+SVG_W = 1112  # the card's <svg width>; a label past it is cut by the canvas
 CANDIDATES = [("middle", 0, -16), ("end", -12, -10), ("start", 12, -10),
               ("middle", 0, 32), ("start", 14, 6), ("end", -14, 6)]
 
@@ -136,14 +137,18 @@ def hits_line(box, pts, pad=3.0):
 
 
 def place_now_label(ex, ey, text, obstacles, pts):
-    """(x, y, anchor) of the first candidate clear of `obstacles` and the C4 line."""
-    for anchor, dx, dy in CANDIDATES:
-        box = text_box(ex + dx, ey + dy, anchor, text, 18)
+    """(x, y, anchor) of the first candidate clear of `obstacles` and the C4 line,
+    pushed left where it would run off the canvas."""
+    def fit(anchor, dx, dy):
+        over = text_box(ex + dx, ey + dy, anchor, text, 18)[2] - SVG_W
+        return ex + dx - max(0, over), ey + dy, anchor
+    for cand in CANDIDATES:
+        x, y, anchor = fit(*cand)
+        box = text_box(x, y, anchor, text, 18)
         if not any(overlaps(box, o) for o in obstacles) and not hits_line(box, pts):
-            return ex + dx, ey + dy, anchor
-    anchor, dx, dy = CANDIDATES[0]
+            return x, y, anchor
     print("  ! no clear spot for the now label; using the default", file=sys.stderr)
-    return ex + dx, ey + dy, anchor
+    return fit(*CANDIDATES[0])
 
 
 def main():

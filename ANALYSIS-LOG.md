@@ -23,6 +23,78 @@ thing you decided *not* to change** goes here.
 
 ---
 
+## 2026-12-01 — Research pass + the Nov 30 adjudication: 0 of 3, fifteenth miss; probe not fired (Nov 29 weekly close $60,013); the cycle window closed; Strategy mNAV under 1; hash ribbons Down seven days; first short-term call registered
+
+Owner asked to update, search for new price drivers, redo the analysis and recommend, now **including the short term**.
+**Research pass** (`an_asof`, `mac_h` → Dec 1; `ev_asof` left at Nov 10: the 2027 rows were not re-read) **and the fifteenth
+adjudication (run ~26 h late). No band, allocation, weight, threshold, trigger leg or `st` changed.** Reads Dec 1,
+02:29–02:50 UTC (Nov 30 evening in Brazil). Three sonnet subagents (macro, crypto, Strategy/Nov 30); press marked.
+Disclosure as before: the assistant is built by Anthropic.
+
+**Adjudication, Nov 30: 0 of 3, nothing deployed.** Leg 1 Nov 23–29 weekly close **$60,013.02** — miss. Leg 2 Nov 29 close
+**−0.1237% raw / −0.0157% adjusted** (Coinbase 59,938.80, Binance 60,013.02, USDT 0.99892) — miss; weekly-mean raw −0.124%
+miss, any-positive-raw 0 of 7 miss, adjusted-Sunday miss. Leg 3 `etf.d20` **−6.42** (Nov 29 19:06 build, `etf.d` Nov 27) — miss.
+**Probe gate: not fired** ($60,013.02 > $57,000). Next gate print: Dec 6 24:00 UTC, read Mon Dec 7. `CBP_LAST` → {−0.1237,
+Nov 29}, run 86 (test updated). 87 negative raw closes Sep 5–Nov 30 (Nov 30 −0.1229 raw / +0.0031 adjusted).
+
+**Tape (Binance closes):** Nov 26 60,577.18 · 27 59,923.10 · 28 59,373.34 · 29 60,013.02 · 30 **59,612.76** (low 57,873.00);
+~60.3K at the read. Eight lower weekly closes in a row. Cycle low $55,130 (Nov 21), lowest close 58,624.71 (Jun 30)
+unchanged. 200W 68,357. Daily RSI-14 28.0 (Nov 30), weekly ~35, ATR-14 $3,091, 20d realized vol 44%.
+
+**Window:** week 60 ended Nov 30. The $55,130 low fell in week 58.7, inside the 52–59 range; the plan bought nothing in it
+(no weekly close < $57K). `cvt_sum` reworded. From here: price-only to week 70 (Feb 8, 2027), as decided Nov 21.
+
+**On-chain:** provider series end Nov 23 (STH cost basis Nov 29, 71,833); valuation rows are Nov 23 readings.
+**ETF (Farside via `parse_farside`):** Nov 27 **−389.0**; eight outflows in a row since Nov 17 (−3,441.0); Nov 5–27 15 of 16
+(−5,340.5); November through Nov 27 −5,780.1. Nov 30 not posted. **Premium/USDT:** discount persists.
+**Hash ribbons:** Down Nov 24–30; Nov 30 sma30 993.27 vs sma60 1,017.03 (×10⁶) = −2.34%, widening. Retarget Nov 27 landed
++7.61%; next est. −8.6% ~Dec 12 13:40 UTC at 25.3% of the epoch (estimate). Row stays PARTIAL.
+**LTH:** 16,005,973 (Nov 30), lowest since Apr 26; 30d −302,730. **SSR** (BGeometrics): 4.95 (Nov 30). **Stablecoins**
+(DefiLlama, USD-pegged): ~$280B vs ~$292B early Nov; USDT $173.1B vs $179.6B a month ago.
+**Funding (last / 7d, %/8h):** Binance USDT-M +0.0091 / +0.0060 (0 negative of 21), COIN-M +0.0042 / +0.0048 (1), Bybit linear
++0.0027 / +0.0030 (3), inverse +0.0052 / +0.0046 (3), OKX USDT −0.0014 / +0.0040 (2), USD +0.0028 / +0.0049 (2). Context only.
+**OI (Binance, 1h):** 99.3K → 107.2K BTC Nov 30 14:00–23:00 UTC through the $57.9K low and the bounce (+8%), above the 101,152 of Nov 13; account long/short 2.77 → 3.39 in 8 days.
+Stablecoin supply fell ~$300B (Oct 23) → ~$280B, so the low SSR comes from price.
+**Deposit address / large wallets:** 204 txs, balance 0; 94,643.49 and 69,370.18 — unchanged. **19 wallets walked (30
+addresses): 18,270.20 BTC, none spent.**
+
+**Strategy (8-K Nov 30, read by the subagent):** +1,195 BTC at $59,842, no sale; 852,500 BTC at $75,424; USD reserve $3.71B;
+STRC −2.32M shares for $227.1M. **mNAV 0.9798** (strategy.com KPI API, read directly; EV nets USD assets). Path at the close,
+*estimated* with the Nov 30 share count, debt, preferred and cash held constant: 1.025 (Nov 17), **0.998 (Nov 18)**, 0.961 (Nov 20),
+0.937 (Nov 24), 0.978 (Nov 30) — eight closes under 1, but the reconstruction reads 1.057 for Nov 10 against the 1.08–1.09 logged
+then, a gap wider than the Nov 18 margin: the page says "since about Nov 19". The 0.98 is the Nov 30 close reading. Gross of cash it is 1.03–1.08, never under 1. §3 lists "mNAV holding
+below 1" as an escalation and defines neither the form nor "holding": **left to the owner.** No sale seen (press: ~3,588 BTC
+Jun 29–Jul 5, 1,638 and 1,690 in Jul–Aug; none found Sep–Nov). No capital effect either way: the capitulation gate has been
+open since Oct 29 and its band is price-only. The Polymarket "sells Dec 1–7" ~50% is an empty book (bid 4 / ask 95): not used.
+
+**Polymarket (Gamma, 02:29 UTC Dec 1):** ↓$55K **56.5**, ↓$50K **27.0**, ↓$45K 10.4, ↓$40K 6.0, ↓$35K 3.6; ↑$90K 2.5. Dec 9: +25bp
+95.3, +50bp 2.4, hold 2.3. Jan: +25bp 53.5, hold 42.5. BoJ Dec 18 +25bp 95.5 (press 75–86). Shutdown by Dec 12 25.5.
+**Macro:** Treasury 10y / 2y Nov 25 4.85 / 4.61, Nov 27 4.94 / 4.69, Nov 30 4.93 / 4.74; real 10y 2.78 (Treasury). DXY ~104.4.
+NDX 27,065.43, S&P 7,344.73, VIX 21.96 (Yahoo). **BTC decoupled down:** from Nov 25, NDX +3.9%, BTC −1.4%. Brent: Yahoo
+`BZ=F` 95.66 → 88.51 is the contract roll (now the March contract); February 90.64 (Nov 25) → 91.07. Chicago PMI 57.4 vs 54.2.
+OPEC+ rolled quotas through Q1 2027 (press). Buybacks $12.0B Nov 4–19 (fiscaldata). Quantum/AI scare of Nov 28–29: no source
+found. Section 301: no retaliation found. ANT 106.45 (Yahoo), cause not found.
+
+**Short-term call (horizon Dec 14; registered, no plan rule created).** Read: **no directional edge; range with downside
+skew; hold cash, no leverage, no buy inside $58–62K.**
+- Base rates (Binance 2017–): daily RSI ≤ 32 with price ≥ 45% under the ATH, n = 33: +14d median +1.2%, up 58% — against 61%
+  for all such days, i.e. nothing. ~10 days after a 120-day low, 5–13% above it, same drawdown filter, n = 11: +7d up 27%, +14d median
+  +1.2%, **the low broke within 30 days in 6 of 11.** Small n, overlapping regimes, thresholds chosen after seeing today's setup.
+- Deribit implied (risk-neutral, digital ignoring the skew slope): Dec 4 close < 57K 17%, > 64K 10%; Dec 11 < 57K 30%, 57–64K
+  47%, > 64K 23%; 1 sd 55.2–65.9K; Dec 25 < 55K 27%, > 70K 9%. 25Δ calls 7–8 vol under puts. DVOL 52.
+- Levels: support 57.3–57.9K (Nov 25, Nov 30 lows), then 55.1K, then 50–52K; resistance 62.2K (Nov 27 high), 64.6K (Nov 23 high),
+  STH basis / 200W 68–72K. Dec 4 $58K put is the largest open position of that expiry (6.9K BTC).
+- Calendar: Dec 1 ISM + JOLTS, Dec 4 payrolls, Dec 6 weekly close, Dec 8 SpaceX lock-up, Dec 9 FOMC, Dec 10 CPI, Dec 11 CR.
+- **Scored Dec 14** on the Dec 13 weekly close: stated **< $57K 31%, $57–64K 45%, > $64K 24%** (interpolated from the Dec 11
+  and 18 option expiries: the market's numbers, no edge claimed). Also record whether $55,130 broke by Dec 13. Prior short-term call: Nov 12, "miss, deeper".
+
+**Checked:** `node scripts/test_page.js` 33 passed; parity 136/136, `EVENTS` 88 all with text, `ev` ids equal; digit tokens
+EN = PT = ES on edited keys; render (headless Chrome, en/pt-BR/es, 0 console lines each): **Too early · 1 of 4 · 2 of 15 · 5
+partial**, "Not buying yet. The next buy zone starts at $57,000, 6% below today", trigger 0 of 3, $60,343; staleness sweep clean.
+
+**Owner, open:** what "mNAV holding below 1" means (§3); IPO-drain verdict (window; leg 3). **Not done:** 2027 `EVENTS` rows,
+Nasdaq's ANT notice, Binance proof ratios, SpaceX prospectus, `og-card.html`.
+
 ## 2026-11-26 (interim check) — Nothing fired; ETF outflows seven sessions in a row (−$5.0B Nov 5–25); hash ribbons Down a second day; USTR proposed Section 301 tariffs on 14 economies; ANT Nasdaq-100 entry reported for Dec 21, not Dec 10; IPO-drain leg 2 on Nov 10–25 = 13.1
 
 Owner asked to search news and the calendar, update data, review the analysis and give the recommendation and agenda.

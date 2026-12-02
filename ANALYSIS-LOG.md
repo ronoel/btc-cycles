@@ -23,6 +23,48 @@ thing you decided *not* to change** goes here.
 
 ---
 
+## 2026-12-02 (interim check) — Nothing fired; ETF outflows ten sessions in a row; 10y Treasury above 5%; ANT +34% off its Nov 25 low while BTC −1.3%; Anthropic lock-up Dec 15 added to the calendar
+
+Owner asked to update the data, search the news, analyse, recommend, give our forecast, and say how BTC is behaving against the
+Anthropic IPO. **Interim check, not a research pass:** `an_asof` stays Dec 1, `ev_asof` stays Nov 10. **No band, allocation,
+weight, threshold, trigger leg, `st`, `TRIG_ST` or `CBP_LAST` changed; no new probability.** Reads Dec 2, ~23:25–23:45 UTC
+(Dec 2 candle still open). One sonnet subagent (press). `data.json` = the Dec 2 19:09 build (on-chain series end Nov 25, STH
+cost basis Dec 1; `etf.d` Dec 1). Disclosure as before: the assistant is built by Anthropic; the ANT rows rest on Yahoo and press.
+**Not re-read:** hash ribbons (beyond mempool's retarget estimate), LTH, SSR, crypto-shock wallets, Deribit expiry odds, Strategy
+KPI (strategy.com API returned Access Denied); headless render not run (denied by the session's permission classifier).
+
+**Tape (Binance closes):** Dec 1 **59,696.32** (H 61,500, L 59,266.66); Dec 2 ~59.0K at the read (L 58,800). Cycle low $55,130
+(Nov 21) unchanged. Premium raw at the read −0.13% (Coinbase 58,953 vs Binance 59,031); USDT 0.99876 (Kraken). Funding Binance
+USDT-M last +0.0078 / 7d +0.0061 (0 negative of 21); OI 105.5K BTC. DVOL 49.7–51.2. Retarget est. −6.14% at 38.5% of the epoch.
+**Gates:** probe not testable until the Dec 6 weekly close (read Mon Dec 7); trigger 0 of 3 on the live legs (leg 3 `etf.d20` −6.12).
+
+**ETF (Farside via `parse_farside`):** Nov 30 **−423.5**, Dec 1 **−314.4** — **ten outflow sessions in a row** since Nov 17
+(−4,178.9). Press totals for November: −$6.2B (SoSoValue, The Block), −$5.78B (Farside Nov 2–27).
+
+**Macro:** 10y (Yahoo `^TNX`) Nov 30 4.92 → **Dec 1 5.05 → Dec 2 5.08**; Treasury's CSV did not answer, press split (5.05% vs
+4.93%) settled by Yahoo, not by Treasury. DXY 104.39 → 104.72 → 104.84. NDX 27,523.77 (Dec 1) / 27,367.55 (Dec 2); S&P 7,404.20 /
+7,401.26; VIX 19.26 / 18.38. ISM manufacturing 55.4; JOLTS 7.739M (press). Dec 9 hike priced 94–99.6% (press, FedWatch via The
+Block). WTI +4.9% to $86.41 on Hormuz mine strikes (press). BoJ Dec 18 hike odds 62–94% across trackers (press).
+
+**Strategy:** no filing after the Nov 30 8-K. Press "sold $431.8M YTD" = the Jun–Aug sales already logged, not a new one.
+JPMorgan's "0.88 on Nov 25" is a different mNAV form from the EV-net-of-cash measure in §3 — not mixed.
+
+**Anthropic vs BTC (descriptive; the IPO-drain test closed "not evidenced" Dec 1 and is not reopened).** ANT closes (Yahoo,
+regularMarketTime 21:00 UTC confirms Dec 2): Nov 25 82.79 (low close), Nov 27 91.88, Nov 30 106.45, Dec 1 110.76, **Dec 2 111.78**
+= +34.7% vs the $83 offer. On Dec 1 closes: from Nov 19 ANT +14.0%, NDX +3.8%, BTC −3.7% (61,986.73 → 59,696.32); from Nov 25
+ANT +33.8%, NDX +5.7%, BTC −1.3%. BTC −25.5% under the SpaceX-analog S-1 base ($80,151), deeper than that analog's −21.5/−24%.
+One analyst (ViaBTC, The Block Dec 1): "retail money has been crowding into Nvidia and Anthropic" — anecdote, no data. Supply
+ahead: SpaceX lock-up Dec 8 (up to 797.6M shares, press), **Anthropic first lock-up Dec 15, ~303M insider shares (Yahoo Nov 30;
+prospectus not read)** — added to `EVENTS` as `ant_lock`, `s:'s'`, text in EN/PT/ES. Nasdaq-100 entry Dec 21 still not announced.
+
+**Polymarket (Gamma, ~23:30 UTC Dec 2, by year-end):** ↓$55K 55.5 (56.5 Dec 1), ↓$50K 26.45 (27.0), ↓$45K 10.55, ↓$40K 5.3,
+↓$35K 3.25; ↑$90K 1.45.
+
+**Registered calls, not re-scored:** Dec 14 short-term call (< $57K 31%, $57–64K 45%, > $64K 24% on the Dec 13 weekly close)
+— spot inside the middle bucket; Nov 12 forecast scored Dec 16.
+
+**Checked:** `node scripts/test_page.js` 33 passed; parity 136/136, `EVENTS` 89 all with text, `ev` ids equal across languages.
+
 ## 2026-12-01 (owner decisions) — mNAV criterion defined and met (two weekly closes under 1, EV net of cash); IPO-drain test closed "not evidenced" on Nov 10–19; card stat removed
 
 Owner: decide 1 and 2 "by whatever is more assertive for the analysis, on the numbers"; 3 remove. The two rulings below are

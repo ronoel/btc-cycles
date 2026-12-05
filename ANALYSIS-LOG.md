@@ -23,6 +23,49 @@ thing you decided *not* to change** goes here.
 
 ---
 
+## 2026-12-05 (interim check) — Crash to $40.8K on "AI/quantum encryption" fears: no break evidenced, the tape was leverage; Dec 6 weekly close would fire all three bands
+
+Owner asked to update the data, assess cryptographic/quantum risk to Bitcoin, find what the market panicked about, and deliver a
+visual artifact with conclusions and recommendations. **Interim check, not a research pass:** `an_asof`/`ev_asof` unchanged. **No
+band, allocation, weight, threshold, trigger leg, `st`, `TRIG_ST` or `CBP_LAST` changed; no new probability.** Reads Dec 5
+~14:45–14:50 UTC. Two sonnet subagents (crash press; quantum literature). `scripts/build_data.py` run locally: BGeometrics still
+ends Nov 28 (`stale: ['onchain']`), output differed only in `updated`, so reverted, not committed. Artifact (owner-private):
+https://claude.ai/artifact/4UgeziTZPZv8n7rhpcp1ja
+
+**Tape (Binance):** Dec 2 close 58,935 → Dec 3 L 50,855 / C 52,853 → Dec 4 L 42,000 / C 45,500 → **Dec 5 L 40,832.87** (13:00 UTC),
+~43.2K at the read: −27% vs the Dec 2 close, −66% vs the 126,199.63 ATH. New cycle low (was 55,130, Nov 21). Est. MVRV ~0.82 and
+STH-MVRV ~0.63 against the Nov 28 Realized Price 52,941 and STH basis 68,735 — estimates, on-chain stale. 200W MA ~68.4K (weekly
+closes), Mayer 0.61. Binance OI $6.26B → $5.30B in one day; funding last −0.0022%. USDC/USDT 1.001. F&G 6 (Dec 4), 9 (Dec 5).
+Press: lows $41.5–41.9K elsewhere; liquidations $3.6–4.1B/24h, >$7B in two days, ~85% longs; futures net selling $8.3B vs $349M
+spot (CoinGlass via Investing.com); DVOL 95.6 (CoinDesk). ETF (Farside via press): Dec 3 −715.6, Dec 4 −535.7; `etf.d20` −6.71.
+
+**Narrative vs timing.** Press attribution (AP, Bloomberg, CoinDesk): Dec 2 NSA/ONCD/CISA post-quantum statement citing AI-lab
+discoveries ("do not present an immediate and widespread threat"; no Bitcoin mention), Standard Chartered $100K → $60K target,
+then a Dec 4 19:54 UTC X post claiming an OpenAI "P=BQP" result, denied 22:52 and ~23:32 UTC ("we do not have this result").
+Candles do not support the rumour as the main cause: the 18:00 UTC leg preceded it, the deepest leg overlapped the denials, the
+low came ~13h after them. Recorded as trigger narrative + leverage mechanics; causation unproven, as several outlets say. Other
+amplifiers (press): MSTR −15.5% Dec 3, under $70; Metaplanet may sell up to 15%; Nasdaq −2% / Nvidia −8% Dec 4. Nothing found
+Dec 1–5 on a hack, exchange failure, stablecoin depeg or Bitcoin Core/libsecp256k1 bug.
+
+**Quantum (literature, not a market signal).** Google et al., arXiv 2603.28846 (Mar 2026): secp256k1 ECDLP ≤1,200 logical
+qubits / ≤90M Toffoli, or <500k physical qubits running minutes. IonQ (Sep 8, vendor PR): 19,397 physical, 25.7 days. Best
+declared machine: Quantinuum Helios 48 logical / 98 physical (S-1, Dec 4, self-reported). GRI survey (Mar 2026): CRQC 28–49% in
+10y, 51–70% in 15y. NIST IR 8547 draft: ECC deprecated after 2030, disallowed after 2035. Exposed supply 6.0–7.2M BTC by
+definition/date (Project Eleven Feb 2026: reuse 4.99M, P2PK 1.72M, Taproot 0.20M). BIP-360 (P2MR) draft since Feb 2026; dev
+proposals promised by end of Jan 2027; no soft fork activating. Left out as snippet-only: investor-sale anecdotes, an executive
+order, a final NIST IR 8547, the Binance hack size. Correction made in the owner reply: "P=BQP would hit RSA, not ECDSA" (one
+outlet) is wrong — Shor covers ECDLP too; not printed.
+
+**Gates.** Last weekly close 60,013 (Nov 29). Per the Nov 21 rules (first completed weekly close under each band top, latched),
+a Dec 6 close near the read fires probe ($57K), core ($50K) and capitulation ($44K) together = 100% of `LAD_ALLOC`; capitulation
+is actionable since the Oct 29 catalyst. Read Mon Dec 7. Flagged to the owner, not decided: `LAD_ALLOC` reserve is 0%, and prior
+cycle depths (−78/−84/−85%) would sit at ~$19–28K, under every band. Trigger: leg 3 `etf.d20` −6.71 vs +1.5 bar — no.
+
+**Registered calls:** Dec 14 short-term call (< $57K 31% on the Dec 13 weekly close) — downside branch under way; $55,130 broke
+Dec 3. Scored Dec 14, not now.
+
+---
+
 ## 2026-12-02 (interim check) — Nothing fired; ETF outflows ten sessions in a row; 10y Treasury above 5%; ANT +34% off its Nov 25 low while BTC −1.3%; Anthropic lock-up Dec 15 added to the calendar
 
 Owner asked to update the data, search the news, analyse, recommend, give our forecast, and say how BTC is behaving against the

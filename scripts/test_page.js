@@ -40,6 +40,14 @@ for (const p of [74000, 60000, 51000, 47000, 43000, 36000, 30000]) {
 }
 ok(/\$57,000, 23% below/.test(run('verdictAction(74000)')), 'verdict at 74000 names the $57K band');
 ok(/\$50,000/.test(run('verdictAction(51000)')), 'verdict at 51000 names the next band down ($50K)');
+// The shipped offline fallback (Dec 7, 2026 Monday check: the Dec 6 close, $46,428.74, fired probe and core, not
+// capitulation): with no candles the core band must not read "waits" and the trigger has nothing left to deploy.
+run('dailyK=[]');
+ok(run('verdictAction(46700)') !== run('tf("hv_band_wait",t("lad")[1].t,$(50000))'), 'shipped BAND_FIRED: core does not wait offline');
+ok(run('trigPct()') === 0, 'shipped BAND_FIRED: trigger has nothing left: ' + run('trigPct()'));
+ok(run('verdictAction(42000)') === run('tf("hv_band_wait",t("lad")[2].t,$(44000))'), 'shipped BAND_FIRED: capitulation still waits');
+const SHIPPED_BF = run('JSON.stringify(BAND_FIRED)');
+run('BAND_FIRED=[null,null,null]');   // the gate tests below start from nothing fired
 // Probe gate (owner, Nov 21, 2026): inside the probe band the page must not say "buys now" until a completed weekly
 // (Sunday) close under $57K has printed — the old price-only verdict said it on an intraday dip with zero such closes.
 ok(run('verdictAction(54000)') === run('tf("hv_band_wait",t("lad")[0].t,$(57000))'), 'probe band without a weekly close under $57K waits');
@@ -73,6 +81,7 @@ ok(run('verdictAction(54000)') === run('tf("hv_band_wait",t("lad")[0].t,$(57000)
   run('Date.now=()=>' + (sun + 8 * D + 3600e3));     // Monday after the second Sunday
   ok(run('verdictAction(55000)') === run('tf("hv_bought",t("lad")[0].t,fD("2026-11-22"))'), 'a band fired at an earlier close reads as bought');
   run('Date.now=realNow'); }
+run('BAND_FIRED=' + SHIPPED_BF);
 ok(run('verdictAction(30000)') === run('t("hv_none")'), 'verdict under every band says only the reserve is left');
 
 // The now marker must stay on the drawn scale (code review: $100K drew over the ATH caption).
@@ -99,7 +108,7 @@ ok(w2 && w2.d === '2026-11-01' && w2.c === 78354, 'in-progress Sunday is skipped
 ok(run('cbpStreak({d:"2026-11-08",from:"2026-09-05"})') === 65, 'premium run Sep 5–Nov 8 is 65 closes');
 ok(run('cbpStreak({d:"2026-11-11",from:"2026-09-05"})') === 68, 'premium run Sep 5–Nov 11 is 68 closes');
 ok(run('cbpStreak({d:"2026-11-15",from:"2026-09-05"})') === 72, 'premium run Sep 5–Nov 15 is 72 closes');
-ok(run('cbpStreak(CBP_LAST)') === 86, 'the shipped CBP_LAST (Nov 29) renders a run of 86');
+ok(run('cbpStreak(CBP_LAST)') === 93, 'the shipped CBP_LAST (Dec 6) renders a run of 93');
 
 // The price map's cycle low is the lowest daily LOW since the ATH, live from dailyK, not a typed constant: the
 // constant read "Cycle low, Jul 1" at $57,800 after Binance printed $57,778 on Nov 20, 2026 (interim check, Nov 21).

@@ -23,7 +23,7 @@ for (; ; k++) { if (js[k] === '{') d++; else if (js[k] === '}' && --d === 0) bre
 const ctx = { console };
 vm.createContext(ctx);
 vm.runInContext('var ' + js.slice(li + 6, k + 1) + ';var lang="en";var dailyK=[];var etfData=null;', ctx);
-const need = ['t', 'tf', '$', 'isoD', 'LAD_BANDS', 'TRIG_BAR', 'PM', 'etfSt', 'verdictAction', 'pmClampY', 'lastWeeklyClose', 'CBP_LAST', 'cbpStreak', 'ATH', 'CYCLE_LOW', 'cycleLow', 'isWeeklyClose', 'fD', 'locOf', 'LOC', 'BAND_FIRED', 'bandFired', 'LAD_ALLOC', 'trigPct'];
+const need = ['t', 'tf', '$', 'isoD', 'LAD_BANDS', 'TRIG_BAR', 'PM', 'etfSt', 'verdictAction', 'pmClampY', 'lastWeeklyClose', 'CBP_LAST', 'cbpStreak', 'ATH', 'CYCLE_LOW', 'cycleLow', 'isWeeklyClose', 'fD', 'locOf', 'LOC', 'BAND_FIRED', 'bandFired', 'LAD_ALLOC', 'trigPct', 'ocOldest'];
 let missing = [];
 for (const n of need) { try { vm.runInContext(grab(n).replace(/^(const|let) /, 'var '), ctx) } catch (e) { missing.push(n) } }
 
@@ -89,6 +89,11 @@ ok(run('verdictAction(54000)') === run('tf("hv_band_wait",t("lad")[0].t,$(57000)
   run('Date.now=realNow'); }
 run('BAND_FIRED=' + SHIPPED_BF);
 ok(run('verdictAction(30000)') === run('t("hv_none")'), 'verdict under every band says only the reserve is left');
+
+// The on-chain stale badge names the oldest reading (Dec 7, 2026: CoinMetrics fills four series to Dec 6 while
+// SOPR/Puell/STH stay at Nov 30 — the badge read the realized-price date and would have said Dec 6).
+ok(run('ocOldest({realized_price:{d:"2026-12-06"},sopr:{d:"2026-11-30"},nupl:{d:"2026-12-06"}})') === '2026-11-30', 'stale badge uses the oldest on-chain date');
+ok(run('ocOldest({})') === null, 'ocOldest of nothing is null');
 
 // The now marker must stay on the drawn scale (code review: $100K drew over the ATH caption).
 ok(run('pmClampY(-40)') === run('PM.top') && run('pmClampY(900)') === run('PM.bot') && run('pmClampY(200)') === 200, 'price-map now marker is clamped');

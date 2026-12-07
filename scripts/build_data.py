@@ -7,6 +7,7 @@ bitcoin-data.com rate limit (10 req/h anonymous) and may extend the history wind
 
 Sources
   on-chain  bitcoin-data.com/v1/*          (BGeometrics)
+            community-api.coinmetrics.io  (fallback for four series, see below)
   macro     fred.stlouisfed.org/graph/fredgraph.csv?id=*   (keyless CSV; no CORS,
             which is why it has to come through this Action rather than the page)
   ETF flow  farside.co.uk/bitcoin-etf-flow-all-data/  (HTML table, US$m; see
@@ -16,7 +17,7 @@ Nothing here is allowed to fail the build. A source that errors keeps its previo
 value in data.json and is marked stale, because a report that silently drops a row
 is worse than one that says "as of three days ago".
 """
-import json, os, sys, time, csv, io, urllib.request, urllib.error, datetime
+import json, os, sys, time, csv, io, statistics, urllib.request, urllib.error, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOKEN = os.environ.get("BGEOMETRICS_TOKEN", "").strip()
@@ -108,6 +109,78 @@ def fetch_onchain():
         print(f"  {name:15} {latest[name]['v']:>12}  ({latest[name]['d']}, {len(rows)}d)")
         time.sleep(1)  # be polite to the anonymous rate limit
     return latest, hist
+
+
+# ------------------------------------------- on-chain fallback (CoinMetrics)
+# Added Dec 7, 2026. bitcoin-data.com's free series ran ~7 days behind through the
+# Dec 3-5 crash (Nov 30 on Dec 7), so the page scored NUPL and MVRV-Z at +0.11 / +0.22
+# while spot sat ~10% under the Realized Price, where both are negative by definition.
+# CoinMetrics community data lags one day and reproduces this provider's numbers:
+# Realized Price, MVRV, NUPL to the 3rd decimal and MVRV-Z exactly when the Z-score
+# uses the EXPANDING population standard deviation of market cap (checked Nov 20/29/30,
+# 2026, Mar 13, 2024 and Nov 21, 2022; ANALYSIS-LOG.md Dec 7 and Nov 21). Same
+# definitions, so this is a provider fallback, not a spec change. It only replaces a
+# BGeometrics reading when it is NEWER, only for these four series, and never writes
+# history.json (the calibration stays on one provider). SOPR, Puell and the
+# short-term-holder series have no community equivalent and stay on BGeometrics.
+CM_URL = ("https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc"
+          "&metrics=CapMrktCurUSD,CapMVRVCur,PriceUSD&frequency=1d&page_size=10000")
+CM_NAMES = ("realized_price", "mvrv", "nupl", "mvrv_zscore")
+
+
+def coinmetrics_latest(rows):
+    """{name: {"d", "v", "src"}} for CM_NAMES from CoinMetrics daily rows, oldest first.
+
+    The Z-score needs the whole market-cap history, so a short or broken page is
+    rejected (returns {}) rather than published with a wrong denominator.
+    """
+    pts = []
+    for r in rows:
+        try:
+            pts.append((r["time"][:10], float(r["CapMrktCurUSD"]),
+                        float(r["CapMVRVCur"]), float(r["PriceUSD"])))
+        except (KeyError, TypeError, ValueError):
+            continue
+    if len(pts) < 3650 or pts[0][0] > "2011-01-01":
+        print(f"  ! coinmetrics: {len(pts)} rows from {pts[0][0] if pts else '-'}; "
+              f"need the full history for the Z-score", file=sys.stderr)
+        return {}
+    d, mc, mvrv, px = pts[-1]
+    sd = statistics.pstdev([p[1] for p in pts])
+    vals = {"realized_price": px / mvrv, "mvrv": mvrv, "nupl": 1 - 1 / mvrv,
+            "mvrv_zscore": (mc - mc / mvrv) / sd}
+    return {k: {"d": d, "v": round(v, 4), "src": "coinmetrics"} for k, v in vals.items()}
+
+
+def fetch_coinmetrics():
+    rows, url, pages = [], CM_URL, 0
+    while url and pages < 5:
+        raw = get(url, tries=2)
+        if not raw:
+            return {}
+        try:
+            page = json.loads(raw)
+        except Exception:
+            print("  ! coinmetrics: unparseable response", file=sys.stderr)
+            return {}
+        rows += page.get("data") or []
+        url, pages = page.get("next_page_url"), pages + 1
+    out = coinmetrics_latest(rows)
+    for k, v in out.items():
+        print(f"  {k:15} {v['v']:>12}  ({v['d']}, coinmetrics)")
+    return out
+
+
+def overlay_newer(primary, fallback):
+    """primary with each fallback reading swapped in where it is strictly newer (or
+    the primary lacks it). Returns (merged, names_taken_from_fallback)."""
+    out, used = dict(primary), []
+    for name, cur in fallback.items():
+        old = out.get(name)
+        if not old or (cur.get("d") or "") > (old.get("d") or ""):
+            out[name] = cur
+            used.append(name)
+    return out, used
 
 
 # ------------------------------------------------------------------- macro
@@ -388,6 +461,10 @@ def main():
 
     print("on-chain:")
     onchain, hist = fetch_onchain()
+    print("on-chain fallback (CoinMetrics):")
+    onchain, from_cm = overlay_newer(onchain, fetch_coinmetrics())
+    if from_cm:
+        print(f"  newer than BGeometrics, published from CoinMetrics: {from_cm}")
     print("macro (FRED):")
     macro = build_macro(fetch_fred())
     print("etf:")

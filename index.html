@@ -907,6 +907,9 @@ function calcRSI(prices,period){
   if(l===0)return 100;return Math.round(100-100/(1+g/l));
 }
 // ============ DATA (data.json) ============
+// Date of the OLDEST on-chain reading: since Dec 7, 2026 four series can come from CoinMetrics a week ahead of
+// the rest (build_data.py), and the "feed stale — showing {date}" badge must name the lagging ones, not the freshest.
+function ocOldest(oc){return Object.values(oc||{}).map(x=>x?.d).filter(Boolean).sort()[0]||null}
 let onChainData=null,macroData=null,etfData=null,dataStale=[];
 
 // Fetch on-chain + macro + ETF data from data.json (rebuilt daily by GitHub Actions
@@ -935,7 +938,7 @@ async function fetchOnChainData(){
       // error anywhere. That is exactly how these two were missed on first wiring.
       sth_mvrv:pick('sth_mvrv'),
       sth_realized_price:pick('sth_realized_price'),
-      d:oc.realized_price?.d||d.updated?.slice(0,10)||null
+      d:ocOldest(oc)||d.updated?.slice(0,10)||null
     };
     macroData=d.macro||null;etfData=d.etf||null;dataStale=d.stale||[];
     return onChainData;

@@ -5,6 +5,9 @@ import datetime, json, os, sys, tempfile, unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_data as bd  # noqa: E402
 
+# No test reaches the network: the CoinMetrics fallback is off unless a test sets it.
+bd.fetch_coinmetrics = lambda: {}
+
 TODAY = datetime.datetime.now(datetime.timezone.utc).date()
 
 
@@ -160,6 +163,77 @@ class FarsideEtfFeed(unittest.TestCase):
     def test_changed_layout_is_rejected(self):
         self.assertEqual(bd.parse_farside("<table><tr><th>Date</th><th>Total</th></tr></table>"), [])
         self.assertEqual(bd.parse_farside("<html>blocked</html>"), [])
+
+
+class CoinMetricsFallback(unittest.TestCase):
+    """Dec 7, 2026: BGeometrics served Nov 30 on Dec 7, after a crash that put spot ~10%
+    under the Realized Price; the page scored NUPL +0.11 and MVRV-Z +0.22."""
+
+    @staticmethod
+    def rows(n=4000, start=datetime.date(2010, 7, 18)):
+        out = []
+        for i in range(n):
+            mc = 1e9 * (1 + i)          # market cap rising linearly
+            out.append({"time": (start + datetime.timedelta(days=i)).isoformat() + "T00:00:00.000Z",
+                        "CapMrktCurUSD": str(mc), "CapMVRVCur": "0.8", "PriceUSD": "40000"})
+        return out
+
+    def test_latest_values_and_expanding_z(self):
+        rows = self.rows()
+        out = bd.coinmetrics_latest(rows)
+        mcs = [1e9 * (1 + i) for i in range(len(rows))]
+        import statistics
+        self.assertEqual(out["realized_price"]["v"], 50000.0)       # 40000 / 0.8
+        self.assertEqual(out["mvrv"]["v"], 0.8)
+        self.assertEqual(out["nupl"]["v"], -0.25)                    # 1 - 1/0.8
+        z = (mcs[-1] - mcs[-1] / 0.8) / statistics.pstdev(mcs)
+        self.assertAlmostEqual(out["mvrv_zscore"]["v"], round(z, 4))
+        self.assertLess(out["mvrv_zscore"]["v"], 0)
+        self.assertEqual(out["nupl"]["d"], rows[-1]["time"][:10])
+
+    def test_short_history_is_rejected(self):
+        self.assertEqual(bd.coinmetrics_latest(self.rows(n=500)), {})
+        late = self.rows(start=datetime.date(2015, 1, 1))
+        self.assertEqual(bd.coinmetrics_latest(late), {})
+
+    def test_overlay_only_when_newer(self):
+        bg = {"nupl": {"d": "2026-11-30", "v": 0.11}, "sopr": {"d": "2026-11-30", "v": 0.98}}
+        cm = {"nupl": {"d": "2026-12-06", "v": -0.12, "src": "coinmetrics"},
+              "mvrv": {"d": "2026-12-06", "v": 0.9, "src": "coinmetrics"}}
+        out, used = bd.overlay_newer(bg, cm)
+        self.assertEqual(out["nupl"]["v"], -0.12)
+        self.assertEqual(out["mvrv"]["v"], 0.9)
+        self.assertEqual(out["sopr"]["v"], 0.98)
+        self.assertEqual(sorted(used), ["mvrv", "nupl"])
+        out, used = bd.overlay_newer({"nupl": {"d": "2026-12-06", "v": -0.1}},
+                                     {"nupl": {"d": "2026-12-06", "v": -0.2}})
+        self.assertEqual((out["nupl"]["v"], used), (-0.1, []))   # a tie keeps BGeometrics
+
+    def test_main_publishes_the_newer_fallback(self):
+        names = [n for _, _, n in bd.ONCHAIN]
+        latest = {n: {"d": iso(7), "v": 1.0} for n in names}
+        cm = {n: {"d": iso(1), "v": -0.5, "src": "coinmetrics"} for n in bd.CM_NAMES}
+        with tempfile.TemporaryDirectory() as root:
+            with open(os.path.join(root, "data.json"), "w") as fh:
+                json.dump({"onchain": {}, "macro": {}, "etf": None, "stale": []}, fh)
+            saved = (bd.ROOT, bd.fetch_onchain, bd.fetch_fred, bd.build_macro,
+                     bd.fetch_etf, bd.fetch_coinmetrics)
+            bd.ROOT = root
+            bd.fetch_onchain = lambda: (latest, {})
+            bd.fetch_fred = lambda: {}
+            bd.build_macro = lambda _: {}
+            bd.fetch_etf = lambda: None
+            bd.fetch_coinmetrics = lambda: cm
+            try:
+                bd.main()
+            finally:
+                (bd.ROOT, bd.fetch_onchain, bd.fetch_fred, bd.build_macro,
+                 bd.fetch_etf, bd.fetch_coinmetrics) = saved
+            data = json.load(open(os.path.join(root, "data.json")))
+        self.assertEqual(data["onchain"]["nupl"]["v"], -0.5)
+        self.assertEqual(data["onchain"]["nupl"]["src"], "coinmetrics")
+        self.assertEqual(data["onchain"]["sopr"]["d"], iso(7))
+        self.assertIn("onchain", data["stale"])   # SOPR & co. are still a week old
 
 
 if __name__ == "__main__":

@@ -23,6 +23,35 @@ thing you decided *not* to change** goes here.
 
 ---
 
+## 2026-12-07 (data fix) — CoinMetrics fallback for Realized Price, MVRV, NUPL, MVRV-Z: BGeometrics ran 7 days behind; NUPL and MVRV-Z now read on
+
+Owner: "the average cost looks outdated". It was: `data.json` carried BGeometrics readings dated **Nov 30** on Dec 7 (the
+06:13 build), through the Dec 3–5 crash. The Realized Price row is spot over the published price, so it was only ~2% off
+($52,871 vs $51,760), but **NUPL (+0.114) and MVRV-Z (+0.219) are published values, not spot-relative**: the page scored
+NUPL *off* and MVRV-Z *partial* with spot ~10% under the Realized Price, where both are negative by definition.
+
+**Fix (`build_data.py`):** CoinMetrics community (keyless, one-day lag) fills `realized_price`, `mvrv`, `nupl`, `mvrv_zscore`
+when its reading is strictly newer; tagged `src: coinmetrics`; `history.json` untouched (calibration stays one provider).
+**Same definitions, verified before wiring:** RP = PriceUSD / CapMVRVCur, NUPL = 1 − 1/MVRV, MVRV-Z = (mcap − realized cap) /
+*expanding population* σ(mcap). Against BGeometrics: Nov 30 RP 52,900.3 vs 52,870.7, MVRV 1.1264 vs 1.1282, NUPL 0.1122 vs
+0.1136, Z 0.2163 vs 0.2192; Nov 29, Nov 20, Mar 13 2024 (Z 3.0497 = 3.0497) and Nov 21 2022 (Z −0.3163 = −0.3163) likewise. A
+full-history σ gives 1.47 / −0.14 on the 2024/2022 dates — wrong; the expanding one matches. SOPR, Puell, STH-MVRV have no
+community equivalent and stay on BGeometrics (still Nov 30), so `stale: ['onchain']` stays, honestly. The page's stale badge
+now names the **oldest** on-chain date (`ocOldest`), which would otherwise have read Dec 6.
+
+**Published (Dec 6):** RP **$51,760**, MVRV **0.895**, NUPL **−0.117**, MVRV-Z **−0.176**. Checklist: `nupl` off → **on**,
+`mvrv` part → **on** (`rp` was already on). No threshold, weight or gate changed; the core gate's "price under the Realized
+Price by construction" now shows on the page as well.
+
+**History (CoinMetrics daily, for the owner's question):** deepest close vs Realized Price per bottom — 2011 −61% (152 days
+under), 2015 −44% (304), 2018 −31% (133), Mar 2020 −12% (6), 2022 −25% (179); 2026 so far −17% close / −21% intraday, 3 days.
+
+**Tests:** `test_build_data.py` +4 (values and expanding Z, short-history rejection, newer-only overlay, `main` publishes
+the fallback and keeps `onchain` stale) — fail against HEAD; module stubs `fetch_coinmetrics` so no test hits the network.
+`test_page.js` +2 (`ocOldest`). 12 and 40 passing.
+
+---
+
 ## 2026-12-07 (Monday check, sixteenth adjudication) — Dec 6 weekly close $46,428.74 fired probe + core (65%), not capitulation; trigger 0 of 3; SpaceX analog: timing near, depth double
 
 Owner asked for news, market, agenda update, a review and a recommendation, and when the SpaceX analog puts the BTC low

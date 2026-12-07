@@ -32,6 +32,8 @@ const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.log('FAIL',
 if (missing.length) { console.log('FAIL missing functions:', missing.join(', ')); process.exit(1) }
 const run = c => vm.runInContext(c, ctx);
 
+const SHIPPED_BF = run('JSON.stringify(BAND_FIRED)');
+run('BAND_FIRED=[null,null,null]');   // these verdict tests start from nothing fired
 // Verdict at a price between bands or under all of them must not quote the first band as "x% below" with a
 // negative x (code review, Nov 10, 2026: $51K read "starts at $57,000, -12% below today").
 for (const p of [74000, 60000, 51000, 47000, 43000, 36000, 30000]) {
@@ -40,13 +42,17 @@ for (const p of [74000, 60000, 51000, 47000, 43000, 36000, 30000]) {
 }
 ok(/\$57,000, 23% below/.test(run('verdictAction(74000)')), 'verdict at 74000 names the $57K band');
 ok(/\$50,000/.test(run('verdictAction(51000)')), 'verdict at 51000 names the next band down ($50K)');
+run('BAND_FIRED=' + SHIPPED_BF);
 // The shipped offline fallback (Dec 7, 2026 Monday check: the Dec 6 close, $46,428.74, fired probe and core, not
 // capitulation): with no candles the core band must not read "waits" and the trigger has nothing left to deploy.
 run('dailyK=[]');
 ok(run('verdictAction(46700)') !== run('tf("hv_band_wait",t("lad")[1].t,$(50000))'), 'shipped BAND_FIRED: core does not wait offline');
 ok(run('trigPct()') === 0, 'shipped BAND_FIRED: trigger has nothing left: ' + run('trigPct()'));
 ok(run('verdictAction(42000)') === run('tf("hv_band_wait",t("lad")[2].t,$(44000))'), 'shipped BAND_FIRED: capitulation still waits');
-const SHIPPED_BF = run('JSON.stringify(BAND_FIRED)');
+// Above a fired band the verdict must name the next band not yet bought (Dec 7, 2026: with probe and core bought, a
+// bounce to $51K read "the $50,000 zone starts 2% below" — a tranche already bought).
+ok(/\$44,000/.test(run('verdictAction(51000)')) && !/\$50,000/.test(run('verdictAction(51000)')), 'above fired bands, $51K names $44K: ' + run('verdictAction(51000)'));
+ok(/\$44,000/.test(run('verdictAction(58000)')), 'above fired bands, $58K names $44K: ' + run('verdictAction(58000)'));
 run('BAND_FIRED=[null,null,null]');   // the gate tests below start from nothing fired
 // Probe gate (owner, Nov 21, 2026): inside the probe band the page must not say "buys now" until a completed weekly
 // (Sunday) close under $57K has printed — the old price-only verdict said it on an intraday dip with zero such closes.

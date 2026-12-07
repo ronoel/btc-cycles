@@ -28,7 +28,7 @@ thing you decided *not* to change** goes here.
 Owner asked for news, market, agenda update, a review and a recommendation, and when the SpaceX analog puts the BTC low
 relative to the Anthropic IPO. **Interim check + Monday adjudication, not a research pass:** `an_asof` stays Dec 1, `ev_asof`
 stays Nov 10 (new rows added, existing dates not re-checked at the publishers). **No band, allocation, weight, threshold,
-trigger leg, `st` or `TRIG_ST` changed; no new probability.** Reads Dec 7 ~00:30 UTC. One sonnet subagent (press).
+trigger leg, `st` or `TRIG_ST` changed; no new probability.** Reads Dec 7 ~01:00–02:20 UTC (clock read 02:16 UTC; earlier read times not clocked). One sonnet subagent (press).
 Disclosure as before: the assistant is built by Anthropic; the ANT rows rest on press.
 
 **Correction to the Dec 5 entry:** it said a Dec 6 close "near the read" (~$43.2K) would fire all three bands. The close was
@@ -49,10 +49,10 @@ press. WSJ Dec 3: OpenAI revenue flat at ~$50B annualized → Nvidia −8% Dec 4
 −535.7; week −$1.80B. Payrolls −6K, unemployment 4.0%. FedWatch: Dec 9 +25bp fully priced, 50bp 4–6%, Jan second hike ~66%.
 CPI Dec 10 consensus 3.7% y/y headline. BoJ Dec 18 hike ~86%. Gov't funding expires Dec 11. Strategy 8-K due Dec 7 (Nov 30–
 Dec 6 sales?), board may move $1B from the USD reserve to unrestricted cash (TokenPost Dec 5). No exploit/depeg/failure Dec 3–7
-found. ANT closes Dec 3 121.04, Dec 4 126.00 (press); Nasdaq-100 fast entry announced Dec 3, effective Dec 21 open (3 outlets).
+found. ANT closes Dec 3 121.04, Dec 4 126.00 (Yahoo chart API, read). Nasdaq-100 fast entry announced Dec 3, effective Dec 21 open; reconstitution results Dec 11 after the close; J.P. Morgan ~$12.7B passive buy (Bloomberg headline + others, one search; Nasdaq release not read).
 SpaceX ~800M shares unlock Dec 8. ANT lock-up: ~303M Dec 15, ~1.63B through Feb 2 in five tranches (press; counts conflict).
 
-**Polymarket (Gamma, Dec 7 ~00:30 UTC, by year-end):** ↓$40K 46.65, ↓$35K 23.35, ↓$30K 11.2, ↓$25K 6.75, ↓$20K 4.0;
+**Polymarket (Gamma, Dec 7 before 02:16 UTC, by year-end):** ↓$40K 46.65, ↓$35K 23.35, ↓$30K 11.2, ↓$25K 6.75, ↓$20K 4.0;
 ↑$90K 1.9, ↑$100K 1.0.
 
 **SpaceX analog — where it put the low (N = 1, descriptive):**
@@ -64,19 +64,23 @@ SpaceX ~800M shares unlock Dec 8. ANT lock-up: ~303M Dec 15, ~1.63B through Feb 
 | Low before index buy (Jul 6 close) | 6 / 5 days | Dec 12–13 (vs the Dec 18 close before the Dec 21 open) | — |
 | Depth from S-1 close | −24.4% close / −25.5% intraday | ~$60.6K / ~$59.7K | −46.3% close (43,078.71) / −49.1% intraday |
 
-Timing landed within two days of the debut and S-1 anchors; the depth was double, with its own named causes (quantum scare,
-AI-trade crack, >$7B liquidations). The index-buy anchor still points at Dec 12–18. SpaceX's own "low" was the Jul 1 low
+Timing of the low so far (the debut/S-1 dates have not all passed, the FOMC is ahead) landed within two days of the debut and S-1 anchors; the depth was double, with its own named causes (quantum scare,
+AI-trade crack, >$7B liquidations). The index-buy anchor still points at Dec 12–13 (5–6 days before the last close ahead of the Dec 21 open). SpaceX's own "low" was the Jul 1 low
 that broke in November, so even a matched analog marks a local low, not the cycle low. Drain test stays closed.
 
 **Edited (en/pt/es):** `tg_last`, `hv_prob_v`, `fal[5]`, `cvp[3]` v+d, `mac` Fed policy / Crypto shock / Events / Stocks,
 `ev` `ndx_ant`, `spx_lock`; new `EVENTS` + `ev`: `mstr_8k` (Dec 7), `avgo_q4` (Dec 9), `cap_gate` (Dec 13), `ant_lock5`
-(Feb 2), `wk70` (Feb 8). Consts `BAND_FIRED`, `CYCLE_LOW`, `CBP_LAST` (−0.0823, Dec 6, from Sep 5). `test_page.js`: three
+(Feb 2), `wk70` (Feb 8), `ndx_recon` (Dec 11). Events row: "the low so far"; Crypto-shock row states press attribution, causation unproven.
+**Bug fixed (`verdictAction`):** outside a band the verdict named the next band below by price alone, so with probe and
+core bought a bounce to $51K / $58K read "next buy zone starts at $50,000 / $57,000" — tranches already bought. It now skips
+fired bands (→ $44K). Two tests, failing against HEAD b321111 before the fix; the older verdict tests now reset
+`BAND_FIRED` to nothing-fired first. Consts `BAND_FIRED`, `CYCLE_LOW`, `CBP_LAST` (−0.0823, Dec 6, from Sep 5). `test_page.js`: three
 tests on the shipped fallback (fail against HEAD), gate tests now reset `BAND_FIRED` first, `CBP_LAST` run 86 → 93.
 **Not re-read:** `bs` static rows (hash, LTH, reserves), Strategy/Geopolitics/Recession/Trade/Rates/Liquidity tails, Deribit
 Dec 25 OI (only a pre-crash Dec 1 figure: max pain $70K), headless render.
 
-**Checked:** `node scripts/test_page.js` 36 passed; parity 136/136, `EVENTS` 94 all with text, `ev` ids equal; staleness
-sweep for 55,130 / 56.5% / "fifteen" → 0 hits.
+**Checked:** `node scripts/test_page.js` 38 passed; parity 136/136, `EVENTS` 95 all with text, `ev` ids equal; staleness
+sweep for 55,130 / 56.5% / "fifteen" → 0 hits; 58,625 / 57,800 / 60,013 hits are all dated; README and og-card carry none.
 
 ---
 

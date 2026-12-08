@@ -23,6 +23,29 @@ thing you decided *not* to change** goes here.
 
 ---
 
+## 2026-12-07 (agenda update) — Strategy Dec 7 8-K: bought 500 BTC, sold none; SpaceX lock-up size per TradingKey
+
+Owner asked for today's agenda updates and their likely BTC impact, then to record them. **Row edits only:** `an_asof` /
+`ev_asof` unchanged; no band, weight, threshold, trigger leg or probability changed. One sonnet subagent (web).
+
+**Strategy 8-K (sec.gov, read by the subagent; accession 0001193125-26-488929):** Nov 30–Dec 6, bought **500 BTC for $24.1M,
+avg $48,270**, no sales; 853,000 BTC, cost $64.32B, avg $75,409. USD Reserve $3.70B, USD Cash $813.5M; $17.2M of the reserve
+paid preferred dividends. ATM: common only, 4,371,371 shares, $319.7M net; $292.7M funded STRC repurchases. The press-reported
+$1B reserve move (TokenPost Dec 5) is **not in the filing**; its only $1.0B is the remaining MSTR buyback authorization.
+Read: the forced-sale fear did not materialize; 500 BTC is too small to matter for price.
+
+**SpaceX lock-up (TradingKey, Dec 6):** restrictions lift Dec 8; remaining shares ~328.4M or ~797.6M depending on early-release
+conditions (was "about 800M", press). Prospectus still not read.
+
+**Press, not put on the page:** BTC ~$46.5–48.3K on Dec 7 depending on source/time (snippets); Fear & Greed 6; CME ~95% for
++25bp Dec 9 (CryptoTicker; FedWatch not read, 50bp not found); CPI consensus 3.7% y/y, core 0.2% m/m (search summary); CR
+expected before the Dec 11 deadline, no prediction-market figure found; Broadcom consensus ~$34.9B rev, ~9.8% implied move.
+
+**Edited (en/pt/es):** `mac` Strategy row (week tail), `ev` `spx_lock`. **Checked:** `node scripts/test_page.js` 40 passed;
+sweep for 852,500 / 1,195 BTC / 3.71B / "800M" → 0 hits in index.html, README, og-card.
+
+---
+
 ## 2026-12-07 (data fix) — CoinMetrics fallback for Realized Price, MVRV, NUPL, MVRV-Z: BGeometrics ran 7 days behind; NUPL and MVRV-Z now read on
 
 Owner: "the average cost looks outdated". It was: `data.json` carried BGeometrics readings dated **Nov 30** on Dec 7 (the

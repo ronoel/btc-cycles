@@ -23,6 +23,56 @@ thing you decided *not* to change** goes here.
 
 ---
 
+## 2026-12-09 (page redesign) — Essentials only, visual first; buy-now trigger and falsifier #6 retired; readiness % removed
+
+Owner: the page carries too much; keep what matters most and make it read at a glance. **Presentation and scope change, not a
+research pass:** `an_asof` stays Dec 1, `ev_asof` stays Nov 10. **No band, allocation, gate, threshold, `st`, `BAND_FIRED` or
+`CYCLE_LOW` changed; no new probability; no signal removed.** Disclosure as before: the assistant is built by Anthropic.
+
+**Owner decisions (Dec 9):**
+1. **Buy-now trigger retired entirely** — the section, falsifier #6 (`fal[5]`), the weekly manual Coinbase-premium read
+   (`CBP_LAST`, `cbpStreak()`), `trigPct()`, `TRIG_ST`, the `adj` event, keys `trig`, `trig_n`, `tg_*`. Record of the sixteen
+   adjudications (Aug 24–Dec 7, never fired): `MAINTENANCE.md` §2b. The `etf` checklist row keeps the +$1.5B bar (`ETF_BAR`).
+2. Brazil comparison collapsed to one footer line with the three links.
+3. Text: essentials only. Events = timeline of the next five, rest in a disclosure; each why one sentence of ≤ ~12 words; past
+   `EVENTS` rows and their text deleted (95 → 36 rows; rule reversed in `MAINTENANCE.md` §2). Macro = chips coloured
+   headwind / mixed / tailwind with the live figure where `k:` exists, one sentence per row in a disclosure; the scheduled-events
+   row dropped. "Landed" outcomes are recorded here only.
+4. Checklist = four family gauges, the 15-row table in a disclosure. Readiness % removed (`BS_W`, expert/equal, `bs_ready`).
+
+**Also removed:** chart 1 (cycles aligned at the ATH) with its click panel (`CYCLE_ATHS`, `calcAtWeek()`, `calcMA()`,
+`calcRSI()`); the timing-method cards (`cvt`) and price-anchor cards (`cvp[0]`, `cvp[2]`); the four-threshold Polymarket card
+(`cvp[3]`), now one figure in the verdict (`hv_odds_n`); the confirmation-signals block; the ladder table (the price map carries it).
+
+**Added (derived, no new input):** next-action line (`nextAction()`: next unbought band, its gate, distance from spot, next
+Monday read), plan bar (`planBought()`: 65% bought / 35% waiting), bought/waiting marks and the on-chain floor on the price map,
+and a distance meter per falsifier (`falDist()`). **A meter measures one leg only** (price, week or signal count); a level
+reached reads "level reached", never "fired" — #2 and #3 also need the family count, #1 a date, #5 a confirmed bottom.
+
+**Bug fixed with its tests:** `verdictAction()` answered "below the plan's last band" (`hv_none`) for any price outside the
+bands with no unbought band under it — e.g. $37K with the capitulation tranche unbought, or above the bands with all three
+bought. It now says the unbought zone buys at the next weekly close under its gate (`hv_under`), or that all three are bought
+(`na_done`); `hv_none` is left for a price under the last band with all three bought.
+
+**Size:** desktop 1280 px 9,853 → 3,387 px tall; phone 390 px 20,172 → 5,406 px; visible words (EN) 3,137 → 639 closed,
+2,273 with every disclosure open; i18n 136 → 97 keys per language; `index.html` 203.9 KB → ~127 KB.
+
+**Readings that left the page, moved here verbatim (EN, as published Dec 9):**
+- Macro scheduled-events row (`mac`, "Events"): "Most weight: the Dec 9 FOMC, CPI on Dec 10, the Dec 11 funding deadline (no deal yet; talks tie it to Iran-war provisions, press) and the Dec 13 weekly close (the capitulation gate, $44K); then the BoJ on Dec 18 (a hike ~86% priced, press). Landed: the Dec 6 weekly close was $46,429, under $57K and $50K, so the probe and core tranches fired; the cycle low is $40,833 (Dec 5, Binance). The SpaceX lock-up expired Dec 8 (share counts conflict, press). Anthropic (ANT) enters the Nasdaq-100 on Dec 21; ~303M shares unlock Dec 15 (press)."
+- Falsifier #6 (`fal[5]`): "The low is in and the zones never fill. That can no longer happen: the Dec 6 weekly close ($46,429) filled the probe and core zones. The buy-now trigger never fired at sixteen Monday checks (Aug 24–Dec 7)."
+- Trigger status (`tg_last`): "Last check, Dec 7: 0 of 3 (weekly close $46,429). Next check: Monday, Dec 14."
+- Verdict counter-scenario (`hv_prob` + `hv_prob_n` + `hv_prob_v`): "Is the low already in at $57.8K? No. Resolved Nov 20: Binance traded at $57,778, under the Jul 1 low of $57,800. No new estimate while the low is still moving (new low $40,833, Dec 5); the prediction market prices $40K at 34% and $35K at 15% by year-end (Dec 9)."
+- Timing methods (`cvt_sum`): "All four landed on Sep–Nov 2026, but they reuse the same three past cycles, so they agree by construction. The window closed on Nov 30; a low after that date falls outside it."
+- Price anchors (`cvp_sum`): "The plan assumes a shallower fall than past cycles. If the low is already in, the buy-now trigger above is what keeps the plan from waiting forever."
+- Confirmation signals (`trig_n`): "When all four fired together, past bottoms were already in. Now: none fired, one partial."
+- Polymarket card (`cvp[3]`): "Below $40K 34.2%, $35K 14.9%, $30K 7.2%, $25K 4.2% by year-end; above $90K 1.4% (Dec 9)"
+
+The rest of the retired text (15 Brazil-comparison keys, the `cvt`/`cvp` card bodies, the long event whys and macro rows, the
+59 removed `EVENTS` rows) is in git: `git show bd03a09:index.html`.
+
+**Not changed, flagged:** `og.png` still draws `now · −52%` (spot is −61.5%); what the card shows — the drawdown chart, the
+Sep–Nov window, the $44–50K core zone — is still on the page, so it was not regenerated here.
+
 ## 2026-12-09 (interim check) — Pre-FOMC: two ETF inflow sessions, Polymarket $40K 47% → 34%; Dec 13 capitulation gate ~15–19% (options); nothing fired; Fable review
 
 Owner asked to update, search news/agenda, have the analysis reviewed by Fable, and recommend. **Interim check, not a research

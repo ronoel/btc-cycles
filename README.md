@@ -1,6 +1,6 @@
 # Bitcoin Cycle-Bottom Report
 
-A self-updating, single-file report on where Bitcoin stands in its four-year halving cycle: a verdict, a price map of the buy plan against today's price and cost bases, the three-leg buy-now trigger, a **15-signal bottom checklist grouped into four families**, the upcoming events that can move price, the macro backdrop, timing and price estimates, and pre-registered falsifiers — with live on-chain, macro and ETF-flow data. Redesigned Nov 10, 2026 to show only the current reading; the dated history of every reading lives in [`ANALYSIS-LOG.md`](ANALYSIS-LOG.md).
+A self-updating, single-file report on where Bitcoin stands in its four-year halving cycle: a verdict with the buy plan's next step, a price map of the plan against today's price and cost bases, the fall from the peak across all four cycles, a **15-signal bottom checklist grouped into four families**, pre-registered falsifiers with their distance from today, the macro backdrop and the upcoming events that can move price — with live on-chain, macro and ETF-flow data. Redesigned Dec 9, 2026 to read at a glance: each section leads with a visual and keeps its detail in a disclosure; the dated history of every reading lives in [`ANALYSIS-LOG.md`](ANALYSIS-LOG.md).
 
 
 ## Live demo
@@ -11,17 +11,14 @@ A self-updating, single-file report on where Bitcoin stands in its four-year hal
 
 | Section | Data | Description |
 |---|---|---|
-| **Verdict** | live + research | Ordinal stage from the checklist (TOO EARLY → APPROACHING → BOTTOM ZONE → CONFIRMED), the plan's action at today's price, buy-now trigger count, cycle clock, the report's and the market's probability that the low is in, and the next events |
-| **Price map** | live | Log price scale with today's price, the rally peak, the short-term-holder cost basis, the 200-week MA, the cycle low and Realized Price, drawn against the three buy-plan bands |
-| **Buy-now trigger** | live + research | Falsifier #6's three legs, checked every Monday: weekly close above ~$70K (live), Coinbase Premium on the Sunday close (manual), four-week ETF flows ≥ +$1.5B (live) |
-| **Buy plan** | live | Probe / core / capitulation tranches; highlights the band the price is in |
-| **15-signal bottom checklist** | live + research | Four families, ACTIVE / PARTIAL / NOT YET per row, both expert- and equal-weighted readiness, plus the four confirmation signals |
-| **Upcoming events** | research | Dated calendar with date sources (primary / press / derived); the next 45 days by default |
-| **Cycle charts** | live | All 4 cycles aligned at the ATH (click a week to compare), and the post-ATH drawdown with the projected bottom window and the buy bands |
-| **Macro backdrop** | live + research | One line per factor; rows tagged `LIVE` compute from FRED and Farside |
-| **Timing and price estimates** | live + research | Four timing methods, the price anchors and the Polymarket distribution |
-| **Falsifiers** | research | Six pre-registered conditions that would prove the thesis wrong |
-| **How to buy in Brazil** | fixed | Exchange comparison |
+| **Verdict** | live + research | Ordinal stage from the checklist (TOO EARLY → APPROACHING → BOTTOM ZONE → CONFIRMED), price, cycle clock, the prediction-market odds of a lower low, the plan's action at today's price, the next buy with its gate, distance and read date, and a bar of the plan bought vs waiting |
+| **Buy plan (price map)** | live | Log price scale with today's price, the rally peak, the short-term-holder cost basis, the 200-week MA, the cycle low, Realized Price and the on-chain floor, drawn against the probe / core / capitulation bands, each marked bought or waiting; the gate rules sit in a disclosure |
+| **Fall from the peak** | live | The post-ATH drawdown of all 4 cycles, with the projected bottom window and the buy bands |
+| **15-signal bottom checklist** | live + research | Four family gauges (ACTIVE / PARTIAL / NOT YET per signal); the 15 rows with readings and thresholds in a disclosure |
+| **Falsifiers** | live + research | Five pre-registered conditions that would prove the thesis wrong, each with a meter of how far today is from its level |
+| **Macro backdrop** | live + research | One chip per factor (headwind / mixed / tailwind), with the live figure where FRED and Farside provide one; one line of prose per factor in a disclosure |
+| **Upcoming events** | research | Timeline of the next five dated events; the full calendar with date sources (primary / press / derived) in a disclosure |
+| **Footer** | fixed | Where to buy in Brazil (three links), sources, donation |
 
 Rows carry a **`?` tooltip** with the definition of the signal. Fully translated into **EN / PT-BR / ES**.
 

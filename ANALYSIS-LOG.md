@@ -54,8 +54,13 @@ bands with no unbought band under it — e.g. $37K with the capitulation tranche
 bought. It now says the unbought zone buys at the next weekly close under its gate (`hv_under`), or that all three are bought
 (`na_done`); `hv_none` is left for a price under the last band with all three bought.
 
-**Size:** desktop 1280 px 9,853 → 3,387 px tall; phone 390 px 20,172 → 5,406 px; visible words (EN) 3,137 → 639 closed,
-2,273 with every disclosure open; i18n 136 → 97 keys per language; `index.html` 203.9 KB → ~127 KB.
+**Verdict wording changed, not on the owner's list:** a fired band now reads "already bought at the {date} weekly close"
+(`hv_bought`) from the firing close on. Before, the week after the close read "this tranche buys now" (`hv_in`) — on the new
+card that sat directly above a plan bar and a price map marking the same tranche bought. `hv_in` and `lastWeeklyClose()`
+removed; to restore the firing-week wording, see `git show bd03a09:index.html` (`verdictAction`).
+
+**Size:** desktop 1280 px 9,853 → 3,387 px tall; phone 390 px 20,172 → 5,432 px; visible words (EN) 3,137 → 646 closed,
+2,280 with every disclosure open; i18n 136 → 96 keys per language; `index.html` 203.9 KB → ~127 KB.
 
 **Readings that left the page, moved here verbatim (EN, as published Dec 9):**
 - Macro scheduled-events row (`mac`, "Events"): "Most weight: the Dec 9 FOMC, CPI on Dec 10, the Dec 11 funding deadline (no deal yet; talks tie it to Iran-war provisions, press) and the Dec 13 weekly close (the capitulation gate, $44K); then the BoJ on Dec 18 (a hike ~86% priced, press). Landed: the Dec 6 weekly close was $46,429, under $57K and $50K, so the probe and core tranches fired; the cycle low is $40,833 (Dec 5, Binance). The SpaceX lock-up expired Dec 8 (share counts conflict, press). Anthropic (ANT) enters the Nasdaq-100 on Dec 21; ~303M shares unlock Dec 15 (press)."

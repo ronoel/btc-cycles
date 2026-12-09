@@ -372,7 +372,6 @@ hv_l:"Bottom checklist",
 hv_fam:"{0} of {3} signal families lit, {1} of {4} signals active, {2} partial",
 hv_above:"Not buying yet. The next buy zone starts at {0}, {1}% below today.",
 hv_none:"Below the plan’s last band: only the reserved tranche remains, for a forced corporate-treasury sale.",
-hv_in:"Price is inside the {0} zone: this tranche buys now.",
 hv_band_wait:"Price is inside the {0} zone, but it buys only after a weekly close below {1} (Sunday’s close, checked Monday).",
 hv_bought:"Price is inside the {0} zone; this tranche was already bought at the {1} weekly close.",
 hv_week:"Cycle clock",
@@ -504,7 +503,6 @@ hv_l:"Checklist do fundo",
 hv_fam:"{0} de {3} fam\u00edlias de sinais acesas, {1} de {4} sinais ativos, {2} parciais",
 hv_above:"Ainda sem comprar. A pr\u00f3xima zona de compra come\u00e7a em {0}, {1}% abaixo de hoje.",
 hv_none:"Abaixo da \u00faltima faixa do plano: resta s\u00f3 a parcela reservada, para uma venda for\u00e7ada de tesouraria corporativa.",
-hv_in:"O pre\u00e7o est\u00e1 dentro da zona {0}: esta parcela compra agora.",
 hv_band_wait:"O pre\u00e7o est\u00e1 dentro da zona {0}, mas ela s\u00f3 compra ap\u00f3s um fechamento semanal abaixo de {1} (fechamento de domingo, conferido na segunda).",
 hv_bought:"O pre\u00e7o est\u00e1 dentro da zona {0}; esta parcela j\u00e1 foi comprada no fechamento semanal de {1}.",
 hv_week:"Rel\u00f3gio do ciclo",
@@ -636,7 +634,6 @@ hv_l:"Checklist del piso",
 hv_fam:"{0} de {3} familias de se\u00f1ales encendidas, {1} de {4} se\u00f1ales activas, {2} parciales",
 hv_above:"A\u00fan sin comprar. La pr\u00f3xima zona de compra empieza en {0}, {1}% por debajo de hoy.",
 hv_none:"Por debajo de la \u00faltima banda del plan: solo queda el tramo reservado, para una venta forzada de tesorer\u00eda corporativa.",
-hv_in:"El precio est\u00e1 dentro de la zona {0}: este tramo compra ahora.",
 hv_band_wait:"El precio est\u00e1 dentro de la zona {0}, pero solo compra tras un cierre semanal por debajo de {1} (cierre del domingo, revisado el lunes).",
 hv_bought:"El precio est\u00e1 dentro de la zona {0}; este tramo ya se compr\u00f3 en el cierre semanal del {1}.",
 hv_week:"Reloj del ciclo",
@@ -969,9 +966,6 @@ function cv(n){return getComputedStyle(document.documentElement).getPropertyValu
 function fD(x,o){return new Date(typeof x==='number'?x:x+'T00:00:00Z').toLocaleDateString(locOf(),Object.assign({timeZone:'UTC'},o||{month:'short',day:'numeric'}))}
 // A completed weekly close: the Sunday daily candle whose UTC day has ended (Monday-open convention, §2b).
 function isWeeklyClose(k){return new Date(k.ts).getUTCDay()===0&&k.ts+864e5<=Date.now()}
-function lastWeeklyClose(){
-  for(let i=dailyK.length-1;i>=0;i--){const k=dailyK[i];if(isWeeklyClose(k))return {d:isoD(k.ts),c:k.close}}
-  return null}
 function upcomingEvents(now=new Date()){
   const t0=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate());
   return {t0,rows:EVENTS.map(e=>Object.assign({},e,{a:Date.parse(e.d+'T00:00:00Z')})).filter(e=>e.a>=t0).sort((x,y)=>x.a-y.a)}}
@@ -1086,9 +1080,9 @@ function nextAction(p,now=Date.now()){const i=[0,1,2].find(i=>!bandFired(i));if(
 // remains" is true only once all three are bought, and "below the last band" only under it (Dec 9, 2026).
 function verdictAction(p){const B3=LAD_BANDS.slice(0,3),lad=t('lad'),band=B3.findIndex(([lo,hi])=>p>=lo&&p<hi),below=B3.findIndex(([,hi],i)=>hi<=p&&!bandFired(i)),
   under=B3.findIndex((_,i)=>!bandFired(i));
-  // "buys now" only in the week after the close that fired the band; afterwards the tranche is already bought.
-  const f=band>=0&&bandFired(band),now=f&&f===lastWeeklyClose()?.d;
-  return band>=0?(!f?tf('hv_band_wait',lad[band].t,$(LAD_BANDS[band][1])):now?tf('hv_in',lad[band].t):tf('hv_bought',lad[band].t,fD(f)))
+  // A fired band reads as bought from the close that fired it — the same latch the plan bar and the price map show.
+  const f=band>=0&&bandFired(band);
+  return band>=0?(!f?tf('hv_band_wait',lad[band].t,$(LAD_BANDS[band][1])):tf('hv_bought',lad[band].t,fD(f)))
     :below>=0?tf('hv_above',$(B3[below][1]),Math.round((1-B3[below][1]/p)*100))
     :under>=0?tf('hv_under',lad[under].t,$(B3[under][1])):p<B3[2][0]?t('hv_none'):t('na_done')}
 // Falsifier tripwires: the levels named in `fal` (same order) and how far today is from each. A distance measures
@@ -1167,6 +1161,8 @@ function renderAnalysis(){
   renderEvents();
 }
 let _rz=null;window.addEventListener('resize',()=>{clearTimeout(_rz);_rz=setTimeout(()=>{if(lastC)renderPriceMap(lastC)},200)});
+// the map fits its labels by measuring them: measure again once the webfont has replaced the fallback
+document.fonts?.ready.then(()=>{if(lastC)renderPriceMap(lastC)});
 
 // ============ PROCESS BINANCE DATA ============
 function processKlines(klines){

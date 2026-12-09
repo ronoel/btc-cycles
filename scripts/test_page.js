@@ -23,7 +23,7 @@ for (; ; k++) { if (js[k] === '{') d++; else if (js[k] === '}' && --d === 0) bre
 const ctx = { console };
 vm.createContext(ctx);
 vm.runInContext('var ' + js.slice(li + 6, k + 1) + ';var lang="en";var dailyK=[];var etfData=null;', ctx);
-const need = ['t', 'fmt', 'tf', '$', 'isoD', 'LAD_BANDS', 'ETF_BAR', 'PM', 'etfSt', 'verdictAction', 'pmClampY', 'lastWeeklyClose', 'ATH', 'CYCLE_LOW', 'cycleLow', 'isWeeklyClose', 'fD', 'locOf', 'LOC', 'BAND_FIRED', 'bandFired', 'LAD_ALLOC', 'planBought', 'nextRead', 'nextAction', 'FAL', 'falDist', 'ocOldest'];
+const need = ['t', 'fmt', 'tf', '$', 'isoD', 'LAD_BANDS', 'ETF_BAR', 'PM', 'etfSt', 'verdictAction', 'pmClampY', 'ATH', 'CYCLE_LOW', 'cycleLow', 'isWeeklyClose', 'fD', 'locOf', 'LOC', 'BAND_FIRED', 'bandFired', 'LAD_ALLOC', 'planBought', 'nextRead', 'nextAction', 'FAL', 'falDist', 'ocOldest'];
 let missing = [];
 for (const n of need) { try { vm.runInContext(grab(n).replace(/^(const|let) /, 'var '), ctx) } catch (e) { missing.push(n) } }
 
@@ -63,7 +63,7 @@ ok(run('verdictAction(54000)') === run('tf("hv_band_wait",t("lad")[0].t,$(57000)
   run('Date.now=()=>' + (sun + 12 * 3600e3));        // Sunday noon: the weekly candle is still open
   ok(run('verdictAction(54000)') === run('tf("hv_band_wait",t("lad")[0].t,$(57000))'), 'an open Sunday candle does not fire the probe');
   run('Date.now=()=>' + (sun + D + 3600e3));         // Monday 01:00 UTC: closed at 56,500
-  ok(run('verdictAction(54000)') === run('tf("hv_in",t("lad")[0].t)'), 'a completed weekly close under $57K fires the probe');
+  ok(run('verdictAction(54000)') === run('tf("hv_bought",t("lad")[0].t,fD("2026-11-22"))'), 'a completed weekly close under $57K buys the probe');
   run('dailyK=' + JSON.stringify([{ ts: sun, close: 57000.5, low: 55500 }]));
   ok(run('bandFired(0)') === null, 'a weekly close at/above $57K does not fire the probe');
   // Core and capitulation use the same gate (Nov 21 numbers review): no "buys now" in $44-50K without a weekly
@@ -72,7 +72,7 @@ ok(run('verdictAction(54000)') === run('tf("hv_band_wait",t("lad")[0].t,$(57000)
   ok(run('verdictAction(47000)') === run('tf("hv_band_wait",t("lad")[1].t,$(50000))'), 'core band without a weekly close under $50K waits');
   ok(run('planBought()') === 20, 'a fired probe is 20% of the plan: ' + run('planBought()'));
   run('dailyK=' + JSON.stringify([{ ts: sun, close: 49000, low: 48000 }]));
-  ok(run('verdictAction(47000)') === run('tf("hv_in",t("lad")[1].t)'), 'a weekly close under $50K fires the core');
+  ok(run('verdictAction(47000)') === run('tf("hv_bought",t("lad")[1].t,fD("2026-11-22"))'), 'a weekly close under $50K buys the core');
   ok(run('planBought()') === 65, 'probe and core fired: 65% bought');
   run('dailyK=[]');
   ok(run('planBought()') === 0, 'nothing bought when nothing has fired');
@@ -82,7 +82,8 @@ ok(run('verdictAction(54000)') === run('tf("hv_band_wait",t("lad")[0].t,$(57000)
   ok(run('verdictAction(54000)') !== run('tf("hv_band_wait",t("lad")[0].t,$(57000))'), 'offline, a typed fired band does not wait');
   ok(run('planBought()') === 20, 'offline, the typed fired probe counts as bought: ' + run('planBought()'));
   run('BAND_FIRED=[null,null,null]');
-  // "buys now" only in the week after the firing close; a later re-entry says it was already bought (code review).
+  // Redesign, Dec 9, 2026: a fired band reads as bought in the firing week too — the verdict said "buys now" right
+  // above a plan bar and a price map that already marked the tranche bought. A later re-entry reads the same.
   run('dailyK=' + JSON.stringify([{ ts: sun, close: 56500, low: 55500 }, { ts: sun + 7 * D, close: 62000, low: 60000 }]));
   run('Date.now=()=>' + (sun + 8 * D + 3600e3));     // Monday after the second Sunday
   ok(run('verdictAction(55000)') === run('tf("hv_bought",t("lad")[0].t,fD("2026-11-22"))'), 'a band fired at an earlier close reads as bought');
@@ -135,17 +136,6 @@ ok(run('pmClampY(-40)') === run('PM.top') && run('pmClampY(900)') === run('PM.bo
 // 'off' while the row read the live figure).
 ok(run('etfSt(1.6)') === 'on' && run('etfSt(0.2)') === 'part' && run('etfSt(-1.55)') === 'off', 'etfSt thresholds');
 ok(run('etfSt(ETF_BAR)') === 'on', 'etfSt uses ETF_BAR');
-
-// The band gates read the last COMPLETED Sunday close from dailyK.
-const day = 864e5, sun = Date.UTC(2026, 10, 8);       // Sun Nov 8, 2026
-run('dailyK=' + JSON.stringify([{ ts: sun - day, close: 1 }, { ts: sun, close: 74851.44 }, { ts: sun + day, close: 2 }]));
-const w = run('lastWeeklyClose()');
-ok(w && w.d === '2026-11-08' && w.c === 74851.44, 'last weekly close is the Nov 8 Sunday candle: ' + JSON.stringify(w));
-// ...and skips a Sunday candle whose UTC day has not ended (its close is still moving).
-run('dailyK=' + JSON.stringify([{ ts: sun - 7 * day, close: 78354 }, { ts: sun - day, close: 1 }, { ts: sun, close: 74000 }]));
-run('Date.now=()=>' + (sun + 12 * 3600e3));            // Sunday noon UTC
-const w2 = run('lastWeeklyClose()');
-ok(w2 && w2.d === '2026-11-01' && w2.c === 78354, 'in-progress Sunday is skipped: ' + JSON.stringify(w2));
 
 // The price map's cycle low is the lowest daily LOW since the ATH, live from dailyK, not a typed constant: the
 // constant read "Cycle low, Jul 1" at $57,800 after Binance printed $57,778 on Nov 20, 2026 (interim check, Nov 21).

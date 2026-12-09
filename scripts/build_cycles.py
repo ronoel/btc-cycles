@@ -11,21 +11,21 @@ C1/C2 ordering at week 47, and were off by as much as 58.6 p.p. through the run-
     python3 scripts/build_cycles.py --verify   # check them, exit 1 on drift
     python3 scripts/build_cycles.py --print    # dump the lines, touch nothing
 
-Convention, matched to how cycle 4 is built at runtime (`processKlines`) and to how
-the click-to-compare panel reads history (`calcAtWeek`):
+Convention, matched to how cycle 4 is built at runtime (`processKlines`):
 
-  x  weeks from the cycle ATH date, floor()ed, from -82 (the ch1 axis minimum)
-     to +140 (its maximum)
+  x  weeks from the cycle ATH date, floor()ed, from -82 to +140 (the page's chart
+     draws week 0 onward since the Dec 9, 2026 redesign; the run-up is kept so
+     the arrays and `--verify` did not have to change)
   y  close / ATH_const - 1, in percent, one decimal, where the close is the last
      one at or before ATH_date + 7x days and ATH_const is the published intraday
-     high already in `CYCLE_ATHS`
+     high (the cycle table below)
   x=0 is pinned to y=0. No cycle closes at its own intraday high, so an unpinned
      week 0 would read -4% to -6% for cycles 1-3 against a hard 0 for cycle 4 --
      the four lines would miss each other at the very point the chart aligns them
      on. The pin costs one week of fidelity and is the same seed `processKlines`
      already writes for cycle 4.
 
-Sources: Binance BTCUSDT wherever it exists, because that is what `calcAtWeek` and
+Sources: Binance BTCUSDT wherever it exists, because that is what the page and
 the retro-calibration already read, and Bitstamp BTC/USD only to backfill what
 predates it. Binance's BTCUSDT starts Aug 17, 2017 -- *after* cycle 2's window
 opens (week -82 = May 22, 2016), which is why the old array had to be hand-drawn
@@ -48,7 +48,7 @@ UA = {"User-Agent": "btc-cycles/1.0 (+https://github.com/ronoel/btc-cycles)"}
 W_MIN, W_MAX = -82, 140
 DAY = 86400
 
-# name, ATH date, published intraday ATH (must equal CYCLE_ATHS in index.html)
+# name, ATH date, published intraday ATH (the same levels the page plots cycles 1-3 against)
 CYCLES = [
     ("D1", datetime.date(2013, 11, 30), 1150.0),
     ("D2", datetime.date(2017, 12, 17), 19783.0),
@@ -138,7 +138,7 @@ def series(ath_date, ath):
         target = ath_date + datetime.timedelta(days=w * 7)
         if target > days[-1] or target < days[0]:
             continue
-        # last close at or before the target day, matching calcAtWeek()
+        # last close at or before the target day
         d = max(x for x in days if x <= target)
         if (target - d).days > 7:       # a gap that wide is not a close, it's a guess
             continue

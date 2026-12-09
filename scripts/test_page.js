@@ -23,7 +23,7 @@ for (; ; k++) { if (js[k] === '{') d++; else if (js[k] === '}' && --d === 0) bre
 const ctx = { console };
 vm.createContext(ctx);
 vm.runInContext('var ' + js.slice(li + 6, k + 1) + ';var lang="en";var dailyK=[];var etfData=null;', ctx);
-const need = ['t', 'tf', '$', 'isoD', 'LAD_BANDS', 'TRIG_BAR', 'PM', 'etfSt', 'verdictAction', 'pmClampY', 'lastWeeklyClose', 'CBP_LAST', 'cbpStreak', 'ATH', 'CYCLE_LOW', 'cycleLow', 'isWeeklyClose', 'fD', 'locOf', 'LOC', 'BAND_FIRED', 'bandFired', 'LAD_ALLOC', 'trigPct', 'ocOldest'];
+const need = ['t', 'fmt', 'tf', '$', 'isoD', 'LAD_BANDS', 'ETF_BAR', 'PM', 'etfSt', 'verdictAction', 'pmClampY', 'lastWeeklyClose', 'ATH', 'CYCLE_LOW', 'cycleLow', 'isWeeklyClose', 'fD', 'locOf', 'LOC', 'BAND_FIRED', 'bandFired', 'LAD_ALLOC', 'planBought', 'nextRead', 'nextAction', 'FAL', 'falDist', 'ocOldest'];
 let missing = [];
 for (const n of need) { try { vm.runInContext(grab(n).replace(/^(const|let) /, 'var '), ctx) } catch (e) { missing.push(n) } }
 
@@ -44,10 +44,10 @@ ok(/\$57,000, 23% below/.test(run('verdictAction(74000)')), 'verdict at 74000 na
 ok(/\$50,000/.test(run('verdictAction(51000)')), 'verdict at 51000 names the next band down ($50K)');
 run('BAND_FIRED=' + SHIPPED_BF);
 // The shipped offline fallback (Dec 7, 2026 Monday check: the Dec 6 close, $46,428.74, fired probe and core, not
-// capitulation): with no candles the core band must not read "waits" and the trigger has nothing left to deploy.
+// capitulation): with no candles the core band must not read "waits" and the plan bar shows 65% bought.
 run('dailyK=[]');
 ok(run('verdictAction(46700)') !== run('tf("hv_band_wait",t("lad")[1].t,$(50000))'), 'shipped BAND_FIRED: core does not wait offline');
-ok(run('trigPct()') === 0, 'shipped BAND_FIRED: trigger has nothing left: ' + run('trigPct()'));
+ok(run('planBought()') === 65, 'shipped BAND_FIRED: 65% of the plan is bought: ' + run('planBought()'));
 ok(run('verdictAction(42000)') === run('tf("hv_band_wait",t("lad")[2].t,$(44000))'), 'shipped BAND_FIRED: capitulation still waits');
 // Above a fired band the verdict must name the next band not yet bought (Dec 7, 2026: with probe and core bought, a
 // bounce to $51K read "the $50,000 zone starts 2% below" — a tranche already bought).
@@ -70,17 +70,17 @@ ok(run('verdictAction(54000)') === run('tf("hv_band_wait",t("lad")[0].t,$(57000)
   // close under $50K — the old core column needed Puell < 0.5, which today means ~$38K.
   run('dailyK=' + JSON.stringify([{ ts: sun, close: 56500, low: 55500 }]));
   ok(run('verdictAction(47000)') === run('tf("hv_band_wait",t("lad")[1].t,$(50000))'), 'core band without a weekly close under $50K waits');
-  ok(run('trigPct()') === 45, 'trigger deploys only the core once the probe has fired: ' + run('trigPct()'));
+  ok(run('planBought()') === 20, 'a fired probe is 20% of the plan: ' + run('planBought()'));
   run('dailyK=' + JSON.stringify([{ ts: sun, close: 49000, low: 48000 }]));
   ok(run('verdictAction(47000)') === run('tf("hv_in",t("lad")[1].t)'), 'a weekly close under $50K fires the core');
-  ok(run('trigPct()') === 0, 'nothing left for the trigger once probe and core fired');
+  ok(run('planBought()') === 65, 'probe and core fired: 65% bought');
   run('dailyK=[]');
-  ok(run('trigPct()') === 65, 'trigger deploys 65% when nothing has fired');
+  ok(run('planBought()') === 0, 'nothing bought when nothing has fired');
   // Offline (code review, Nov 21): with no candles a band the Monday check recorded as fired must not read
-  // "waits", and the trigger must not count it again.
+  // "waits", and the plan bar must count it.
   run('dailyK=[];BAND_FIRED=["2026-11-22",null,null]');
   ok(run('verdictAction(54000)') !== run('tf("hv_band_wait",t("lad")[0].t,$(57000))'), 'offline, a typed fired band does not wait');
-  ok(run('trigPct()') === 45, 'offline, the trigger skips the typed fired probe: ' + run('trigPct()'));
+  ok(run('planBought()') === 20, 'offline, the typed fired probe counts as bought: ' + run('planBought()'));
   run('BAND_FIRED=[null,null,null]');
   // "buys now" only in the week after the firing close; a later re-entry says it was already bought (code review).
   run('dailyK=' + JSON.stringify([{ ts: sun, close: 56500, low: 55500 }, { ts: sun + 7 * D, close: 62000, low: 60000 }]));
@@ -88,7 +88,40 @@ ok(run('verdictAction(54000)') === run('tf("hv_band_wait",t("lad")[0].t,$(57000)
   ok(run('verdictAction(55000)') === run('tf("hv_bought",t("lad")[0].t,fD("2026-11-22"))'), 'a band fired at an earlier close reads as bought');
   run('Date.now=realNow'); }
 run('BAND_FIRED=' + SHIPPED_BF);
-ok(run('verdictAction(30000)') === run('t("hv_none")'), 'verdict under every band says only the reserve is left');
+// Under every band (redesign, Dec 9, 2026): the old verdict said "only the reserved tranche remains" at $30K with the
+// capitulation gate not fired — but that tranche still buys at the next weekly close, and the next-buy line said so
+// right under it. "Only the reserve" needs all three bought; "below the last band" needs price under it.
+ok(run('verdictAction(30000)') === run('tf("hv_under",t("lad")[2].t,$(44000))'), 'under every band with capitulation unfired: it still buys at the weekly close');
+run('BAND_FIRED=["2026-12-06","2026-12-06","2026-12-13"]');
+ok(run('verdictAction(30000)') === run('t("hv_none")'), 'all three bought, under the last band: only the reserve is left');
+ok(run('verdictAction(60000)') === run('t("na_done")'), 'all three bought, above the bands: does not say "below the last band"');
+ok(run('nextAction(60000)') === null && run('planBought()') === 100, 'all three bought: no next action, 100% bought');
+run('BAND_FIRED=' + SHIPPED_BF);
+
+// Next-buy line (redesign, Dec 9, 2026): the first tranche not yet bought, its gate, its share, the distance and
+// the Monday that reads the next weekly close. Shipped state: probe and core bought Dec 6, capitulation waits.
+{ const wed = Date.UTC(2026, 11, 9, 7), na = run('nextAction(48710,' + wed + ')');
+  ok(na.i === 2 && na.gate === 44000 && na.alloc === 35 && na.pct === 10, 'next action at $48,710 is capitulation, $44K, 35%, 10% below: ' + JSON.stringify(na));
+  ok(na.read === Date.UTC(2026, 11, 14), 'next read from Wed Dec 9 is Mon Dec 14');
+  ok(run('nextAction(43000,' + wed + ').pct') <= 0, 'price already under the gate: distance is not positive');
+  ok(run('nextRead(' + Date.UTC(2026, 11, 13, 23) + ')') === Date.UTC(2026, 11, 14), 'next read from Sunday is the next day');
+  ok(run('nextRead(' + Date.UTC(2026, 11, 14, 0, 30) + ')') === Date.UTC(2026, 11, 21), 'on a Monday the next read is a week out');
+  run('dailyK=[];BAND_FIRED=[null,null,null]');
+  ok(run('nextAction(74000,' + wed + ').i') === 0 && run('nextAction(74000,' + wed + ').pct') === 23, 'nothing fired: the probe is next, 23% below $74K'); }
+run('BAND_FIRED=' + SHIPPED_BF);
+
+// Falsifier tripwires: each distance measures one leg (price, week, count) of the falsifier at the same index of `fal`.
+{ const d = run('falDist({p:48710,w:61,act:7,low:40832.87})');
+  ok(d.length === run('t("fal").length'), 'one distance per falsifier: ' + d.length);
+  ok(d[0].v === 159 && !d[0].hit, 'new high is +159% from $48,710: ' + d[0].v);
+  ok(d[1].v === 85 && !d[1].hit, '$90K is +85%: ' + d[1].v);
+  ok(d[2].v === 9 && !d[2].hit, 'week 70 is 9 weeks from week 61: ' + d[2].v);
+  ok(d[3].v === 38 && !d[3].hit, '$30K is 38% below: ' + d[3].v);
+  ok(d[4].v === 7 && d[4].hit === false, 'signal count passes through and never reads as reached');
+  ok(d.every(x => x.m >= 0 && x.m <= 1), 'meters stay within 0..1');
+  const h = run('falDist({p:127000,w:71,act:0,low:29000})');
+  ok(h[0].hit && h[1].hit && h[2].hit && h[3].hit && h.every(x => x.m >= 0 && x.m <= 1), 'reached levels are flagged and meters clamp');
+  ok(run('falDist({p:48710,w:61,act:7,low:29500})')[3].hit, 'a cycle low under $30K counts even after a bounce'); }
 
 // The on-chain stale badge names the oldest reading (Dec 7, 2026: CoinMetrics fills four series to Dec 6 while
 // SOPR/Puell/STH stay at Nov 30 — the badge read the realized-price date and would have said Dec 6).
@@ -98,12 +131,12 @@ ok(run('ocOldest({})') === null, 'ocOldest of nothing is null');
 // The now marker must stay on the drawn scale (code review: $100K drew over the ATH caption).
 ok(run('pmClampY(-40)') === run('PM.top') && run('pmClampY(900)') === run('PM.bot') && run('pmClampY(200)') === 200, 'price-map now marker is clamped');
 
-// ETF status: the confirmation card and the checklist row share one rule and one threshold
-// (code review: the card was a hand-set 'off' while leg 3 and the row read the live figure).
+// ETF status: one rule and one threshold for the checklist row (code review: a since-retired card was a hand-set
+// 'off' while the row read the live figure).
 ok(run('etfSt(1.6)') === 'on' && run('etfSt(0.2)') === 'part' && run('etfSt(-1.55)') === 'off', 'etfSt thresholds');
-ok(run('etfSt(TRIG_BAR.etf)') === 'on', 'etfSt uses TRIG_BAR.etf');
+ok(run('etfSt(ETF_BAR)') === 'on', 'etfSt uses ETF_BAR');
 
-// Leg 1 reads the last COMPLETED Sunday close from dailyK.
+// The band gates read the last COMPLETED Sunday close from dailyK.
 const day = 864e5, sun = Date.UTC(2026, 10, 8);       // Sun Nov 8, 2026
 run('dailyK=' + JSON.stringify([{ ts: sun - day, close: 1 }, { ts: sun, close: 74851.44 }, { ts: sun + day, close: 2 }]));
 const w = run('lastWeeklyClose()');
@@ -113,13 +146,6 @@ run('dailyK=' + JSON.stringify([{ ts: sun - 7 * day, close: 78354 }, { ts: sun -
 run('Date.now=()=>' + (sun + 12 * 3600e3));            // Sunday noon UTC
 const w2 = run('lastWeeklyClose()');
 ok(w2 && w2.d === '2026-11-01' && w2.c === 78354, 'in-progress Sunday is skipped: ' + JSON.stringify(w2));
-
-// Leg 2's "negative N closes in a row" is derived from the run's first close, not typed: the Nov 10, 2026 pass
-// typed 66 for the Nov 8 close, whose run (Sep 5–Nov 8, measured from Coinbase/Binance daily closes) is 65.
-ok(run('cbpStreak({d:"2026-11-08",from:"2026-09-05"})') === 65, 'premium run Sep 5–Nov 8 is 65 closes');
-ok(run('cbpStreak({d:"2026-11-11",from:"2026-09-05"})') === 68, 'premium run Sep 5–Nov 11 is 68 closes');
-ok(run('cbpStreak({d:"2026-11-15",from:"2026-09-05"})') === 72, 'premium run Sep 5–Nov 15 is 72 closes');
-ok(run('cbpStreak(CBP_LAST)') === 93, 'the shipped CBP_LAST (Dec 6) renders a run of 93');
 
 // The price map's cycle low is the lowest daily LOW since the ATH, live from dailyK, not a typed constant: the
 // constant read "Cycle low, Jul 1" at $57,800 after Binance printed $57,778 on Nov 20, 2026 (interim check, Nov 21).

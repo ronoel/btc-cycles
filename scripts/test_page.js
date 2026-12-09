@@ -89,6 +89,8 @@ ok(run('verdictAction(54000)') === run('tf("hv_band_wait",t("lad")[0].t,$(57000)
   ok(run('verdictAction(55000)') === run('tf("hv_bought",t("lad")[0].t,fD("2026-11-22"))'), 'a band fired at an earlier close reads as bought');
   run('Date.now=realNow'); }
 run('BAND_FIRED=' + SHIPPED_BF);
+// PT/ES dates end in an abbreviation dot ("6 de dez."): a template that ends on {1}. rendered "dez.." (Dec 9, 2026).
+for (const lg of ['en', 'pt', 'es']) ok(!/\.\./.test(run('lang="' + lg + '";var _v=verdictAction(47000);lang="en";_v')), 'no doubled period in the ' + lg + ' bought verdict');
 // Under every band (redesign, Dec 9, 2026): the old verdict said "only the reserved tranche remains" at $30K with the
 // capitulation gate not fired — but that tranche still buys at the next weekly close, and the next-buy line said so
 // right under it. "Only the reserve" needs all three bought; "below the last band" needs price under it.

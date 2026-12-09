@@ -23,6 +23,53 @@ thing you decided *not* to change** goes here.
 
 ---
 
+## 2026-12-09 (interim check) — Pre-FOMC: two ETF inflow sessions, Polymarket $40K 47% → 34%; Dec 13 capitulation gate ~15–19% (options); nothing fired; Fable review
+
+Owner asked to update, search news/agenda, have the analysis reviewed by Fable, and recommend. **Interim check, not a research
+pass:** `an_asof` stays Dec 1, `ev_asof` stays Nov 10. **No band, allocation, weight, threshold, trigger leg, `st`, `TRIG_ST`,
+`BAND_FIRED`, `CYCLE_LOW` or `CBP_LAST` changed; no new probability.** Reads Dec 9 10:09–10:15 UTC. One sonnet subagent
+(press), one fable subagent (read-only review of the draft). Disclosure as before: the assistant is built by Anthropic.
+
+**Market (read):** Binance $48,470 (10:10 UTC); daily closes Dec 7 47,428.06, Dec 8 47,328.08 (low 46,191.05). Coinbase premium
+raw Dec 8 −0.094% (47,283.62 vs 47,328.08) — run still negative. Funding 7-day avg +0.0016%/8h. DVOL ~74.6. On-chain
+(CoinMetrics, Dec 8): RP $51,476, MVRV 0.920, NUPL −0.087, Z −0.133; STH basis $64,222 → live STH-MVRV ~0.75 (the 0.83 print is
+Dec 2). Polymarket (Gamma, 10:10 UTC, year-end touch): ↓$40K 34.15, ↓$35K 14.9, ↓$30K 7.15, ↓$25K 4.15, ↓$20K 2.65; ↑$90K
+1.35, ↑$100K 1.15. Deribit (10:10 UTC): Dec 25 OI calls 115.5K / puts 87.7K BTC (largest 80K C, 45K P, 35K P); Dec 11 ATM IV
+~85%, 44K put 108%; Dec 18 44K 86%.
+
+**Dec 13 capitulation gate, market-implied (lognormal at strike IV, T 4.58 d):** P(close < $44K) 16.9% (86%) – 23.0% (108%);
+total-variance interpolation 18.8%; strike-IV lognormal overstates a digital under put skew, so **~15–19%**. < $40K ~5%.
+Fable's flat-vol, zero-drift model: ~41–45% for at least one weekly close < $44K through Dec 27 (a model, not a price).
+
+**Press (subagent, secondary):** FOMC today 19:00 UTC (chair Warsh), +25bp ~95%, 50bp ~5%; dots/2027 the risk. CPI Dec 10
+consensus not verified (one unverified −0.1% m/m headline snippet; prior levels disagree 3.7/3.9% y/y). CR Dec 11: no deal,
+talks tie defense money to Iran-war provisions; no odds. ETF: week Dec 1–4 −$1.8B (IBIT −$1.54B, its record weekly outflow);
+Dec 7 +$214M (IBIT −$120M), Dec 8 +$418M (one source dates the $214M to Dec 8). `d5` −1.16 implies an unsourced positive day
+(~Dec 2) — the outflow run ended before Dec 7. Nvidia late-filing notice Dec 4 (material weaknesses, board probe), five
+straight losses, 10-Q due Dec 9; Tesla −10% Dec 7 (SpaceX merger talks ended). S&P 7,209.54 Dec 7, 7,257.08 Dec 8. SpaceX
+lock-up lapsed Dec 8 (328M / 798M / 912M shares, sources conflict); no Dec 8–9 price found. ANT: no Dec 7–9 price found;
+NDX recon Dec 11; ~303M shares unlock Dec 15. BoJ Dec 17–18 hike to 1.5% ~86–89%; USD/JPY 160.7. Quantum story: the trigger
+was a Dec 2 NSA/CISA/White House post-quantum migration push; P=BQP rumour unverified; BIP-360/361 still drafts. No exploit,
+failure or depeg > $100M found Dec 6–9. Fear & Greed 4 (Dec 8). Strategy: nothing after the Dec 7 8-K.
+
+**Fable review — adopted corrections to the draft:** (1) −62% was spot; the low is −67.7% intraday / −65.9% close, already
+past the ~$44K (−65%) marker; (2) −17% close vs RP is *shallower* than 2018 (−31%) and 2022 (−25%), not "within" them, and
+the 133–304 days list dropped 2020 (6 days); (3) "a weekly hold above RP = first evidence the low is in" rejected: 2022 had
+MVRV > 1 on Aug 25, Sep 10–12 (Sep 11 a weekly close) and Nov 4–5 before the Nov 21 low (history.json) — and the page
+issues no low-is-in estimate; (4) Dec 1 short-term call not scored early (Dec 14 as registered; P(< $57K) ~95–97% now);
+(5) hand count 7 of 15 on, 2 of 4 families (valuation, capitulation), flows and macro dark — not rendered, unverified on page.
+Also from the review: upside paths leave the plan nothing to do (`trigPct()` = 0); funding is flat-positive, no short crowd.
+
+**Short-term read (not a new registered call; the Dec 1 call scores Dec 14):** no edge; market odds for the Dec 13 close
+< $44K ~17%, $44–50K ~47%, > $50K ~35%.
+
+**Edited (en/pt/es):** `mac` Fed policy / ETF flows / Crypto shock / Events / Stocks, `cvp[3]`, `hv_prob_v`. ES `mac` line
+re-serialized: a few literal accents became `\uXXXX` (convention; renders the same).
+**Checked:** `node scripts/test_page.js` 40 passed; parity 136/136, `mac` `e`/`k` equal, `ev` ids equal; sweep for 46.7 /
+23.4% / "47% for" / 1.9% → only cycle-chart coordinates. **Not done:** headless render, `bs` static rows, Strategy mNAV.
+
+---
+
 ## 2026-12-07 (agenda update) — Strategy Dec 7 8-K: bought 500 BTC, sold none; SpaceX lock-up size per TradingKey
 
 Owner asked for today's agenda updates and their likely BTC impact, then to record them. **Row edits only:** `an_asof` /

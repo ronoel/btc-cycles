@@ -23,6 +23,56 @@ thing you decided *not* to change** goes here.
 
 ---
 
+## 2026-12-11 (interim check) — Hawkish FOMC + CPI sell-off undid the $51K bounce; Dec 13 capitulation gate ~9% (options); Polymarket $40K 36%; nothing fired, plan unchanged
+
+Owner asked to update the data, review the analyses and recommend. **Interim check, not a research pass:** `an_asof` stays
+Dec 1, `ev_asof` stays Nov 10. **No band, allocation, gate, threshold, `st`, `BAND_FIRED` or `CYCLE_LOW` changed; no new
+probability.** Reads Dec 11 23:31–23:40 UTC. One sonnet subagent (press). Disclosure as before: the assistant is built by Anthropic.
+
+**Market (read):** Binance $46,897.59 (23:31 UTC); daily closes Dec 9 50,433.05 (high 51,100.24), Dec 10 46,920.25, Dec 11
+46,897.59 (low 45,649.23). Coinbase closes Dec 9 50,438.99, Dec 10 46,884.03 (raw premium −0.08%). Funding 7-day avg
++0.0007%/8h (flat, no short crowd). DVOL 70.0. On-chain (CoinMetrics, Dec 10): RP $51,310, MVRV 0.916, NUPL −0.092, Z −0.139;
+spot −8.6% under RP. BGeometrics rows (SOPR, Puell, STH-MVRV) still dated Dec 4 (`stale: onchain`). `etf` (Dec 10): d5 +0.23,
+d20 −4.93. Polymarket (Gamma, Dec 11 ~23:35 UTC, year-end touch): ↓$45K 78.5, ↓$40K 35.65, ↓$35K 13.95, ↓$30K 6.65,
+↓$25K 2.95; ↑$55K 23.5, ↑$60K 6.5, ↑$70K 1.1. ↓$45K, ↑$55K and ↑$60K are probably re-listed contracts ("back below/above"),
+not new extremes; not checked per contract.
+
+**Dec 13 capitulation gate (weekly close < $44K), market-implied:** Deribit 44K put mark IV 63% (13DEC, 08:00) and 75% (18DEC);
+total-variance interpolation to Dec 14 00:00 UTC (48.5 h) → 68%, lognormal digital **10.9%**; strike-IV lognormal overstates a
+digital under put skew, so **~8–10%**. Close > $50K ~5–7%. Range $44–50K ~85%.
+
+**Press (subagent, secondary):** FOMC Dec 9 +25bp to 4.00–4.25%, unanimous; 2027 median dot 4.6% (from 4.1%), longer-run 3.4%;
+no forward guidance; BTC rejected at $48K after the decision. CPI Dec 10 headline −0.1% m/m, 3.7% y/y (in line), core +0.2%,
+2.9%; S&P 500 7,258.07 → 7,046.57 (−2.9%) and Nasdaq −3.0% that day (Yahoo chart API, read; cause not attributed); Polymarket Jan hike ~69%. CR: House passed Dec 9 (through Mar 19, no Iran provisions),
+Senate advanced it Dec 11 85–14 (procedural, per govexec/ABC); final passage not confirmed at the read — a brief weekend lapse
+was still possible (Washington Times); a long lapse would delay PPI (Dec 15). ETF (SoSoValue via press): Dec 7 +213.9, Dec 8 +418.1, Dec 9
+~+177.1, Dec 10 ~−41. Strategy: nothing after the Dec 7 8-K (500 BTC bought at $48,270; 853,000 BTC, avg $75,409). No confirmed
+exploit/depeg/failure > $100M Dec 8–11 (one ffnews item on the Oct 29 Binance theft, uncorroborated). BoJ Dec 18 hike ~75–86%
+(Dec 1 figures; no newer). ANT: closed $115.68 Dec 7; ~303M shares unlock Dec 15; NDX entry Dec 21 (confirmation disputed in press).
+SpaceX lock-up lapsed Dec 8, closes Dec 8 $135.13, Dec 9 $137.98. Fear & Greed: no current figure found.
+
+**Review.** The Dec 9 bounce peaked at $51,100 intraday, just under the Realized Price ($51.3K, Dec 10), and closed at $50,433.
+No inference drawn from that: in 2022 price got back above RP several times before the Nov 21 low (Dec 9 entry). The macro side
+worsened (second Warsh hike, higher 2027 dots, equities −3%), but the crypto-specific side improved slightly: ETF flows near
+flat after −$6.2B in November, funding flat, no new shock. Nothing in this read argues for changing the plan either way: the
+probe + core tranches (65%) fired at the Dec 6 close ($46,429) and buy at market during that week (range $45.6–51.1K; the
+owner's fills are not known here); the 35% capitulation tranche waits for a weekly close under $44K,
+which the options price at ~9% for Sunday and Polymarket at ~36% for a touch of $40K by year-end.
+
+**Short-term read (not a new registered call):** no edge; Dec 13 close < $44K ~9%, $44–50K ~85%, > $50K ~6%. Next risk cluster
+Dec 15–18: ANT lock-up + PPI (Dec 15), BoE (Dec 17), BoJ (Dec 18). The Dec 1 call is scored Dec 14 as registered.
+
+**Falsifiers (hand-checked, not rendered):** none fired — no ATH, the low ($40,833) is above $30K, week 70 is Feb 8, 2027.
+Checklist static rows unchanged (5 off, 2 partial; 8 live); the family count was not rendered.
+
+**Edited (en/pt/es):** `mac` Fed policy / ETF flows / Stocks (S&P figure read, not press), `hv_odds_n` 34% → 36%, `hv_odds_v` date → Dec 11. Past `EVENTS`
+rows and `ev` text deleted: `avgo_q4`, `fomc_dec`, `cpi_nov`, and `cr` + `ndx_recon` (Dec 11, expiring
+within the hour) (36 → 31 rows).
+**Checked:** `node scripts/test_page.js` 55 passed; parity 96/96, `mac` `e`/`k` and `bs` `k`/`st` equal, `ev` ids equal, no
+orphan text; sweep for "34%" / "Dec 9)" → 0 hits. **Not done:** headless render, `bs` static rows, Strategy mNAV, BGeometrics staleness (source side).
+
+---
+
 ## 2026-12-09 (page redesign) — Essentials only, visual first; buy-now trigger and falsifier #6 retired; readiness % removed
 
 Owner: the page carries too much; keep what matters most and make it read at a glance. **Presentation and scope change, not a

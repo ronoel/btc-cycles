@@ -44,7 +44,7 @@ Nov 20 (142 days). SpaceX lock-up lapsed Dec 8, 179 days after its Jun 12 debut.
   Feb 2) have no SpaceX counterpart.
 
 **Scoring, fixed now (Binance BTCUSDT daily, UTC):**
-1. **Index-buy anchor** — scored Dec 14: hit if the lowest daily low of Dec 12–13 is the lowest low of Dec 6–20 (read Dec 21).
+1. **Index-buy anchor** — scored Dec 21: hit if the lowest daily low of Dec 12–13 is the lowest low of Dec 6–20.
 2. **Rally top** — scored May 10, 2027: take the highest daily close between Dec 5, 2026 and Apr 26, 2027. Timing hit if it
    falls Feb 11–Mar 11, 2027 (±14 d); depth hit if it is $55.6K–67.9K (+36% to +66%, i.e. ±15 points of the +51%).
 3. **Low break** — scored May 10, 2027: hit if a daily low under $40,832.87 first prints Apr 12–May 10, 2027 (±14 d); a break

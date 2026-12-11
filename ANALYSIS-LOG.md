@@ -23,6 +23,40 @@ thing you decided *not* to change** goes here.
 
 ---
 
+## 2026-12-11 (scenario registered) — SpaceX analog mapped past the low: rally top ~Feb 25, 2027, low break ~Apr 26, 2027 (N = 1, not a forecast)
+
+Owner asked when the analog puts the bottom, then to record the post-low mapping as a dated scenario to score later. **Log
+only: no page key, band, gate, threshold or probability changed; the plan does not use this.** Disclosure as before: the
+assistant is built by Anthropic.
+
+**Where the analog put the low (from the Dec 7 table):** debut → low +18/+19 d → Dec 7–8; S-1 → low +41/+42 d → Dec 6–7;
+depth −24/−25% from the S-1 → ~$60K. Actual so far: Dec 5, $40,832.87 (+16 d after the debut, +40 after the S-1) — timing
+within 1–3 days, depth double. Index-buy anchor (low 5–6 days before the last close ahead of the Dec 21 NDX entry) → Dec 12–13,
+still open.
+
+**SpaceX after its low (Binance):** Jul 1, 2026 low $57,800.19 → Sep 21 peak $87,395.67 (+51.2%, 82 days) → the Jul 1 low broke
+Nov 20 (142 days). SpaceX lock-up lapsed Dec 8, 179 days after its Jun 12 debut.
+
+**Mapped onto Anthropic (day 0 = Dec 5, 2026 low $40,832.87), mechanical:**
+- Rally top ~**Feb 25, 2027**, ~**$61.7K** (+51.2%).
+- Low tested and broken ~**Apr 26, 2027**.
+- Main lock-up equivalent ~May 17, 2027 (Nov 19 debut + 179 d); Anthropic's early tranches (~303M Dec 15, the rest through
+  Feb 2) have no SpaceX counterpart.
+
+**Scoring, fixed now (Binance BTCUSDT daily, UTC):**
+1. **Index-buy anchor** — scored Dec 14: hit if the lowest daily low of Dec 12–13 is the lowest low of Dec 6–20 (read Dec 21).
+2. **Rally top** — scored May 10, 2027: take the highest daily close between Dec 5, 2026 and Apr 26, 2027. Timing hit if it
+   falls Feb 11–Mar 11, 2027 (±14 d); depth hit if it is $55.6K–67.9K (+36% to +66%, i.e. ±15 points of the +51%).
+3. **Low break** — scored May 10, 2027: hit if a daily low under $40,832.87 first prints Apr 12–May 10, 2027 (±14 d); a break
+   before Apr 12 is "early", none by May 10 is "no break".
+If a new cycle low prints before any of these is scored, the mapping is void from that date (day 0 moved), recorded as such.
+
+**Caveats:** N = 1; the depth already diverged by a factor of two; the IPO-drain test closed "not evidenced" and the Oct 29
+seven-IPO study found no consistent BTC effect; the December fall has its own named causes (quantum scare, AI trade, >$7B
+liquidations, Fed hikes). Path similarity is not causation.
+
+---
+
 ## 2026-12-11 (interim check) — Hawkish FOMC + CPI sell-off undid the $51K bounce; Dec 13 capitulation gate ~9% (options); Polymarket $40K 36%; nothing fired, plan unchanged
 
 Owner asked to update the data, review the analyses and recommend. **Interim check, not a research pass:** `an_asof` stays

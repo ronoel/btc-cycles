@@ -96,6 +96,23 @@ a:focus-visible,button:focus-visible,.tip:focus-visible{outline:2px solid var(--
 .pm-lv{stroke:var(--ink3);stroke-dasharray:3 4}.pm-lead{stroke:var(--ink3)}.pm-axis{stroke:var(--ink);stroke-width:1.5}
 .pm-fl{fill:var(--ink)}
 .pm-p{fill:var(--ink);font-size:14px;font-weight:600;font-stretch:112%}.pm-n{fill:var(--ink2);font-size:11.5px}.pm-ath{fill:var(--ink3);font-size:12px}
+.rp-facts{grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0 28px}
+@media (max-width:760px){.rp-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rpc{width:100%;height:440px;display:block}@media (max-width:640px){.rpc{height:360px}}
+.rpc text{font-family:'Archivo',sans-serif;font-size:11.5px;fill:var(--ink3)}
+.rp-g{fill:none;stroke-width:1.7;stroke-linejoin:round}.rp-26{fill:none;stroke:var(--btc);stroke-width:3.2;stroke-linejoin:round}
+.rp-grid{stroke:var(--rule)}.rp-rp{stroke:var(--ink);stroke-width:1.3;stroke-dasharray:6 4}.rp-bad{stroke:var(--bad);stroke-width:1.2;stroke-dasharray:4 4}
+.rpc .rp-lb{font-size:12.5px;font-weight:700;font-stretch:108%;paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.rpc .rp-ls{font-size:11.5px;fill:var(--ink2);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.rpf{margin-top:28px}.rp-x{color:var(--bad);font-size:.85rem;display:block}
+@media (max-width:640px){.rpt thead{display:none}.rpt,.rpt tbody{display:block}.rpt tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;padding:10px 0;border-bottom:1px solid var(--rule)}
+  .rpt td{border:0;padding:0}.rpt td:first-child{grid-column:1/-1}.rpt td[data-l]::before{content:attr(data-l);display:block;color:var(--ink3);font-size:.78rem}}.rpl{display:grid;gap:12px;margin-top:10px}
+.rpl-r{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 12px;align-items:center}.rpl-r>b{font-stretch:108%}
+.rpl-t{position:relative;height:22px;background:linear-gradient(var(--rule),var(--rule)) 0 50%/100% 1px no-repeat}
+.rpl-s{position:absolute;top:4px;height:14px;border-radius:2px;min-width:2px}
+.rpl-lo{position:absolute;top:-3px;width:3px;height:28px;background:var(--ink);border-radius:2px;transform:translateX(-1.5px)}
+.rpl-c{grid-column:2;font-size:.84rem;color:var(--ink2);line-height:1.35}
+.rpl-ax{display:flex;justify-content:space-between;margin-left:64px;font-size:.78rem;color:var(--ink3)}
 .pm-now{stroke:var(--btc);stroke-width:3}.pm-dot{fill:var(--btc);stroke:var(--paper);stroke-width:3}
 .pm-nt{fill:var(--btc);font-size:20px;font-weight:800;font-stretch:115%;paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
 
@@ -265,6 +282,12 @@ td .rr{color:var(--ink2)}
 
   <section class="sec"><h2 data-t="s2t"></h2><div class="cwrap"><div class="legend" id="lg2"></div><div class="cinn mid"><canvas id="ch2"></canvas></div></div><p class="nt" data-t="s2n"></p></section>
 
+  <section class="sec" id="rpSec"><h2 data-t="rp_t"></h2><p class="lead" id="rpLead"></p>
+    <div class="v-facts rp-facts" id="rpFacts"></div>
+    <figure><h3 class="fig-t" data-t="rp_pt"></h3><div class="legend" id="rpLg"></div><svg class="rpc" id="rpC" role="img" aria-labelledby="rpCT"><title id="rpCT"></title></svg><p class="nt" id="rpPN"></p></figure>
+    <figure class="rpf"><h3 class="fig-t" data-t="rp_lt"></h3><div class="rpl" id="rpL"></div></figure>
+    <details class="more"><summary data-t="rp_d"></summary><div class="tw"><table class="rpt"><thead id="rpTH"></thead><tbody id="rpTB"></tbody></table></div><p class="nt" data-t="rp_n"></p></details></section>
+
   <section class="sec"><h2 id="bsT"></h2><div class="fams" id="bsFam"></div><div class="g-key" id="bsKey"></div>
     <details class="more"><summary id="bsD"></summary><p class="nt" id="bsN"></p><div class="tw"><table class="sig"><thead id="bsTH"></thead><tbody id="bsTB"></tbody></table></div></details></section>
 
@@ -301,6 +324,19 @@ ftr_cpd:"copied!",
 cmp_title:"How to buy Bitcoin in Brazil",
 an_asof:"research: Dec 1, 2026",
 s2n:"The shaded box is where past cycles put the bottom: weeks 50–60 after the peak, $38–57K. Dots mark where cycles 1–3 actually bottomed.",
+rp_t:"Under the average cost: how deep, how long",
+rp_lead:"On {0}, bitcoin closed under its Realized Price — the average price at which every coin last moved. At the three past bottoms it closed under it on {1}–{2} days and made its low {3}–{4} days after the first close under.",
+rp_f:["Low vs Realized Price","Closes under it","First close under → low","This cycle"],rp_to:"to",
+rp_fs0:"2022 → 2015, daily closes (2011: {0})",rp_fs1:"days per bottom (2018 → 2015)",rp_fs2:"days (2018 → 2022)",
+rp_day:"Day {0}",rp_fs3:"worst close {0} ({1}); now {2}",
+rp_pt:"If 2026 replays each past bottom",rp_lg:"like {0}",rp_lg26:"2026, real",rp_ml:"like {0}: {1}",
+rp_rpl:"Realized Price {0}",rp_fal:"Falsifier: a low under $30K",rp_w70:"Week 70",
+rp_pn:"Each line replays a past bottom's distance from the Realized Price, started on Dec 4, 2026 and scaled to today's Realized Price ({0}, {1}); the dot is that bottom's low. Arithmetic, not a forecast: the Realized Price itself moves, usually down, through a bottom. Shaded bands = the buy plan's tranches.",
+rp_lt:"Time under the average cost",rp_dd:"day {0}",
+rp_lc:"low on day {0} ({1}, {2}) · {3} closes under · last one on day {4}",
+rp_lc26:"day {0} · worst close {1} ({2}) · {3} closes under so far",
+rp_d:"Numbers per bottom",rp_th:["Bottom","First close under","Low (close)","vs Realized Price","Days to low","Closes under","2026 replay"],rp_falx:"under $30K",
+rp_n:"Source: CoinMetrics community data (daily close at 00:00 UTC; Realized Price = price ÷ MVRV), regenerated by <i>scripts/build_rp_episodes.py</i>. 2011 and 2015 lost the Realized Price, won it back and lost it again: the final drop into the 2015 low began Jan 1, 2015 (13 days before it). The 2022 low came only with the FTX collapse. March 2020 (6 closes under, −12%) was a crash, not a cycle bottom, and is left out. 2011 predates the halving cycles the page counts and is drawn muted. All figures are daily closes; the cycle low on the price map is intraday.",
 bs_t:"Bottom checklist",
 bs_h:["Signal","Current reading","Bottom threshold","Status"],
 bs_n:"LIVE rows recompute on every visit. The others are updated in each research pass. Most of these signals turn only after price has fallen, so the checklist confirms a bottom more than it calls one. A family lights when most of its signals are active; past bottoms lit all four.",
@@ -427,6 +463,19 @@ ftr_cpd:"copiado!",
 cmp_title:"Como comprar Bitcoin no Brasil",
 an_asof:"pesquisa: 1 dez 2026",
 s2n:"A caixa sombreada \u00e9 onde os ciclos passados fizeram o fundo: semanas 50\u201360 ap\u00f3s o topo, $38\u201357K. Os pontos marcam onde os ciclos 1\u20133 realmente fizeram o fundo.",
+rp_t:"Abaixo do custo médio: quanto e por quanto tempo",
+rp_lead:"Em {0}, o bitcoin fechou abaixo do Realized Price — o preço médio em que cada moeda se moveu pela última vez. Nos três fundos anteriores ele fechou abaixo em {1}–{2} dias e fez a mínima {3}–{4} dias depois do primeiro fechamento abaixo.",
+rp_f:["Mínima vs Realized Price","Fechamentos abaixo","1º fechamento abaixo → mínima","Este ciclo"],rp_to:"a",
+rp_fs0:"2022 → 2015, fechamentos diários (2011: {0})",rp_fs1:"dias por fundo (2018 → 2015)",rp_fs2:"dias (2018 → 2022)",
+rp_day:"Dia {0}",rp_fs3:"pior fechamento {0} ({1}); agora {2}",
+rp_pt:"Se 2026 repetir cada fundo anterior",rp_lg:"como {0}",rp_lg26:"2026, real",rp_ml:"como {0}: {1}",
+rp_rpl:"Realized Price {0}",rp_fal:"Falsificador: mínima abaixo de $30K",rp_w70:"Semana 70",
+rp_pn:"Cada linha repete a distância de um fundo anterior ao Realized Price, começando em 4 dez 2026 e aplicada ao Realized Price de hoje ({0}, {1}); o ponto é a mínima daquele fundo. Aritmética, não previsão: o próprio Realized Price se move, em geral para baixo, durante o fundo. Faixas sombreadas = as parcelas do plano de compra.",
+rp_lt:"Tempo abaixo do custo médio",rp_dd:"dia {0}",
+rp_lc:"mínima no dia {0} ({1}, {2}) · {3} fechamentos abaixo · último no dia {4}",
+rp_lc26:"dia {0} · pior fechamento {1} ({2}) · {3} fechamentos abaixo até agora",
+rp_d:"Números por fundo",rp_th:["Fundo","1º fechamento abaixo","Mínima (fech.)","vs Realized Price","Dias até a mínima","Fechamentos abaixo","Repetição em 2026"],rp_falx:"abaixo de $30K",
+rp_n:"Fonte: dados comunitários da CoinMetrics (fechamento diário 00:00 UTC; Realized Price = preço ÷ MVRV), gerados por <i>scripts/build_rp_episodes.py</i>. Em 2011 e 2015 o preço perdeu o Realized Price, recuperou e perdeu de novo: a queda final até a mínima de 2015 começou em 1 jan 2015 (13 dias antes). A mínima de 2022 só veio com o colapso da FTX. Março de 2020 (6 fechamentos abaixo, −12%) foi um crash, não fundo de ciclo, e fica de fora. 2011 é anterior aos ciclos de halving que a página conta e aparece esmaecido. Tudo em fechamentos diários; a mínima do ciclo no mapa de preço é intradiária.",
 bs_t:"Checklist do fundo",
 bs_h:["Sinal","Leitura atual","Gatilho de fundo","Status"],
 bs_n:"As linhas LIVE s\u00e3o recalculadas a cada visita. As outras s\u00e3o atualizadas a cada rodada de pesquisa. A maioria desses sinais s\u00f3 vira depois que o pre\u00e7o j\u00e1 caiu, ent\u00e3o o checklist confirma um fundo mais do que o antecipa. Uma fam\u00edlia acende quando a maioria dos seus sinais est\u00e1 ativa; os fundos passados acenderam as quatro.",
@@ -553,6 +602,19 @@ ftr_cpd:"\u00a1copiado!",
 cmp_title:"\u00bfC\u00f3mo comprar Bitcoin en Brasil?",
 an_asof:"investigaci\u00f3n: 1 dic 2026",
 s2n:"La caja sombreada es donde los ciclos pasados hicieron el piso: semanas 50\u201360 tras el m\u00e1ximo, $38\u201357K. Los puntos marcan d\u00f3nde los ciclos 1\u20133 hicieron realmente el piso.",
+rp_t:"Bajo el costo medio: cuánto y por cuánto tiempo",
+rp_lead:"El {0}, bitcoin cerró bajo su Realized Price — el precio medio al que cada moneda se movió por última vez. En los tres fondos anteriores cerró por debajo {1}–{2} días e hizo su mínimo {3}–{4} días después del primer cierre por debajo.",
+rp_f:["Mínimo vs Realized Price","Cierres por debajo","1.er cierre por debajo → mínimo","Este ciclo"],rp_to:"a",
+rp_fs0:"2022 → 2015, cierres diarios (2011: {0})",rp_fs1:"días por fondo (2018 → 2015)",rp_fs2:"días (2018 → 2022)",
+rp_day:"Día {0}",rp_fs3:"peor cierre {0} ({1}); ahora {2}",
+rp_pt:"Si 2026 repite cada fondo anterior",rp_lg:"como {0}",rp_lg26:"2026, real",rp_ml:"como {0}: {1}",
+rp_rpl:"Realized Price {0}",rp_fal:"Falsador: un mínimo bajo $30K",rp_w70:"Semana 70",
+rp_pn:"Cada línea repite la distancia de un fondo anterior al Realized Price, empezando el 4 dic 2026 y aplicada al Realized Price de hoy ({0}, {1}); el punto es el mínimo de ese fondo. Aritmética, no pronóstico: el propio Realized Price se mueve, por lo general a la baja, durante el fondo. Bandas sombreadas = los tramos del plan de compra.",
+rp_lt:"Tiempo bajo el costo medio",rp_dd:"día {0}",
+rp_lc:"mínimo el día {0} ({1}, {2}) · {3} cierres por debajo · el último el día {4}",
+rp_lc26:"día {0} · peor cierre {1} ({2}) · {3} cierres por debajo hasta ahora",
+rp_d:"Cifras por fondo",rp_th:["Fondo","1.er cierre por debajo","Mínimo (cierre)","vs Realized Price","Días al mínimo","Cierres por debajo","Repetición en 2026"],rp_falx:"bajo $30K",
+rp_n:"Fuente: datos comunitarios de CoinMetrics (cierre diario 00:00 UTC; Realized Price = precio ÷ MVRV), generados por <i>scripts/build_rp_episodes.py</i>. En 2011 y 2015 el precio perdió el Realized Price, lo recuperó y lo volvió a perder: la caída final al mínimo de 2015 empezó el 1 ene 2015 (13 días antes). El mínimo de 2022 llegó solo con el colapso de FTX. Marzo de 2020 (6 cierres por debajo, −12%) fue un desplome, no un fondo de ciclo, y queda fuera. 2011 es anterior a los ciclos de halving que cuenta la página y aparece atenuado. Todo en cierres diarios; el mínimo del ciclo en el mapa de precios es intradiario.",
 bs_t:"Checklist del piso",
 bs_h:["Se\u00f1al","Lectura actual","Umbral de piso","Estado"],
 bs_n:"Las filas LIVE se recalculan en cada visita. Las dem\u00e1s se actualizan en cada ronda de investigaci\u00f3n. La mayor\u00eda de estas se\u00f1ales giran solo despu\u00e9s de que el precio ya cay\u00f3, as\u00ed que el checklist confirma un piso m\u00e1s de lo que lo anticipa. Una familia se enciende cuando la mayor\u00eda de sus se\u00f1ales est\u00e1n activas; los pisos pasados encendieron las cuatro.",
@@ -832,12 +894,90 @@ async function fetchOnChainData(){
       // error anywhere. That is exactly how these two were missed on first wiring.
       sth_mvrv:pick('sth_mvrv'),
       sth_realized_price:pick('sth_realized_price'),
+      realized_price_d:oc.realized_price?.d||null,
       d:ocOldest(oc)||d.updated?.slice(0,10)||null
     };
     macroData=d.macro||null;etfData=d.etf||null;dataStale=d.stale||[];
     return onChainData;
   }catch(e){return null}
 }
+
+// Realized Price since Sep 2026 from history.json (BGeometrics, a few days behind) — the under-the-average-cost
+// section reads it to score each daily close against that day's Realized Price; data.json's newer reading is appended.
+let rpHist=[];
+async function fetchRpHist(){
+  try{const r=await fetch('history.json?t='+Date.now());if(!r.ok)return;
+    const s=(await r.json()).series?.realized_price,t0=Date.parse(s.d0),from=Date.parse('2026-09-01');
+    rpHist=s.v.map((v,i)=>[t0+i*864e5,v]).filter(p=>p[0]>=from&&p[1])}catch(e){}
+}
+function rpPts(){const p=rpHist.slice(),rp=onChainData?.realized_price,d=onChainData?.realized_price_d;
+  if(rp&&d){const ts=Date.parse(d);while(p.length&&p[p.length-1][0]>=ts)p.pop();p.push([ts,rp])}
+  return p}
+
+function renderRp(){
+  const svg=document.getElementById('rpC');if(!svg)return;
+  const el=id=>document.getElementById(id),esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const pts=rpPts(),rp=onChainData?.realized_price||(pts.length?pts[pts.length-1][1]:null);
+  const a=Date.parse(RP_BREAK),lv=rpLive(dailyK,pts),cur=rp?lastPr/rp-1:null;
+  const col=e=>e.c<0?'var(--ink3)':'var(--c'+(e.c+1)+')',pc=v=>(v<0?'−':'+')+Math.abs(v).toFixed(0)+'%';
+  const kf=n=>'$'+(n/1000).toFixed(1)+'K',dd=ts=>fD(ts,{month:'short',day:'numeric',year:'numeric'});
+  const [lp0,lp1]=rpRange(e=>e.lp),[b0,b1]=rpRange(e=>e.b),[l0,l1]=rpRange(e=>e.lo),old=RPH.find(e=>e.c<0);
+  el('rpLead').innerHTML=tf('rp_lead',fD(a,{month:'short',day:'numeric'}),b0,b1,l0,l1);
+  const fs=t('rp_f'),fact=(k,n,s)=>'<div class="v-f"><div class="k">'+k+'</div><div class="n">'+n+'</div><div class="s">'+s+'</div></div>';
+  el('rpFacts').innerHTML=fact(fs[0],pc(lp1)+' '+t('rp_to')+' '+pc(lp0),tf('rp_fs0',old?pc(old.lp):'—'))
+    +fact(fs[1],b0+'–'+b1,t('rp_fs1'))+fact(fs[2],l0+'–'+l1,t('rp_fs2'))
+    +fact(fs[3],tf('rp_day',lv.day),lv.w?tf('rp_fs3',pc(lv.w.r*100),fD(lv.w.ts),cur==null?'—':pc(cur*100)):'—');
+  // ---- replay chart: calendar days from the break, log price ----
+  const W=svg.clientWidth||700,H=svg.clientHeight||440,nar=W<560,ml=nar?40:48,mr=nar?8:14,mt=14,mb=30;
+  const nd=(Date.now()-a)/864e5,{x0,x1,P0,P1}=rpAxes(nd,lastPr,nar),L0=Math.log(P1),Lr=L0-Math.log(P0);
+  const X=d=>ml+(d-x0)/(x1-x0)*(W-ml-mr),Y=p=>mt+(L0-Math.log(Math.max(P0*.9,Math.min(P1*1.1,p))))/Lr*(H-mt-mb),f=n=>n.toFixed(1);
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  let g='<title id="rpCT">'+esc(t('rp_pt'))+'</title><defs><clipPath id="rpClip"><rect x="'+ml+'" y="'+mt+'" width="'+(W-ml-mr)+'" height="'+(H-mt-mb)+'"/></clipPath></defs>';
+  const lad=t('lad');
+  LAD_BANDS.slice(0,3).forEach(([lo,hi],i)=>{g+='<rect class="pm-b'+i+'" x="'+ml+'" y="'+f(Y(hi))+'" width="'+(W-ml-mr)+'" height="'+f(Y(lo)-Y(hi))+'" opacity=".55"/>'
+    +(nar?'':'<text x="'+(W-mr-4)+'" y="'+f(Y(lo)-5)+'" text-anchor="end">'+esc(lad[i].t)+'</text>')});
+  [20000,25000,30000,40000,50000,60000,80000,100000,130000].filter(p=>p>=P0&&p<=P1).forEach(p=>{g+='<line class="rp-grid" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+f(Y(p))+'" y2="'+f(Y(p))+'" opacity=".6"/><text x="'+(ml-5)+'" y="'+f(Y(p)+4)+'" text-anchor="end">'+(p/1000)+'K</text>'});
+  for(let m=0;m<12;m++){const d=new Date(Date.UTC(2026,10+m,1)).getTime(),x=(d-a)/864e5;if(x<x0||x>x1)continue;
+    if(nar&&m%2)continue;g+='<line class="rp-grid" x1="'+f(X(x))+'" x2="'+f(X(x))+'" y1="'+mt+'" y2="'+(H-mb)+'" opacity=".5"/><text x="'+f(X(x))+'" y="'+(H-mb+17)+'" text-anchor="middle">'+esc(fD(d,{month:'short'}))+(m%12===2?' ’27':'')+'</text>'}
+  const w70=(ATHD.getTime()+FAL.week*7*864e5-a)/864e5;
+  g+='<line class="rp-bad" x1="'+f(X(w70))+'" x2="'+f(X(w70))+'" y1="'+mt+'" y2="'+(H-mb)+'"/><text class="rp-ls" x="'+f(X(w70)+4)+'" y="'+(mt+12)+'">'+esc(t('rp_w70'))+'</text>';
+  g+='<line class="rp-bad" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+f(Y(FAL.low))+'" y2="'+f(Y(FAL.low))+'"/><text class="rp-ls" x="'+(nar?ml+4:W-mr-4)+'" y="'+f(Y(FAL.low)+(nar?-5:14))+'" text-anchor="'+(nar?'start':'end')+'">'+esc(t('rp_fal'))+'</text>';
+  if(rp)g+='<line class="rp-rp" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+f(Y(rp))+'" y2="'+f(Y(rp))+'"/><text class="rp-ls" x="'+(W-mr-4)+'" y="'+f(Y(rp)+14)+'" text-anchor="end">'+esc(tf('rp_rpl',kf(rp)))+'</text>';
+  g+='<g clip-path="url(#rpClip)">';
+  // each replay is drawn from day 0 to its low, then 45 faint days after it: the path to the low is the claim
+  if(rp)RPH.forEach(e=>{const seg=(d0,d1)=>{const pp=[];for(let d=Math.max(0,d0);d<=Math.min(d1,x1);d++){const v=e.s[d+30];if(v!=null)pp.push(f(X(d))+','+f(Y(rp*(1+v/100))))}return pp.join(' ')},
+      st='stroke:'+col(e)+(e.c<0?';stroke-dasharray:5 3':'');
+    g+='<polyline class="rp-g" style="'+st+'" opacity=".22" points="'+seg(e.lo,e.lo+45)+'"/><polyline class="rp-g" style="'+st+'" points="'+seg(0,e.lo)+'"/>'});
+  const k26=dailyK.filter(k=>k.ts>=a+x0*864e5).map(k=>f(X((k.ts-a)/864e5))+','+f(Y(k.ts+864e5>Date.now()?lastPr:k.close)));
+  if(k26.length)g+='<polyline class="rp-26" points="'+k26.join(' ')+'"/>';
+  g+='</g>';
+  if(rp){const pr=rpProj(rp);let prev=[];
+    pr.forEach((q,i)=>{const e=RPH[i],x=X(e.lo),y=Y(q.p),right=x<W*.62,ta=right?'start':'end',dx=right?9:-9;
+      let ly=y+4;prev.forEach(o=>{if(Math.abs(o.x-x)<150&&Math.abs(o.y-ly)<30)ly=o.y+30});prev.push({x,y:ly});
+      g+='<circle cx="'+f(x)+'" cy="'+f(y)+'" r="5.5" style="fill:'+col(e)+'" stroke="var(--paper)" stroke-width="2"/>'
+        +'<text class="rp-lb" x="'+f(x+dx)+'" y="'+f(ly)+'" text-anchor="'+ta+'" style="fill:'+col(e)+'">'+esc(tf('rp_ml',e.y,pc(e.lp)))+'</text>'
+        +'<text class="rp-ls" x="'+f(x+dx)+'" y="'+f(ly+14)+'" text-anchor="'+ta+'">'+esc(kf(q.p)+' · '+fD(q.d))+'</text>'})}
+  g+='<circle class="pm-dot" cx="'+f(X(nd))+'" cy="'+f(Y(lastPr))+'" r="6"/><text class="rp-lb" x="'+f(X(nd)+9)+'" y="'+f(Y(lastPr)-8)+'" style="fill:var(--btc)">'+esc(t('pm_now'))+' '+kf(lastPr)+'</text>';
+  svg.innerHTML=g;
+  el('rpLg').innerHTML=RPH.map(e=>'<span class="legi"><span class="legsq" style="background:'+col(e)+'"></span>'+esc(tf('rp_lg',e.y))+'</span>').join('')
+    +'<span class="legi"><span class="legsq" style="background:var(--btc)"></span>'+esc(t('rp_lg26'))+'</span>';
+  el('rpPN').innerHTML=tf('rp_pn',rp?$(rp):'—',onChainData?.realized_price_d?fD(onChainData.realized_price_d):'—');
+  // ---- lanes: every run under the Realized Price, day 0 = each bottom's first close under ----
+  const MX=400,pct=d=>Math.max(0,Math.min(100,d/MX*100)).toFixed(2)+'%';
+  const lane=(lb,c,runs,lo,cap)=>'<div class="rpl-r"><b style="color:'+c+'">'+lb+'</b><div class="rpl-t">'
+    +runs.map(r=>'<span class="rpl-s" style="background:'+c+';left:'+pct(r[0])+';width:'+((r[1]-r[0]+1)/MX*100).toFixed(2)+'%"></span>').join('')
+    +(lo!=null?'<span class="rpl-lo" style="left:'+pct(lo)+'"></span>':'')+'</div><div class="rpl-c">'+cap+'</div></div>';
+  el('rpL').innerHTML=RPH.map(e=>lane(e.y,col(e),e.r,e.lo,tf('rp_lc',e.lo,fD(Date.parse(e.a)+e.lo*864e5,{month:'short',day:'numeric',year:'numeric'}),pc(e.lp),e.b,e.e))).join('')
+    +lane('2026','var(--btc)',lv.runs,lv.w?lv.w.d:null,lv.w?tf('rp_lc26',lv.day,pc(lv.w.r*100),fD(lv.w.ts),lv.n):'—')
+    +'<div class="rpl-ax">'+[0,100,200,300,400].map(d=>'<span>'+tf('rp_dd',d)+'</span>').join('')+'</div>';
+  // ---- table ----
+  const th=t('rp_th');el('rpTH').innerHTML=thr(th);
+  const pr=rp?rpProj(rp):[];
+  const usd=n=>n<100?'$'+n.toFixed(2):$(n),td=(i,v)=>'<td'+(i?' data-l="'+esc(th[i])+'"':'')+'>'+v+'</td>';
+  el('rpTB').innerHTML=RPH.map((e,i)=>{const q=pr[i];return '<tr>'+td(0,'<b>'+e.y+'</b>')+td(1,dd(Date.parse(e.a)))+td(2,dd(Date.parse(e.a)+e.lo*864e5)+' · '+usd(e.p))+td(3,pc(e.lp))
+    +td(4,e.lo)+td(5,e.b)+td(6,q?fD(q.d)+' · '+$(q.p)+(q.fal?'<span class="rp-x">✗ '+esc(t('rp_falx'))+'</span>':''):'—')+'</tr>'}).join('');
+}
+const rpRO=new ResizeObserver(()=>renderRp());
 
 // ============ BOTTOM ANALYSIS ============
 function tip(s){return s?'<span class="tip" tabindex="0">?<span class="tt">'+s+'</span></span>':''}
@@ -855,6 +995,28 @@ const LAD_ALLOC=[20,45,35,0];
 // weekly minima, which would make cycle 4, built from point-in-time closes,
 // incomparable with the three it is drawn against.
 const PRIOR_LOWS=[{w:59,c:0,dd:-85},{w:52,c:1,dd:-84},{w:54,c:2,dd:-78}];
+// Each past bottom's stretch under the Realized Price (daily closes, CoinMetrics), generated by
+// scripts/build_rp_episodes.py — field meanings in its docstring. c = colour slot (-1 muted: 2011 predates cycle 1).
+const RPH=[{"y":"2011","c":-1,"a":"2011-09-09","lo":70,"lp":-57.7,"p":2.11,"b":152,"e":212,"r":[[0,10],[12,113],[116,116],[158,166],[169,177],[180,185],[192,202],[205,205],[211,212]],"s":[49.0,40.1,40.3,48.4,60.0,64.6,62.2,61.5,59.8,71.4,68.1,66.5,60.1,60.0,59.2,38.8,18.1,32.3,38.9,37.7,35.4,26.1,26.8,32.6,30.0,26.3,17.1,5.9,10.9,3.7,-22.2,-25.9,-4.8,-0.7,-5.1,-8.4,-20.1,-20.5,-21.4,-13.8,-9.0,1.4,-7.6,-9.5,-7.9,-9.6,-11.0,-18.7,-18.0,-20.4,-20.1,-14.0,-15.6,-16.0,-15.6,-16.7,-17.8,-20.3,-27.8,-32.6,-30.3,-30.8,-31.8,-29.0,-31.1,-31.8,-34.3,-38.1,-55.4,-58.0,-61.3,-58.8,-55.0,-44.7,-44.8,-55.7,-50.7,-51.0,-46.2,-43.8,-37.0,-42.4,-42.2,-43.8,-42.2,-43.7,-44.5,-47.0,-47.2,-46.2,-45.4,-46.2,-47.3,-43.3,-44.1,-44.8,-58.7,-56.9,-49.6,-54.6,-57.7,-55.7,-55.6,-54.1,-53.1,-52.9,-50.8,-49.6,-49.9,-49.7,-47.9,-43.6,-39.5,-37.2,-36.8,-42.6,-42.3,-41.1,-38.1,-38.5,-38.4,-39.1,-36.8,-33.2,-34.5,-33.3,-35.0,-34.0,-33.9,-34.2,-34.1,-27.4,-18.9,-20.3,-20.0,-19.4,-19.3,-13.3,-18.1,-16.2,-14.0,-14.7,-12.0,-3.9,7.6,5.9,-0.9,13.1,37.5,33.0,34.8,40.2,23.9,28.5,35.2,32.2,25.8,31.5,36.8,30.2,8.8,14.7,22.4,25.9,19.6,22.0,23.2,21.2,12.4,4.1,3.0,10.0,4.9,7.1,7.9,18.1,18.5,15.6,14.5,10.3,6.7,10.2,9.4,13.5,15.6,9.0,7.2,4.8,-11.4,-14.1,-15.3,-12.5,-14.6,-12.1,-12.5,-13.4,-11.2,1.0,0.7,-4.4,-1.3,-0.8,-2.7,-1.7,-0.7,-4.7,-6.4,-2.3,0.7,0.7,-0.1,-0.3,-1.6,-2.1,-1.1,-0.7,6.9,8.7,7.6,7.5,5.5,6.2,-5.5,-2.4,-2.5,-4.1,-4.9,-5.6,-7.5,-5.8,-2.2,-2.6,-2.5,0.4,0.9,-1.0,2.9,2.6,1.8,1.9,2.4,-2.5,-1.1,0.4,0.2,1.6,1.3,1.9,2.4,2.4,2.1,2.5,5.6,5.6,10.3,8.5,6.6,5.0,4.6,5.3,4.4,4.3,1.8,0.7,1.5,2.5,3.8,5.1,4.4,3.8,3.9,4.3,3.4,3.8,1.5,2.3,1.7,1.7,3.1,3.6,4.8,5.0,5.7,5.6,5.6,5.9,5.9,6.7,6.7,7.1,6.7,7.3,7.4,7.6,7.4,8.8,10.5,10.0,9.3,10.3,13.6,14.0,16.7,17.3,15.9,13.8,16.4,19.1,22.6,23.6,34.5,32.7,27.5,29.6,33.2,37.1,36.5,34.1,31.6,29.6,28.9,31.0,34.5,33.9,35.1,35.5,34.3,36.5,30.6,31.7,34.2,34.6,37.5,37.0,41.5,45.7,45.5,52.5,53.5,53.5,54.3,70.4,73.4,79.1,74.0,67.0,73.1,65.7,66.0,66.5,69.8,71.2,71.0,69.7,67.5,73.5,77.0,80.9,97.2,102.6,101.6,98.6,98.9,99.7,100.8,100.7,106.0,107.0,107.4,113.1,115.4,130.8,133.6,108.6,97.5,36.7,71.9,70.4,67.9,73.0,80.8,80.1,79.2,83.2,83.0,81.7,79.3,67.5,66.1,69.5,73.7,71.2,81.3,83.0,81.4,80.5,80.3,78.6,80.6,80.9,81.6,86.6,85.8,87.9,87.7,92.4,95.1,91.8,90.6,88.4,87.4,86.2,86.8,88.3,87.8,87.9,87.8,87.2,86.9,92.3,93.7,91.7,89.9,86.1,76.9,74.5,76.0,79.8,79.1,78.3,76.8]},{"y":"2015","c":0,"a":"2014-10-04","lo":102,"lp":-43.6,"p":175.64,"b":304,"e":383,"r":[[0,3],[25,25],[27,31],[74,76],[78,78],[81,82],[84,87],[89,279],[284,292],[300,383]],"s":[37.4,34.4,34.9,34.3,31.7,33.1,34.4,34.3,33.4,34.5,33.9,33.1,30.7,28.6,20.5,11.5,16.6,13.7,13.9,24.6,20.4,16.5,15.5,14.2,7.1,6.7,11.4,9.7,6.8,2.9,-5.2,-6.8,-4.9,-2.8,3.2,5.5,4.7,5.7,10.4,14.3,16.9,15.3,11.7,11.8,14.4,13.7,11.5,12.7,11.5,4.8,5.0,1.6,3.8,3.0,4.4,-1.6,1.7,-0.3,-4.0,-4.0,-3.6,-2.2,0.6,3.6,1.5,2.5,7.9,8.5,9.2,25.2,24.6,17.7,11.7,15.3,14.6,10.7,11.9,5.7,4.2,4.7,9.3,12.0,11.9,9.3,9.9,13.4,12.9,13.7,13.8,15.1,13.0,11.2,14.1,13.1,13.6,10.4,6.8,6.0,6.3,7.8,6.6,8.7,6.0,0.5,-2.0,-3.9,-2.4,1.3,-1.2,2.1,4.0,-0.0,-1.3,1.9,-2.1,-1.7,-2.9,-3.2,0.1,-1.7,-1.3,-10.6,-17.4,-13.5,-9.6,-6.4,-10.3,-7.6,-12.6,-14.9,-14.9,-28.6,-43.6,-31.8,-33.2,-35.7,-32.0,-30.1,-31.6,-26.1,-24.2,-24.3,-19.2,-17.4,-10.9,-13.8,-23.2,-23.6,-25.2,-28.8,-25.6,-21.3,-25.3,-25.6,-28.7,-26.8,-24.8,-26.3,-27.3,-27.2,-27.6,-26.5,-21.9,-15.0,-22.6,-22.3,-19.4,-22.0,-19.9,-18.8,-18.7,-21.6,-20.8,-20.5,-20.9,-21.3,-15.3,-15.3,-13.5,-8.3,-6.1,-9.2,-8.2,-9.1,-8.0,-8.3,-3.2,-2.7,-1.3,-1.9,-5.0,-5.7,-4.5,-3.1,-5.2,-14.3,-12.7,-12.3,-12.9,-10.3,-11.0,-17.5,-17.5,-16.5,-17.2,-15.2,-18.6,-16.8,-17.9,-16.9,-14.8,-14.3,-14.6,-12.2,-13.8,-14.3,-17.3,-17.8,-20.3,-19.8,-19.8,-23.6,-25.5,-24.1,-22.3,-24.2,-23.9,-24.0,-23.4,-19.9,-20.3,-19.6,-21.0,-22.7,-24.7,-22.3,-22.9,-22.8,-19.2,-20.4,-19.4,-17.8,-18.3,-19.2,-21.4,-18.8,-16.3,-16.9,-17.5,-16.9,-16.9,-18.8,-18.7,-18.5,-19.0,-18.6,-20.0,-20.3,-19.5,-19.0,-17.3,-17.8,-17.2,-18.4,-18.4,-18.3,-18.3,-18.4,-19.5,-20.6,-22.6,-21.9,-21.8,-22.4,-22.0,-21.8,-22.3,-20.5,-20.2,-20.5,-20.1,-20.0,-18.9,-19.0,-17.5,-12.5,-13.7,-13.3,-14.7,-14.5,-14.9,-14.0,-14.9,-16.2,-15.5,-15.3,-12.3,-13.2,-10.6,-8.1,-10.1,-11.2,-10.6,-9.1,-5.3,-6.1,-7.1,-5.7,-5.9,-0.5,2.4,8.4,1.8,0.1,-0.5,-3.0,-2.5,-3.4,-4.1,-2.7,-3.6,-3.2,-3.5,0.8,0.8,2.1,2.5,2.8,0.9,0.4,-0.9,-1.9,-1.6,-1.7,-0.6,-1.6,-2.8,-2.6,-8.8,-6.7,-7.1,-4.9,-6.0,-7.2,-6.6,-8.1,-9.0,-9.3,-23.2,-19.8,-16.8,-17.7,-18.4,-19.1,-24.8,-20.6,-19.2,-19.6,-17.0,-17.8,-18.1,-17.5,-18.4,-17.8,-18.6,-17.1,-15.4,-13.7,-13.7,-12.5,-14.4,-14.3,-13.6,-15.2,-17.2,-17.0,-17.2,-17.7,-16.2,-16.2,-16.5,-16.8,-18.4,-17.0,-17.1,-15.6,-15.2,-15.5,-16.0,-13.5,-14.5,-14.7,-14.1,-14.2,-13.6,-13.6,-13.1,-11.0,-12.0,-12.3,-11.8,-11.2,-10.3,-11.0,-9.5,-8.4,-7.9,-5.0,-1.8,-4.8,-4.5,-2.3,-3.3,-0.7,0.4,2.2,3.0,3.2,6.2,9.2,12.7,17.1,11.9,17.3,29.0,40.8,41.4,33.6,29.6,33.9,29.1]},{"y":"2018","c":1,"a":"2018-11-19","lo":26,"lp":-31.0,"p":3185.07,"b":134,"e":133,"r":[[0,133]],"s":[28.6,28.8,28.7,28.5,28.9,28.7,28.9,29.0,28.9,26.1,26.3,27.1,27.9,28.0,27.7,29.5,29.1,29.9,31.1,29.2,27.7,28.1,27.8,27.5,26.5,12.8,12.8,12.1,12.3,13.4,-1.7,-10.7,-5.8,-10.7,-10.8,-20.7,-17.5,-22.4,-20.6,-11.5,-10.9,-16.3,-12.7,-13.6,-19.2,-18.7,-21.5,-25.2,-27.9,-27.1,-24.2,-26.8,-27.8,-26.2,-29.6,-30.7,-31.0,-30.7,-24.0,-20.3,-19.4,-11.4,-16.2,-13.5,-13.9,-11.7,-17.7,-16.7,-21.4,-14.7,-16.0,-15.8,-18.8,-16.1,-14.1,-16.5,-15.5,-16.1,-10.7,-11.6,-11.7,-11.5,-19.0,-19.0,-19.1,-21.5,-17.9,-19.9,-19.3,-18.5,-19.2,-17.4,-20.7,-20.7,-19.6,-20.1,-19.7,-19.8,-19.9,-20.3,-22.5,-23.3,-22.3,-22.8,-22.0,-21.6,-22.7,-22.6,-22.2,-23.5,-23.6,-17.8,-17.6,-17.2,-18.3,-18.3,-18.4,-18.7,-18.6,-18.0,-17.2,-11.6,-10.9,-10.1,-11.0,-9.7,-5.9,-14.0,-12.4,-13.0,-12.9,-13.0,-12.5,-12.5,-13.2,-15.0,-11.7,-11.4,-11.3,-11.7,-10.0,-10.2,-11.3,-11.1,-11.3,-11.2,-10.1,-8.0,-8.5,-8.4,-7.8,-7.0,-8.3,-8.1,-8.1,-8.3,-9.7,-9.5,-7.0,-7.3,-5.6,-5.5,-5.4,-4.3,12.9,14.1,12.8,15.6,15.8,19.1,21.2,19.1,21.7,15.7,16.4,16.2,18.1,15.6,19.2,19.6,20.8,20.7,21.2,20.8,22.8,26.3,23.9,17.0,17.7,18.4,17.7,17.7,20.3,21.8,23.6,29.5,32.1,31.0,29.9,32.9,35.1,39.9,44.5,65.4,56.6,74.8,77.1,81.7,72.8,61.1,60.0,80.2,74.7,74.5,67.5,72.3,73.9,75.3,89.4,90.7,88.1,84.1,75.8,81.5,81.2,85.0,72.7,62.6,65.6,65.1,70.2,68.4,61.8,69.1,67.5,72.0,73.6,82.9,85.9,88.9,95.1,88.8,93.2,98.1,108.4,119.7,121.4,124.7,138.0,157.2,121.5,144.2,135.3,113.0,107.6,111.0,133.2,117.4,113.8,117.7,122.3,137.9,141.9,131.3,115.7,124.9,115.9,95.9,107.8,80.5,84.0,102.3,99.2,105.2,99.8,94.7,86.3,84.3,86.2,84.9,77.6,79.2,75.5,77.0,85.5,91.5,93.7,98.6,101.7,115.2,107.8,116.9,115.7,114.0,103.9,107.8,104.9,95.4,80.2,85.3,86.3,83.4,85.5,95.3,93.0,81.0,81.4,85.9,81.1,80.2,84.7,81.2,73.3,69.1,70.8,71.3,74.0,84.7,88.8,87.9,87.7,81.9,84.6,83.0,81.7,77.3,77.8,82.2,81.1,81.4,80.3,79.4,78.3,77.5,79.3,77.5,74.3,75.4,69.2,50.8,47.8,42.5,44.1,44.5,42.1,46.0,46.7,47.6,45.7,44.2,43.8,38.8,45.4,44.7,51.9,51.5,46.5,47.1,46.5,46.8,43.7,41.0,42.3,40.3,40.1,44.8,44.8,41.7,31.8,32.0,53.0,63.1,68.3,63.8,65.6,61.2,60.6,62.1,62.9,61.3,64.8,63.8,64.1,61.6,54.4,54.7,58.7,53.0,54.3,53.6,51.5,48.4,48.6,49.1,43.6,42.5,41.8,33.9,28.3,29.3,22.6,26.2,26.8,33.3,31.7,37.2,33.9,31.5,29.9,29.8,28.2,31.7,34.0,33.6,33.9,30.6,28.8,28.3,28.2,29.2,26.1,26.8,22.8,18.1,30.3,27.8,28.5,27.7,33.8,31.0,29.4]},{"y":"2022","c":2,"a":"2022-06-13","lo":149,"lp":-24.6,"p":15758.29,"b":179,"e":213,"r":[[0,34],[42,43],[67,88],[92,143],[146,213]],"s":[25.5,30.1,24.9,27.3,20.5,26.8,22.7,23.5,27.3,22.3,24.6,24.4,23.5,20.7,22.5,24.1,33.8,34.0,25.8,29.0,25.5,26.2,26.7,32.8,32.3,28.3,27.8,23.7,20.8,14.5,-3.8,-4.1,-1.7,-11.0,-10.0,-16.0,-9.5,-9.1,-8.4,-11.2,-6.4,-5.4,-4.6,-6.4,-7.7,-9.8,-10.5,-13.5,-13.3,-13.8,-13.5,-9.3,-9.4,-7.5,-2.6,-1.9,-2.7,-6.1,-9.7,-12.5,-8.8,-6.9,-5.3,-3.6,-5.3,1.4,6.4,6.0,5.6,3.7,2.8,3.6,-1.5,-3.0,4.9,9.1,9.6,8.1,6.9,6.8,5.5,4.5,3.8,6.6,5.4,6.2,9.1,6.4,9.7,9.8,11.9,12.0,11.5,10.5,9.5,7.2,6.6,-3.8,-2.7,-0.8,-1.9,-0.8,-1.2,-0.4,-6.5,-7.4,-9.1,-6.4,-8.3,-7.3,-6.9,-7.6,-8.2,-7.5,-8.2,-12.5,-10.4,-10.2,-0.8,0.8,0.9,3.8,-6.1,-5.6,-8.0,-7.8,-6.0,-9.2,-8.5,-11.7,-13.3,-9.0,-9.4,-11.3,-11.9,-10.0,-10.3,-8.7,-8.2,-8.6,-9.2,-10.6,-7.7,-4.3,-5.2,-6.1,-8.0,-8.5,-8.5,-9.7,-10.2,-9.6,-8.5,-9.4,-9.9,-9.0,-7.5,-8.6,-9.5,-10.0,-9.3,-9.1,-7.4,-8.4,-4.9,-1.6,-4.0,-2.5,-1.6,-2.4,-3.0,-3.0,-4.6,-4.3,0.1,0.7,-0.9,-2.4,-11.9,-24.6,-16.0,-18.9,-19.4,-21.5,-19.9,-18.6,-19.4,-19.0,-18.1,-17.9,-20.1,-22.2,-20.2,-18.3,-18.2,-18.4,-18.7,-18.8,-19.8,-18.6,-14.9,-15.9,-15.3,-16.2,-15.0,-15.5,-15.0,-16.0,-14.1,-14.5,-14.6,-14.7,-14.1,-11.2,-11.0,-13.3,-16.9,-16.0,-16.0,-17.6,-15.2,-15.7,-15.6,-15.7,-15.4,-15.4,-15.1,-16.0,-16.7,-16.1,-16.3,-16.5,-16.0,-15.6,-15.7,-14.7,-14.8,-14.1,-14.2,-13.6,-12.9,-11.6,-9.5,-4.3,0.7,6.4,5.7,7.2,7.1,4.8,6.6,14.5,15.2,14.7,15.8,14.2,16.6,16.2,16.6,16.2,20.1,15.1,16.8,19.6,18.5,18.1,17.6,15.6,14.6,17.2,15.5,9.9,8.9,10.2,9.7,9.9,12.0,22.4,19.5,23.8,23.9,22.5,24.7,22.7,21.5,20.2,16.5,16.5,18.4,18.2,16.5,18.9,18.2,12.6,12.5,13.0,13.0,12.2,9.8,3.1,2.6,4.4,11.8,22.2,25.2,23.3,26.4,38.2,35.8,41.7,39.8,41.4,37.2,42.2,37.5,37.6,40.4,35.7,36.3,41.7,42.0,44.4,44.2,42.5,40.9,42.2,42.5,41.7,41.2,41.3,43.3,49.8,52.4,50.7,52.9,53.1,52.5,52.3,48.1,52.5,44.6,41.8,37.0,39.7,38.5,38.1,42.0,42.4,47.7,47.0,46.4,47.0,40.8,43.7,45.2,44.2,47.6,44.4,43.0,37.8,37.4,37.4,34.2,33.1,33.5,33.8,35.2,34.2,36.0,33.3,33.5,34.6,33.0,33.2,35.0,30.6,31.2,32.4,33.1,39.2,37.5,37.2,34.7,32.8,34.8,34.0,34.4,27.6,34.6,30.3,31.2,31.0,28.0,28.2,28.2,28.1,24.3,26.6,30.4,31.3,30.4,32.6,40.1,48.8,47.9,51.1,50.6,50.2,49.0,50.9,48.0,49.7,49.7,50.0,50.0,52.6,50.9,49.4,47.0,48.7,48.4,47.9,49.0,50.0,48.8,53.9,48.3,48.2,48.0,47.5,46.0]}];
+// The day cycle 4 first closed under the Realized Price (CoinMetrics daily close): day 0 of the replays.
+const RP_BREAK='2026-12-04';
+// Realized Price on any day: linear between known points ([[ts,rp],...] sorted), flat beyond both ends.
+function rpAt(pts,ts){if(!pts.length)return null;if(ts<=pts[0][0])return pts[0][1];
+  for(let i=1;i<pts.length;i++)if(ts<=pts[i][0]){const[a,u]=pts[i-1],[b,v]=pts[i];return u+(v-u)*(ts-a)/(b-a)}
+  return pts[pts.length-1][1]}
+// Cycle 4 since the break: completed daily closes only (k = dailyK), each against that day's Realized Price.
+function rpLive(k,pts,now=Date.now()){const a=Date.parse(RP_BREAK),done=k.filter(x=>x.ts>=a&&x.ts+864e5<=now&&rpAt(pts,x.ts));
+  let n=0,w=null;const runs=[];
+  done.forEach(x=>{const r=x.close/rpAt(pts,x.ts)-1,d=Math.round((x.ts-a)/864e5);if(!w||r<w.r)w={r,d,ts:x.ts};
+    if(r<0){n++;const l=runs[runs.length-1];if(l&&l[1]===d-1)l[1]=d;else runs.push([d,d])}});
+  return{n,w,runs,day:Math.floor((now-a)/864e5)}}
+// Replays: each past bottom's low, started on RP_BREAK and scaled to today's Realized Price.
+function rpProj(rp){const a=Date.parse(RP_BREAK);
+  return RPH.map(e=>({y:e.y,c:e.c,d:a+e.lo*864e5,p:rp*(1+e.lp/100),fal:rp*(1+e.lp/100)<FAL.low}))}
+// Range over the halving-era bottoms (c >= 0), the ones the page calls cycles 1-3
+// Replay-chart axes: days from the break and price, widened so today's dot never leaves the plot
+function rpAxes(nd,price,nar){return{x0:-10,x1:Math.max(nar?170:200,Math.ceil(nd)+20),P0:Math.min(19000,price/1.1),P1:Math.max(66000,price*1.12)}}
+function rpRange(f){const v=RPH.filter(e=>e.c>=0).map(f);return[Math.min(...v),Math.max(...v)]}
 
 // Live numbers for the macro chips (`s`, the short figure) and the readings behind them (`l`). Kept separate from
 // the checklist composite: these inform the narrative and the depth read, they are not scored.
@@ -1170,7 +1332,7 @@ function donCopy(b){navigator.clipboard.writeText('squashycolumn40@walletofsatos
 // ============ UI UPDATE ============
 let lastPr=71000,c4PostW=[],c4PostD=[];
 function updateUI(){
-  renderAnalysis();
+  renderAnalysis();renderRp();
   document.getElementById('ftrD').textContent=new Date().toLocaleDateString(locOf(),{month:'short',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'});
 }
 
@@ -1263,6 +1425,8 @@ let ctr=60;setInterval(()=>{ctr--;document.getElementById('rDot').style.opacity=
     }catch(e){ss('err',t('sn'))}
   }
   updateUI();rebuild();
+  {const s=document.getElementById('rpC');if(s)rpRO.observe(s)}
+  fetchRpHist().then(()=>{if(rpHist.length)renderRp()});
 })();
 </script>
 </body>

@@ -23,7 +23,7 @@ for (; ; k++) { if (js[k] === '{') d++; else if (js[k] === '}' && --d === 0) bre
 const ctx = { console };
 vm.createContext(ctx);
 vm.runInContext('var ' + js.slice(li + 6, k + 1) + ';var lang="en";var dailyK=[];var etfData=null;', ctx);
-const need = ['t', 'fmt', 'tf', '$', 'isoD', 'LAD_BANDS', 'ETF_BAR', 'PM', 'etfSt', 'verdictAction', 'pmClampY', 'ATH', 'CYCLE_LOW', 'cycleLow', 'isWeeklyClose', 'fD', 'locOf', 'LOC', 'BAND_FIRED', 'bandFired', 'LAD_ALLOC', 'planBought', 'nextRead', 'nextAction', 'FAL', 'falDist', 'ocOldest'];
+const need = ['t', 'fmt', 'tf', '$', 'isoD', 'LAD_BANDS', 'ETF_BAR', 'PM', 'etfSt', 'verdictAction', 'pmClampY', 'ATH', 'CYCLE_LOW', 'cycleLow', 'isWeeklyClose', 'fD', 'locOf', 'LOC', 'BAND_FIRED', 'bandFired', 'LAD_ALLOC', 'planBought', 'nextRead', 'nextAction', 'FAL', 'falDist', 'ocOldest', 'RPH', 'RP_BREAK', 'rpAt', 'rpLive', 'rpProj', 'rpRange', 'rpAxes'];
 let missing = [];
 for (const n of need) { try { vm.runInContext(grab(n).replace(/^(const|let) /, 'var '), ctx) } catch (e) { missing.push(n) } }
 
@@ -150,6 +150,31 @@ ok(cl.p === newLow && cl.ts === Date.UTC(2026, 10, 21), 'cycle low tracks a new 
 run('dailyK=[]');
 cl = run('cycleLow()');
 ok(cl.p === run('CYCLE_LOW.p') && cl.ts === Date.parse(run('CYCLE_LOW.d')), 'cycle low falls back to the seed without candles');
+
+// Under-the-Realized-Price section (Dec 12, 2026). The past-bottom table is generated, so check it is whole and
+// that the replay arithmetic reproduces the owner's figures: 2018's -31.0% on day 26 against a $51,039 RP is
+// $35,217 on Dec 30, 2026; the 2011 (-57.7%) and 2015 (-43.6%) replays land under the $30K falsifier.
+ok(run('RPH.map(e=>e.y).join()') === '2011,2015,2018,2022', 'RPH holds the four bottoms: ' + run('RPH.map(e=>e.y).join()'));
+ok(run('RPH.every(e=>e.s.length===431&&e.r.length&&e.b>0&&e.lo<=e.e)'), 'RPH episodes are complete');
+{ const pr = run('rpProj(51039.46)'), q18 = pr.find(q => q.y === '2018');
+  ok(Math.round(q18.p) === 35217 && new Date(q18.d).toISOString().slice(0, 10) === '2026-12-30', '2018 replay: ' + JSON.stringify(q18));
+  ok(pr.filter(q => q.fal).map(q => q.y).join() === '2011,2015', 'replays under $30K: ' + pr.filter(q => q.fal).map(q => q.y).join()); }
+ok(JSON.stringify(run('rpRange(e=>e.lo)')) === '[26,149]', 'ranges skip the muted 2011 bottom: ' + JSON.stringify(run('rpRange(e=>e.lo)')));
+// The replay chart's now dot must stay on the plot: at the offline fallback price ($71K) and past the chart's
+// default end the axes widen (the first draft fixed them at $19-66K and day -10..200).
+{ const ax = run('rpAxes(260,71000,false)'), ax2 = run('rpAxes(8,47000,true)');
+  ok(ax.P1 > 71000 && ax.x1 >= 260, 'replay axes widen for the now dot: ' + JSON.stringify(ax));
+  ok(ax2.P0 <= 19000 && ax2.P1 === 66000 && ax2.x1 === 170, 'replay axes default: ' + JSON.stringify(ax2)); }
+// rpAt interpolates between known points and holds flat past either end
+ok(run('rpAt([[0,100],[10,200]],5)') === 150 && run('rpAt([[0,100],[10,200]],-3)') === 100 && run('rpAt([[0,100],[10,200]],99)') === 200, 'rpAt interpolation');
+ok(run('rpAt([],5)') === null, 'rpAt of nothing is null');
+// rpLive scores completed closes only, each against its own day's RP: a close back above splits the run, and the
+// candle still open (ts + 1 day > now) does not count — the page's last candle is the live price, not a close.
+{ const D = 864e5, a = Date.parse(run('RP_BREAK')), pts = [[a, 100], [a + 10 * D, 90]];
+  const k = [{ ts: a - D, close: 95 }, { ts: a, close: 99 }, { ts: a + D, close: 80 }, { ts: a + 2 * D, close: 120 }, { ts: a + 3 * D, close: 90 }, { ts: a + 4 * D, close: 10 }];
+  const lv = run('rpLive(' + JSON.stringify(k) + ',' + JSON.stringify(pts) + ',' + (a + 4 * D + 3600e3) + ')');
+  ok(lv.n === 3 && JSON.stringify(lv.runs) === '[[0,1],[3,3]]', 'rpLive runs: ' + JSON.stringify(lv));
+  ok(lv.w.d === 1 && Math.abs(lv.w.r - (80 / 99 - 1)) < 1e-9 && lv.day === 4, 'rpLive worst close uses that day\'s RP: ' + JSON.stringify(lv.w)); }
 
 console.log(fail ? fail + ' failed, ' + pass + ' passed' : 'OK ' + pass + ' passed');
 process.exit(fail ? 1 : 0);

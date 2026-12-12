@@ -23,6 +23,32 @@ thing you decided *not* to change** goes here.
 
 ---
 
+## 2026-12-12 (page section) — "Under the average cost": past bottoms under the Realized Price, replayed on 2026
+
+Owner asked how deep and how long past cycles closed under the Realized Price and how long after the first close under the
+low came; liked the "if 2026 repeats" replay and asked for it as a section. **No band, gate, threshold or falsifier changed.**
+
+**Data:** CoinMetrics community daily (PriceUSD, CapMVRVCur), RP = price ÷ MVRV, daily closes; `scripts/build_rp_episodes.py`.
+
+| Bottom | First close under | Low (close) | Low vs RP | Days to low | Closes under | Last close under (day) |
+|---|---|---|---|---|---|---|
+| 2011 | 2011-09-09 | 2011-11-18 | −57.7% (worst −61.3% Oct 19) | 70 | 152 | 212 |
+| 2015 | 2014-10-04 | 2015-01-14 | −43.6% | 102 (13 from the Jan 1 re-break) | 304 | 383 |
+| 2018 | 2018-11-19 | 2018-12-15 | −31.0% | 26 | 134 | 133 |
+| 2022 | 2022-06-13 | 2022-11-09 | −24.6% | 149 (3 from the Nov 6 re-break) | 179 | 213 |
+| 2026 | 2026-12-04 | 2026-12-05 so far | −17.2% | — | 8 (to Dec 11) | — |
+
+2018 reads 134 closes under against 133 in the Dec 6 entry: a CoinMetrics revision, not a method change. Mar 2020 (6 closes,
+−12.3%) left out as a crash, not a cycle bottom. Ranges on the page are over 2015/2018/2022 (the page's cycles 1–3); 2011 is
+drawn muted and quoted beside them. Depth shrinks every bottom (−58, −44, −31, −25); time to the low has no trend.
+
+**Replay against RP $51,039 (Dec 11), day 0 = Dec 4:** like 2018 → Dec 30, 2026 at ~$35.2K; like 2011 → Feb 12, 2027 at
+~$21.6K; like 2015 → Mar 16, 2027 at ~$28.8K; like 2022 → May 2, 2027 at ~$38.5K. Two of four replays break falsifier #4
+(low under $30K); the 2015 and 2022 ones put the low after week 70 (Feb 8, 2027), the clock falsifier's date. Arithmetic,
+not a forecast: RP drifts during a bottom. The page recomputes these with the live RP.
+
+---
+
 ## 2026-12-11 (scenario registered) — SpaceX analog mapped past the low: rally top ~Feb 25, 2027, low break ~Apr 26, 2027 (N = 1, not a forecast)
 
 Owner asked when the analog puts the bottom, then to record the post-low mapping as a dated scenario to score later. **Log

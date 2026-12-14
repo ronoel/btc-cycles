@@ -23,6 +23,52 @@ thing you decided *not* to change** goes here.
 
 ---
 
+## 2026-12-14 (Monday check + interim) — Dec 13 weekly close $47,601.21: capitulation not fired; Dec 1 short-term call scored (outcome in its 31% bucket); Polymarket $40K 36% → 25%; plan unchanged
+
+Owner asked to run the updates and give the conclusion. **Interim check + Monday gate read, not a research pass:** `an_asof`
+stays Dec 1, `ev_asof` stays Nov 10. **No band, allocation, gate, threshold, `st`, `BAND_FIRED` or `CYCLE_LOW` changed; no new
+probability.** Reads Dec 13 21:38–23:59 UTC; gate read Dec 14 00:01 UTC. One sonnet subagent (press; thin, several items not found).
+Disclosure as before: the assistant is built by Anthropic.
+
+**Gate (capitulation, 35%): not fired.** Binance BTCUSDT Dec 7–13 weekly close **$47,601.21** (Dec 13 daily: O 47,625.37,
+H 48,745.12, L 47,440.44) > $44,000. `BAND_FIRED` stays Dec 6, Dec 6, null. Next print Dec 20 close (`cap_gate` row rolled to
+Dec 20). Week range $45,649–51,100: no new cycle low ($40,832.87, Dec 5).
+
+**Dec 1 short-term call, scored as registered:** stated < $57K 31%, $57–64K 45%, > $64K 24% → outcome **< $57K** (the 31% bucket);
+$55,130 broke Dec 3 (yes). Three-bucket Brier 0.74 vs 0.67 for a flat 1/3 prior: worse than no forecast. Second short-term call in
+a row that missed deeper (Nov 12 "miss, deeper"). The call claimed no edge and used option-implied odds; both times the realised
+path ran past the risk-neutral downside. No rule drawn from N = 2.
+
+**SpaceX index-buy anchor (Dec 11 scenario, item 1):** formally scored Dec 21, but already decided **miss** — Dec 6 low $42,938.99
+(and Dec 11 $45,649.23) sit under the Dec 12–13 lows ($46,941.81 / $47,440.44), so they cannot be the lowest of Dec 6–20.
+
+**Market (read Dec 13 ~21:40 UTC):** Binance $47,955; funding 7-day avg +0.0002%/8h (flat); DVOL 66.4. On-chain (CoinMetrics,
+Dec 12): RP $50,932, MVRV 0.934, NUPL −0.071, Z −0.109; spot ~6% under RP. BGeometrics rows (SOPR 0.981, Puell 0.605, STH-MVRV
+0.711) still dated Dec 6 (`stale: onchain`). `etf` (Dec 11): d5 +0.57, d20 −4.85. Polymarket (Gamma, Dec 13 21:39 UTC, open
+contracts, year-end touch): ↓$45K 64.5, **↓$40K 24.65**, ↓$35K 9.65, ↓$30K 4.55, ↓$25K 2.05; ↑$55K 26, ↑$60K 8.5, ↑$65K 2.85,
+↑$70K 1.7. S&P 500 Dec 11 close 7,066.17 (+0.3%; Yahoo). ANT closes Dec 10 $116.20, Dec 11 $121.64 (Yahoo).
+
+**Press (subagent, secondary):** CR passed the Senate Dec 11 (82–14 per GovExec, through Mar 19); signature not confirmed, no
+lapse reported. January hike ~70% (Kalshi, Dec 11; Polymarket ~74%). ETF Dec 10 −$40.8M (press); Dec 11 figure found was likely
+a 2025 article, not used. Strategy: nothing after the Dec 7 8-K. No exploit/depeg/failure > $100M Dec 11–13 found. ANT NDX entry
+Dec 21 per Nasdaq via press (one outlet still disputes); ~303M-share lock-up Dec 15. BoJ: no odds newer than Dec 1 (~70–93%).
+Fear & Greed: not found.
+
+**Review.** A quiet week inside the $44–51K range the options priced on Dec 11; the close landed in the ~85% middle bucket.
+The year-end odds of a $40K touch fell from 36% to 25% with two weeks less time, not on new information. Nothing argues for
+changing the plan: probe + core (65%) fired Dec 6; the 35% capitulation tranche waits for a weekly close under $44K.
+Next risk cluster Dec 15–18: ANT lock-up + PPI (Dec 15), BoE/ECB (Dec 17), BoJ (Dec 18); NDX entry Dec 21.
+
+**Falsifiers (hand-checked, not rendered):** none fired — no ATH, low $40,833 > $30K, week 70 is Feb 8, 2027.
+
+**Edited (en/pt/es):** `mac` Fed policy (Jan hike ~70%, Kalshi Dec 11), ETF flows, Crypto shock (window to Dec 13), Stocks (Dec 11
+close); `hv_odds_n` 36% → 25%, `hv_odds_v` → Dec 13. `EVENTS`: `retarget7` (Dec 12) deleted with its `ev` text (31 → 30 rows);
+`cap_gate` moved Dec 13 → Dec 20.
+**Checked:** `node scripts/test_page.js` 66 passed; parity 121/121, `mac` `e`/`k` and `bs` `k`/`st` equal, `ev` ids equal, no
+orphan text; sweep for "36%" / "69%" / "Dec 1–9" → 0 hits. **Not done:** headless render, `bs` static rows, Strategy mNAV, BoE odds.
+
+---
+
 ## 2026-12-12 (page section) — "Under the average cost": past bottoms under the Realized Price, replayed on 2026
 
 Owner asked how deep and how long past cycles closed under the Realized Price and how long after the first close under the

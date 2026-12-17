@@ -23,6 +23,65 @@ thing you decided *not* to change** goes here.
 
 ---
 
+## 2026-12-17 (interim check) — BTC traded inside the capitulation band ($42,507 Dec 16) but no weekly close under $44K yet; Dec 20 gate ~25–30% (options); Polymarket $40K 25% → 39%; short-term call registered to Dec 31; plan unchanged
+
+Owner asked to update and give the new recommendation. **Interim check, not a research pass:** `an_asof` stays Dec 1,
+`ev_asof` stays Nov 10. **No band, allocation, gate, threshold, `st`, `BAND_FIRED` or `CYCLE_LOW` changed.** Reads Dec 17
+03:50–04:10 UTC. One sonnet subagent (press). Disclosure as before: the assistant is built by Anthropic.
+
+**Gate (capitulation, 35%): not fired.** Binance BTCUSDT daily: Dec 14 C 45,740.22 (L 45,055); Dec 15 C 44,306.35 (L 43,675);
+Dec 16 C 44,038.03 (**L 42,507.00**); Dec 17 03:50 $45,068. Intraday inside $38–44K on Dec 15–16, but the trigger is a
+*weekly* close under $44,000 — next and only print this week: **Dec 20 close**. `BAND_FIRED` stays Dec 6, Dec 6, null.
+No new cycle low ($40,832.87, Dec 5 holds).
+
+**Dec 20 gate, market-implied (skew-inclusive this time):** Deribit put marks at 43K/45K, centred spread → digital P(< $44K)
+18DEC 23.8%, 25DEC 34.8%; linear in time to Dec 21 00:00 UTC → **~28%**, stated **~25–30%**. The strike-IV lognormal gave
+39.5% (IV 71% interpolated): near the money the skew term (≈ −7 vol pts per $1K on 18DEC) is no longer a 1–3 point haircut as
+on Dec 11, so the method changed to put spreads. P(close < $40K) ~6% lognormal.
+
+**SpaceX index-buy anchor (Dec 11 scenario, item 1): miss confirmed** — the Dec 16 low $42,507.00 is under both the Dec 12–13
+lows and the Dec 6 low; scored formally Dec 21 as registered. Mapping not void (no new cycle low).
+
+**Market:** funding 7-day avg +0.003%/8h (flat); DVOL 71.6 (66.4 Dec 13). On-chain (CoinMetrics, Dec 15): RP $50,675, MVRV 0.875,
+NUPL −0.143, Z −0.206; spot ~11% under RP; STH realized price $60,635. BGeometrics SOPR 0.958 / Puell 0.610 / STH-MVRV 0.790
+dated Dec 9 (`stale: onchain`). `etf` (Dec 15): d5 −0.60, d20 −5.21, d60 −6.73, YTD −7.09. Polymarket (Gamma, Dec 17 ~03:52 UTC,
+open contracts, year-end touch): ↓$45K no longer open (touched), **↓$40K 38.75**, ↓$35K 12.45, ↓$30K 4.95, ↓$25K 2.75;
+↑$55K 11.5, ↑$60K 3.7. S&P 500 (Yahoo): Dec 14 6,984.58, Dec 15 6,893.46, Dec 16 6,974.08. ANT (Yahoo): Dec 14 $123.21,
+Dec 15 $129.22, Dec 16 $131.40 — up through its lock-up while BTC fell.
+
+**Press (subagent, secondary, not re-verified):** ETF Dec 10 −$41.1M, Dec 11 −$197.2M, Dec 14 −$289M, Dec 15 −$250.8M prelim.
+(The Block; Decrypt via Yahoo: ~−$778M over four sessions); Dec 16 not found. Strategy (The Block, Dec 14, week Dec 7–13): +500
+BTC (~$23.8M), 853,500 BTC, avg cost ~$75,392; sold ~$364.9M MSTR via ATM and spent $307.2M buying back STRC; USD Reserve
+$3.68B — **lower than the $4.5B the `mac` Strategy row cites; row not edited (secondary source, mNAV not found)**. No failure,
+depeg or exploit > $100M Dec 11–16 (largest Hylo $5.2M). Nov PPI (Dec 15): headline −0.1% m/m vs −0.2% exp., core +0.4% m/m
+(hot); retail sales flat. January hike: Kalshi ~70% (Dec 11), Polymarket ~77% (Dec 13); post-PPI odds not found. CR signed
+Dec 12 (through Mar 19). BoE ~80% / ECB ~97% priced for +25bp Dec 17; BoJ hike to 1.5% expected Dec 18. Fear & Greed 5–6
+(Dec 15–16, index unnamed). Dec 15–16 fall attributed to hike bets, ETF outflows, liquidations (figures conflict $223M–$480M).
+
+**Short-term call (horizon Dec 31; registered, no plan rule).** Read: **no directional edge; the market prices a wide range
+centred on today with downside skew.** Buckets for the **Dec 31 daily close (Binance)**, from Deribit 1JAN27 put spreads
+(±$1K around each strike, risk-neutral, no edge claimed): **< $40K 19%, $40–44K 19%, $44–50K 42%, > $50K 20%.** Also record
+whether the Dec 5 low $40,832.87 breaks by Dec 31. Scored Jan 1, 2027. Prior calls: Nov 12 "miss, deeper"; Dec 1 outcome in its
+31% bucket (Brier worse than flat).
+
+**Review.** The plan already holds the answer: 65% deployed Dec 6, 35% waits for a weekly close under $44K. Two closes landed
+$38–306 above the line, so Sunday is close to a coin flip weighted against firing (~25–30%). Nothing argues for changing the
+trigger mid-week: the rule is a weekly close precisely so an intraday wick ($42.5K) does not fire it. Risk cluster: BoE/ECB
+Dec 17, BoJ Dec 18, Dec 20 close, ANT NDX entry Dec 21.
+
+**Falsifiers (hand-checked, not rendered):** none fired — no ATH, low $40,833 > $30K, week 70 is Feb 8, 2027.
+
+**Edited (en/pt/es):** `mac` Fed policy (Jan hike ~70–77%, hot core PPI), ETF flows (four outflow sessions, ~−$778M), Crypto
+shock (window to Dec 16), Stocks (Dec 15–16 closes); `hv_odds_n` 25% → 39%, `hv_odds_v` → Dec 17. `EVENTS`: `ant_lock` and
+`ppi_nov` (Dec 15) deleted with their `ev` text (30 → 28 rows).
+**Checked:** `node scripts/test_page.js` 66 passed; parity 121/121, `mac` `e`/`k` and `bs` `k`/`st` equal, `ev` ids equal, 28
+EVENTS all with text, no orphan text; sweep for "7,066"/"7.066", "Dec 1–13"/"1–13 dez"/"1 al 13 dic" → 0 hits; remaining "25%"
+hits are bp/CSS/epoch text, not the old odds. **Not done:** headless render; `bs` static rows (the `hash` row still says "next
+retarget ~Dec 12", now past); Strategy mNAV and USD reserve; BoE/ECB/BoJ outcomes. **A full research pass is overdue** — §2
+cadence is weekly since the close under $57K, last pass Dec 1.
+
+---
+
 ## 2026-12-14 (Monday check + interim) — Dec 13 weekly close $47,601.21: capitulation not fired; Dec 1 short-term call scored (outcome in its 31% bucket); Polymarket $40K 36% → 25%; plan unchanged
 
 Owner asked to run the updates and give the conclusion. **Interim check + Monday gate read, not a research pass:** `an_asof`

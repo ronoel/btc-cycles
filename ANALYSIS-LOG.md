@@ -23,6 +23,67 @@ thing you decided *not* to change** goes here.
 
 ---
 
+## 2026-12-17 (research pass) — LTH supply −1.51M BTC in 30 days; hash ribbons still Down but narrowing; Strategy mNAV back to 1.01; calendar re-checked and extended to Apr 29, 2027; plan unchanged
+
+Owner asked for the full pass right after the interim check below (cadence overdue: weekly since the close under $57K, last
+pass Dec 1). `an_asof` → Dec 17, `ev_asof` → Dec 17. **No band, allocation, gate, threshold, `st`, `BAND_FIRED` or `CYCLE_LOW`
+changed; no new probability beyond the interim's.** One sonnet subagent (macro rows + calendar, publisher pages where reachable).
+Market reads and the short-term call: see the interim entry below, same morning.
+
+**Measured directly:**
+- **Hash ribbons (BGeometrics `hashribbons`):** Down every day since Nov 24. sma30/sma60 gap −2.34% Nov 30 → widest −3.02% Dec 4 →
+  −0.45% Dec 14 → −1.39% Dec 16 (1.39 = 998.90 vs 1,012.98 ×10⁶). No recovery cross yet; `st` stays partial (the Down run is
+  the precondition, the cross after it is the signal). mempool.space: Dec 12 retarget −7.18%; next est. **+5.13% ~Dec 25** (36% of
+  epoch) — blocks fast again, miners not capitulating further.
+- **LTH supply (BGeometrics):** **14,676,633 (Dec 16)**, lowest since Mar 18, 2026; −1,511,947 over 30 days (Nov 16 16,188,580);
+  −2,182,469 from the Jul 24 peak. Steepest days: **Dec 6 −366,105**, Dec 10 −197,005, Dec 12 −119,831. The Dec 6 drop is the day
+  after the $40.8K low. **Not attributed:** a one-day move that size can be an exchange/custodian moving old coins (cf. the Aug 12
+  event-contamination rule) — no wallet trace done. Read as LTH distribution into the low unless shown otherwise. `st` off.
+- **SSR (BGeometrics `ssr`):** 3.67 (Dec 16), from 4.95 Nov 30; stablecoin supply flat $279.8B Dec 1 → Dec 17 (DefiLlama
+  `stablecoincharts/all`), so the fall is price.
+- **Coinbase premium (raw daily close, Coinbase BTC-USD vs Binance BTCUSDT; USDT-adjusted in brackets):** the Sep 4 negative
+  streak broke **Dec 9 +0.0118%** (+0.032), then negative Dec 10–16, 7 in a row; Dec 15 −0.155 (−0.011), Dec 16 −0.127 (+0.005).
+  Adjusted hovers around zero: the raw discount is mostly the USDT discount (0.9986–0.9993).
+- **Strategy (api.strategy.com/btc/bitcoinKpis, Dec 17 03:58):** mNAV **1.0097**; 853,500 BTC; annual dividends $1.30B;
+  USD months of dividends 41.8 (→ USD assets ≈ $4.53B, consistent with The Block's $3.68B reserve + $0.85B cash). 8-K Dec 16:
+  STRC held at 12.00%, January dividends declared. mNAV under 1 at Nov 20/27 closes (Dec 1 entry), now ~1: the escalation
+  watch eases, no sale.
+- **Treasury buybacks (fiscaldata `buybacks_operations`):** Dec 2 $6.0B + Dec 8 $0.91B liquidity support; Dec 3 and Dec 16 $12.5B
+  each cash management → $31.9B Dec 2–16 (Dec 17 operation pending). Cash-management buybacks are the mid-December tax-date
+  pattern, not a policy change.
+
+**Subagent (secondary unless marked primary):**
+- USTR (primary, ustr.gov Nov 25 release): comments/requests to appear due **Jan 5, 2027**; hearings **Jan 25, 2027**; no
+  effective date; Mexico/Norway undetermined. Dec 11 Mexico 301 determination not opened.
+- Recession: no December figure; Nov 18 tracker ~20–25% for 2027 (Kalshi/Polymarket). The 2026 contract is moot two weeks out.
+- Brent ~$87.95 Dec 17 (tradingeconomics, contract unstated), −4.3% m/m; Iran attacks on shipping near Hormuz since late Sep.
+  OPEC+ Nov 29: Q1 2027 targets kept, no 2027 quotas.
+- BoE/ECB (Dec 17) and BoJ (Dec 18) not yet announced at read time.
+- Calendar (primary): BEA PCE Dec 23 confirmed; BLS 2027 NFP/CPI/PPI Jan–Mar confirmed; FOMC Jan 26–27, Mar 16–17, Apr 27–28;
+  ECB Feb 4, Mar 18, Apr 29; BoJ Jan 22, Mar 18, Apr 28; S&P rebalance Dec 21 (adds LNG, ROIV; drops ARE, MOS); Mt. Gox deadline
+  Oct 31, 2027. FOMC minutes Dec 30 not on the Fed page (3-week rule; `s:'d'` kept). ANT tranches (Dec 15 303M, Jan 5 303M,
+  Jan 19 353M, Feb 2 353M) and NDX entry Dec 21: secondary only.
+- Later 2027 meeting dates for the next extension — FOMC Jun 8–9, Jul 27–28, Sep 14–15, Oct 26–27, Nov 16–17; ECB Jun 9–10,
+  Jul 21–22, Sep 8–9, Oct 27–28, Dec 15–16; BoJ Jun 10–11, Jul 21–22, Sep 21–22, Oct 28–29, Dec 16–17 (subagent, publisher
+  calendars).
+
+**Review.** Nothing here moves a band or the gate. What changed in substance: (1) long-term holders sold hard into the
+December low — the opposite of the "LTH absorbing" read a bottom needs, though a single-day print may be custodial; (2) hash
+ribbons came within 0.45% of a recovery cross on Dec 14 and then reopened — the cross, if it comes after a Down run this long,
+is the classic miner-capitulation-over signal; (3) the Strategy forced-sale risk eased (mNAV ~1, 42 months of dividend cover,
+dividends held). Plan stays: 65% deployed Dec 6; 35% on a weekly close < $44K (Dec 20 ~25–30%).
+
+**Edited (en/pt/es):** `bs` `r` for `hash`, `lth`, `resv`, `cbp` and the `fund`/`puell` fallbacks; `mac` Liquidity, Recession,
+Trade, Geopolitics, Strategy; `ev` `ustr301` why; `EVENTS` + `ev`: `pce_feb`, `nfp_mar`, `cpi_mar`, `ppi_mar`, `fomc_apr`,
+`boj_apr`, `ecb_apr`, `pce_mar` (28 → 36 rows; US releases 12:30 UTC after the Mar 14 DST change, ECB Apr 29 12:15 UTC CEST);
+`an_asof`, `ev_asof`. MAINTENANCE: calendar end → Apr 29, Strategy average cost.
+**Checked:** `node scripts/test_page.js` 66 passed; parity 121/121, `bs`/`mac` logic fields equal, 36 EVENTS all with text, no
+orphan text; sweep for "87 in a row", "16,005,973", "4.95", "$91", "2.3%", "39 months", "12.0B" → 0 text hits; headless Chrome
+DOM dump shows the new rows. **Not done:** exchange reserves (paid), LTH Dec 6 wallet attribution, BoE/ECB/BoJ outcomes, ANT
+tranches at a primary source, OG card (no window/thesis change, so not required).
+
+---
+
 ## 2026-12-17 (interim check) — BTC traded inside the capitulation band ($42,507 Dec 16) but no weekly close under $44K yet; Dec 20 gate ~25–30% (options); Polymarket $40K 25% → 39%; short-term call registered to Dec 31; plan unchanged
 
 Owner asked to update and give the new recommendation. **Interim check, not a research pass:** `an_asof` stays Dec 1,

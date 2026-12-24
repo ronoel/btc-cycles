@@ -23,6 +23,90 @@ thing you decided *not* to change** goes here.
 
 ---
 
+## 2026-12-23 (research pass + Dec 20 gate read) — Capitulation not fired ($46,443); indicator review: realized-cap change and MVRV depth proposed, exchange reserves now measurable; Polymarket $40K 39% → 17%; calendar extended to May 13, 2027; plan unchanged
+
+Owner asked to review the project, find new price-relevant information, update the calendar, review the indicators (are there better
+ones we do not use) and give the new recommendation. Research pass: `an_asof`, `ev_asof` → Dec 23. **No band, allocation, gate,
+threshold, `st`, `BAND_FIRED` or `CYCLE_LOW` changed; no signal added or removed.** Market reads Dec 23 15:02–15:04 UTC. One sonnet
+subagent (press + calendar). Disclosure: the assistant is built by Anthropic, which appears below as a news item and a calendar row.
+
+**Gate (capitulation, 35%): not fired.** Binance weekly close Dec 14–20 **$46,442.97** > $44,000 (week low $42,507.00, Dec 16). Next
+print Dec 27 close (`cap_gate` row rolled). Deribit put spreads (43K/45K): P(< $44K) 10.6% on 27DEC, 22.9% on 1JAN → **~12%** for the
+Dec 27 close. Daily closes: Dec 21 45,047.52, Dec 22 48,033.77 (H 49,588), Dec 23 ~46.8K.
+
+**SpaceX index-buy anchor (Dec 11 scenario, item 1): miss**, scored as registered: the lowest low of Dec 6–20 is Dec 16, not Dec 12–13.
+Items 2–3 stay open; mapping not void. **Dec 17 short-term call** (Dec 31 close) still running, scored Jan 1.
+
+**Measured directly:**
+- CoinMetrics Dec 22: RP $49,636, MVRV 0.969 (0.91 Dec 21), NUPL −0.032, Z −0.050. BGeometrics SOPR/Puell/STH-MVRV end Dec 16.
+- Hash ribbons Down since Nov 24; gap −0.45% Dec 14 → **−2.63% Dec 22**. Next retarget est. −5.6% ~Dec 27 (Dec 17 entry had +5.1%).
+- LTH supply 14,415,265 (Dec 22): −1,684,876 over 30 d, −2,443,837 from the Jul 24 peak; daily falls 2–31K on Dec 19–22.
+- Coinbase premium raw −0.1194% on Dec 22, 13 closes negative in a row; USDT-adjusted +0.008% (around zero).
+- SSR 4.04; stablecoin supply $278.5B. Funding 7-day +0.0053%/8h; DVOL 65.8; F&G 10. `etf` (Dec 22) d5 −0.65, d20 −3.50.
+- Treasury buybacks +$0.897B Dec 17, +$6.0B Dec 22 → $38.8B Dec 2–22 (fiscaldata).
+- Strategy (KPI API): 855,000 BTC, mNAV 1.028, 45.2 months of dividends in USD assets.
+- Polymarket: year-end touch ↓$40K **16.75**, ↓$35K 3.95, ↑$55K 7.05; January +25bp 87.5; recession by end-2027 30.5.
+- Deribit put spreads: Jan 29 P(< $40K) 20.5%, < $44K 35.5%, > $50K 37%, > $55K 17%; Mar 26 < $40K ~32%, < $44K ~40%, > $50K ~41%.
+
+**Exchange reserves are no longer unmeasured.** CoinMetrics community serves `SplyExNtv`, `FlowInExNtv`, `FlowOutExNtv` free (2011 → now).
+Dec 22: 2,427,382 BTC, −10.1% over 30 d, but in jumps: net flow Dec 10 −206K, Dec 11 −180K, Dec 12 +88K, Dec 16–18 −244K; the Dec 21
+stock fell 76K with net flow of 17 BTC, i.e. a re-labelling. On Dec 10 (−197K), 16 (−105K) and 17 (−148K) LTH supply fell on the same
+days, which fits custodians moving old coins; the Dec 6 LTH drop (−366K) has no such match. Inference, no wallet trace. `resv` stays
+PARTIAL (two weeks of jumps is not a multi-month decline); text now quotes the figure. **And the signal does not discriminate:**
+90-day change < 0 was on for 1,622 days, 12% of them within 90 days of a bottom against 14% for any random day.
+
+**Indicator review.** Test on CoinMetrics daily data, Jul 2011 → Oct 6, 2025, bottoms Nov 18 2011, Jan 14 2015, Dec 15 2018, Nov 21
+2022. "Near" = share of signal days within ±90 d of a bottom (random day: 14%). **In-sample, N = 4, windows overlap; thresholds tried
+after seeing the data** — evidence for a prospective proposal, not a calibration.
+
+| Candidate | Days on | Near | Bottoms | Now |
+|---|---|---|---|---|
+| Spot < RP (in use) | 775 | 63% | 4/4 | on |
+| Puell < 0.5 (in use) | 269 | 74% | 4/4 | off (0.60) |
+| Fall > 55% (in use) | 2,395 | 30% | 4/4 | on |
+| Hash ribbons Down (precondition of a row in use) | 791 | 31% | 4/4 | on |
+| Exchange 90-day change < 0 (in use, `resv`) | 1,622 | 12% | 2/4 | on |
+| **Realized cap 30-day change < −3%** | 309 | 66% | 4/4 | **on (−6.65%)** |
+| Realized cap 30-day change < −5% | 103 | 80% | 2/4 | on |
+| **MVRV < 0.85** | 377 | 73% | 4/4 | off (closed 0.83 on Dec 5 only) |
+| Mayer < 0.7 / < 0.6 | 463 / 188 | 70% / 79% | 4/4, 3/4 | off (0.70, low 0.60) |
+| Weekly RSI < 35 | 336 | 68% | 4/4 | on (27.4) |
+
+- **Realized cap** ($1,070B → $999B in 30 days, −$71B; trough −6.97% Dec 17) is the strongest signal the page lacks: it measures losses
+  actually taken and it is derivable from the feed already used (market cap ÷ MVRV). It does **not** date the low: the three earlier
+  episodes under −5% were each followed by a lower low, 74% (2011), 9% (2018) and 24% (Jun 2022) below the first print.
+- **MVRV depth**: all four bottoms closed under **0.80** (0.39 / 0.56 / 0.69 / 0.75); this cycle's lowest close is 0.83. At today's RP
+  0.80 is $39.7K and 0.75 is $37.2K, inside or just under the capitulation band. The current `mvrv` row fires at Z < 0 and cannot show this.
+- Mayer and weekly RSI repeat what price already says; no case for a row.
+- Weakest rows in use: `resv` (above) and `cbp`, whose raw reading is mostly the USDT discount.
+- **Proposed to the owner, not done:** add realized-cap 30-day < −3%, prospectively; show MVRV 0.80 as a depth line; retire `resv`.
+  Adding or removing a row changes a family's majority test and falsifier #5's "8 of 15", hence an owner decision.
+
+**Subagent (secondary unless marked primary):** ECB +25bp to 2.75%; BoE held 4% (5–4, hike expected); BoJ +25bp to 1.5%. Nov PCE
+3.8% y/y, core 3.4%; Q3 GDP 4.3% (BEA, primary). Consumer confidence 92.2 vs 101.6 expected. January hike 85% (CME, Dec 22). ETF
+Dec 17 −$89M, Dec 18 +$13M, Dec 21 −$217M, Dec 22 −$77M. Strategy 8-K Dec 21 (SEC, primary): +1,500 BTC, no sales, USD Reserve $3.66B
++ cash $1.08B. Dec 22 rally to $49.6K: press calls it a short squeeze in thin trade after Anthropic published 222 Claude-written
+cryptography notes; causation unproven. CLARITY cloture failed Sep 15 (49–50), no 2027 date. No hack > $100M, depeg or failure Dec
+17–22 (Paribu ~$13M). Iran: three tankers hit mines Dec 23. Brent quotes conflict ($88–94).
+
+**Calendar:** six landed rows deleted; ten added (ANT tranches Jan 5 and Jan 19, PCE/GDP Jan 28 and Feb 25, refunding Feb 3, CR Mar 19,
+Deribit Mar 26, April NFP/CPI/PPI May 7/12/13): 36 → 40 rows. Opened by the assistant: BEA 2027 schedule, Treasury refunding notice.
+Read by the subagent only (SEC and BLS refused the assistant's fetch): ANT 424B4 (303M Dec 15 and Jan 5, 353M Jan 19 and Feb 2 = 1.31B,
+against the press "1.63B in five tranches", dropped from the page), BLS May dates. No date found: Strategy and Nvidia earnings, debt
+limit, MSCI 2027 review.
+
+**Review.** Selling at a loss is now of bottom size, but depth (MVRV 0.83 vs < 0.80), miners (gap widening) and US demand (ETF,
+premium) have not turned, and a January hike is ~85% priced. That supports both halves of the plan: 65% bought, 35% waiting under $44K.
+Known cost of waiting: if $40,833 was the low, the 35% never buys (owner accepted, Nov 21). Falsifiers: none fired.
+
+**Edited (en/pt/es):** `bs` `r` for `hash`, `lth`, `resv`, `cbp`, `fund`/`puell` fallbacks; `mac` Fed, Liquidity, ETF, Recession,
+Geopolitics, Crypto shock, Strategy, Stocks (**`e` h → m**: S&P +6.6% off its Dec 15 low); `hv_odds_*`; `EVENTS` + `ev`. MAINTENANCE:
+snapshot label, calendar end, free exchange-reserve source, trigger changelog.
+**Checked:** `test_page.js` 66 passed; `test_build_data.py` 12 OK; `test_build_og_card.py` 3 OK; parity 121/121, no orphan events;
+staleness sweep clean; headless Chrome render (EN) shows the new readings. **Not done:** PT/ES render, LTH/exchange wallet trace, OG card.
+
+---
+
 ## 2026-12-17 (research pass) — LTH supply −1.51M BTC in 30 days; hash ribbons still Down but narrowing; Strategy mNAV back to 1.01; calendar re-checked and extended to Apr 29, 2027; plan unchanged
 
 Owner asked for the full pass right after the interim check below (cadence overdue: weekly since the close under $57K, last

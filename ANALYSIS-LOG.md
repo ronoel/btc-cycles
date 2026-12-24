@@ -23,6 +23,25 @@ thing you decided *not* to change** goes here.
 
 ---
 
+## 2026-12-23 (owner decision) — Realized-cap change replaces the exchange-reserve row; 20%-under-cost line on the price map
+
+Owner approved the three proposals of the research-pass entry below. Prospective from Dec 23, 2026; **no band, allocation, gate or
+falsifier wording changed, and the plan does not read either item.**
+
+- **In: `rcap`**, capitulation family, LIVE. Realized cap (CoinMetrics market cap ÷ MVRV) against the reading dated exactly 30 days
+  earlier; < −3% ACTIVE, < 0 PARTIAL. −3% is the approved bar; the PARTIAL bar is the assistant's default. Now −6.65% (Dec 22): ACTIVE.
+- **Out: `resv`** (exchange reserves + stablecoin ratio), supply & flows family. Its last reading is in the entry below.
+- **Effect on the count, disclosed:** 6 → 7 of 15 active, 4 → 3 partial. Capitulation was lit before (4.0 of 5) and stays lit (5.0 of
+  6); supply & flows stays dark (0 of 4) but now needs 2.5 of 4 instead of 3 of 5. Stage unchanged: APPROACHING, 2 of 4 families.
+  Falsifier #5 keeps "8 of the 15"; the swap adds one active signal to its tally on day one, by choice of row and not by market move.
+- **Price map:** a line at 0.80 × Realized Price ($39,709 on Dec 22). Correction to the entry below: the map already drew the 0.75–0.85
+  range ("On-chain floor"), so the depth was not missing, only the exact mark; the bracket stays.
+- **Tests:** `rcap30` value, falling realized cap at constant price, missing 30-days-ago row; row/family parity, 15 rows, thresholds.
+- **Checked:** `test_page.js` 73 passed (3 of the new checks fail on the previous page), `test_build_data.py` 13 OK; headless Chrome
+  render in EN, PT and ES (PT at 500 px, ES at 1280 px).
+
+---
+
 ## 2026-12-23 (research pass + Dec 20 gate read) — Capitulation not fired ($46,443); indicator review: realized-cap change and MVRV depth proposed, exchange reserves now measurable; Polymarket $40K 39% → 17%; calendar extended to May 13, 2027; plan unchanged
 
 Owner asked to review the project, find new price-relevant information, update the calendar, review the indicators (are there better

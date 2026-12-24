@@ -120,12 +120,13 @@ def fetch_onchain():
 # uses the EXPANDING population standard deviation of market cap (checked Nov 20/29/30,
 # 2026, Mar 13, 2024 and Nov 21, 2022; ANALYSIS-LOG.md Dec 7 and Nov 21). Same
 # definitions, so this is a provider fallback, not a spec change. It only replaces a
-# BGeometrics reading when it is NEWER, only for these four series, and never writes
+# BGeometrics reading when it is NEWER, only for the series in CM_NAMES, and never writes
 # history.json (the calibration stays on one provider). SOPR, Puell and the
 # short-term-holder series have no community equivalent and stay on BGeometrics.
+# `rcap30` (Dec 23, 2026) is not a fallback: the 30-day % change of realized cap exists only here.
 CM_URL = ("https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc"
           "&metrics=CapMrktCurUSD,CapMVRVCur,PriceUSD&frequency=1d&page_size=10000")
-CM_NAMES = ("realized_price", "mvrv", "nupl", "mvrv_zscore")
+CM_NAMES = ("realized_price", "mvrv", "nupl", "mvrv_zscore", "rcap30")
 
 
 def coinmetrics_latest(rows):
@@ -149,6 +150,12 @@ def coinmetrics_latest(rows):
     sd = statistics.pstdev([p[1] for p in pts])
     vals = {"realized_price": px / mvrv, "mvrv": mvrv, "nupl": 1 - 1 / mvrv,
             "mvrv_zscore": (mc - mc / mvrv) / sd}
+    # Realized cap (market cap / MVRV) against the reading dated exactly 30 days earlier; a gap
+    # on that date leaves the key out rather than comparing against a different span.
+    ago = (datetime.date.fromisoformat(d) - datetime.timedelta(days=30)).isoformat()
+    base = next((m / r for dd, m, r, _ in reversed(pts) if dd == ago), None)
+    if base:
+        vals["rcap30"] = (mc / mvrv / base - 1) * 100
     return {k: {"d": d, "v": round(v, 4), "src": "coinmetrics"} for k, v in vals.items()}
 
 

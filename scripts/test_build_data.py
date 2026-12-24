@@ -191,6 +191,17 @@ class CoinMetricsFallback(unittest.TestCase):
         self.assertLess(out["mvrv_zscore"]["v"], 0)
         self.assertEqual(out["nupl"]["d"], rows[-1]["time"][:10])
 
+    def test_realized_cap_30d_change(self):
+        rows = self.rows()                                           # market cap 1e9 * (1 + i), MVRV 0.8
+        n = len(rows)
+        self.assertAlmostEqual(bd.coinmetrics_latest(rows)["rcap30"]["v"], round((n / (n - 30) - 1) * 100, 4))
+        rows[-1]["CapMVRVCur"] = "1.6"                               # realized cap halves, price does not
+        self.assertLess(bd.coinmetrics_latest(rows)["rcap30"]["v"], -49)
+        del rows[-31]                                                # the 30-days-ago row is missing
+        out = bd.coinmetrics_latest(rows)
+        self.assertNotIn("rcap30", out)
+        self.assertIn("nupl", out)
+
     def test_short_history_is_rejected(self):
         self.assertEqual(bd.coinmetrics_latest(self.rows(n=500)), {})
         late = self.rows(start=datetime.date(2015, 1, 1))

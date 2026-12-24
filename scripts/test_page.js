@@ -23,7 +23,7 @@ for (; ; k++) { if (js[k] === '{') d++; else if (js[k] === '}' && --d === 0) bre
 const ctx = { console };
 vm.createContext(ctx);
 vm.runInContext('var ' + js.slice(li + 6, k + 1) + ';var lang="en";var dailyK=[];var etfData=null;', ctx);
-const need = ['t', 'fmt', 'tf', '$', 'isoD', 'LAD_BANDS', 'ETF_BAR', 'PM', 'etfSt', 'verdictAction', 'pmClampY', 'ATH', 'CYCLE_LOW', 'cycleLow', 'isWeeklyClose', 'fD', 'locOf', 'LOC', 'BAND_FIRED', 'bandFired', 'LAD_ALLOC', 'planBought', 'nextRead', 'nextAction', 'FAL', 'falDist', 'ocOldest', 'RPH', 'RP_BREAK', 'rpAt', 'rpLive', 'rpProj', 'rpRange', 'rpAxes'];
+const need = ['t', 'fmt', 'tf', '$', 'isoD', 'LAD_BANDS', 'ETF_BAR', 'PM', 'etfSt', 'verdictAction', 'pmClampY', 'ATH', 'CYCLE_LOW', 'cycleLow', 'isWeeklyClose', 'fD', 'locOf', 'LOC', 'BAND_FIRED', 'bandFired', 'LAD_ALLOC', 'planBought', 'nextRead', 'nextAction', 'FAL', 'falDist', 'ocOldest', 'RPH', 'RP_BREAK', 'rpAt', 'rpLive', 'rpProj', 'rpRange', 'rpAxes', 'BS_FAM', 'RULE'];
 let missing = [];
 for (const n of need) { try { vm.runInContext(grab(n).replace(/^(const|let) /, 'var '), ctx) } catch (e) { missing.push(n) } }
 
@@ -175,6 +175,15 @@ ok(run('rpAt([],5)') === null, 'rpAt of nothing is null');
   const lv = run('rpLive(' + JSON.stringify(k) + ',' + JSON.stringify(pts) + ',' + (a + 4 * D + 3600e3) + ')');
   ok(lv.n === 3 && JSON.stringify(lv.runs) === '[[0,1],[3,3]]', 'rpLive runs: ' + JSON.stringify(lv));
   ok(lv.w.d === 1 && Math.abs(lv.w.r - (80 / 99 - 1)) < 1e-9 && lv.day === 4, 'rpLive worst close uses that day\'s RP: ' + JSON.stringify(lv.w)); }
+
+// Every checklist row belongs to a family and the other way round, in all three languages; 15 rows, because
+// falsifier #5 is worded "8 of the 15". Realized cap replaced the exchange-reserve row on Dec 23, 2026.
+for (const g of ['en', 'pt', 'es'])
+  ok(run('L.' + g + '.bs.map(b=>b.k).sort().join()') === run('Object.keys(BS_FAM).sort().join()'), g + ': bs rows match BS_FAM');
+ok(run('L.en.bs.length') === 15, 'the checklist has 15 rows');
+ok(run('BS_FAM.rcap') === 'cap' && run('BS_FAM.resv') === undefined, 'realized cap in, exchange reserves out');
+ok(run('RULE.rcap ? [-6.65,-3,-0.1,0,2,null].map(x=>RULE.rcap({rcap:x})).join() : ""') === 'on,part,part,off,off,', 'RULE.rcap thresholds');
+ok(run('PM.depth') === 0.8, 'price map marks 20% under the average cost');
 
 console.log(fail ? fail + ' failed, ' + pass + ' passed' : 'OK ' + pass + ' passed');
 process.exit(fail ? 1 : 0);

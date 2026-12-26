@@ -31,7 +31,7 @@ What keeps this report accurate, who updates it (automatic vs manual), and how o
 - **The provider can go backwards.** On Sep 11, 2026 bitcoin-data.com served four series ending Sep 4 after serving them to Sep 9. Since then `extend_series` keeps the wider of both ends and `merge_latest()` never lets a `data.json` reading move to an older date — it keeps the stored one and marks `onchain` stale. Tests: `python3 scripts/test_build_data.py` (run it after touching either function).
 - `CORE`, `coreAt()`, `calibTrace()` and `calibNums()` were deleted with the calibration section on Nov 10, 2026. The CORE-membership rule in §2b stays as the record of how that subset was chosen, should a replay ever return.
 
-## 2. Manual — research snapshot (tagged `research: Dec 23, 2026` in the UI)
+## 2. Manual — research snapshot (tagged `research: Dec 26, 2026` in the UI)
 
 **Frequency: every 2–4 weeks.** Tighten to **weekly** when either happens:
 - we enter the projected bottom window (**Sep–Nov 2026**), or
@@ -151,6 +151,7 @@ entry there whenever a research pass changes a threshold, a weight or the thesis
 
 | Date | Trigger | Change |
 |---|---|---|
+| **Dec 26, 2026 (research pass)** | *No gate or threshold changed* | Gate not read (week closes Dec 27, read Dec 28). First close back over the Realized Price (Dec 25); 3 of 4 past first reclaims were followed by a lower low. Short-term call registered to Jan 7. See `ANALYSIS-LOG.md` Dec 26 |
 | **Dec 23, 2026 (research pass + Dec 20 gate read)** | *No gate or threshold changed* | **Capitulation not fired** — Dec 14–20 weekly close $46,442.97 > $44K; next print Dec 27 close (`cap_gate` row rolled). Indicator review: **owner approved the same day:** row `rcap` (realized cap 30-day < −3%) replaces `resv`; price map gains a line at 0.80 × Realized Price. No plan gate uses either. See `ANALYSIS-LOG.md` Dec 23 |
 | **Dec 14, 2026 (Monday check)** | *No gate or threshold changed* | **Capitulation not fired** — Dec 7–13 weekly close $47,601.21 > $44K; `BAND_FIRED` unchanged (Dec 6, Dec 6, null); next print Dec 20 close (`cap_gate` row rolled). Dec 1 short-term call scored: outcome in its < $57K (31%) bucket. See `ANALYSIS-LOG.md` Dec 14 |
 | **Dec 7, 2026 (Monday check, sixteenth adjudication)** | *No gate or threshold changed* | **0 of 3, not fired** — weekly close $46,428.74; premium −0.0823% raw (Dec 6); `d20` −6.71. **Probe and core fired** (Dec 6 close under $57K and $50K; `BAND_FIRED` typed); capitulation not (next print Dec 13). `trigPct()` = 0. Cycle low $40,832.87 (Dec 5). Dec 5 entry's "all three bands" corrected. `EVENTS` +6. `verdictAction` skips fired bands. See `ANALYSIS-LOG.md` Dec 7 |
@@ -251,7 +252,7 @@ Recorded so a future pass does not have to rediscover them, and does not quietly
   The **i18n parity snippet above needs `node`**, which that machine did not have either; the fallback is to run the same expression in the page via a scratch HTML file and read the result out of the DOM.
 
 ---
-**Last research snapshot: Dec 1, 2026** · **last probability change: the Nov 16, 2026 window (applied Nov 18) — downside marker fired, counter-scenario 70% → 50%** (the 70% of Sep 21 had been held Sep 27, Oct 6, Oct 11, Oct 29, Oct 30, Nov 4, Nov 10, Nov 12) · **last adjudication: Nov 30 window, run Dec 1 — not fired (0 of 3), probe not fired** · next adjudication **Mon Dec 7, 00:15 UTC** (also the probe gate on the Dec 6 weekly close). Rendered Nov 18 (en/pt/es): see the Nov 18 `ANALYSIS-LOG.md` entry. **Interim check Nov 19** (no re-score, badge unchanged): see the Nov 19 entry. **Interim check Nov 21: the Jul 1 low broke** (Nov 20 low $57,778.35); counter-scenario voided — see the Nov 21 entry.
+**Last research snapshot: Dec 26, 2026** · **last probability change: the Nov 16, 2026 window (applied Nov 18) — downside marker fired, counter-scenario 70% → 50%** (the 70% of Sep 21 had been held Sep 27, Oct 6, Oct 11, Oct 29, Oct 30, Nov 4, Nov 10, Nov 12) · **last adjudication: Nov 30 window, run Dec 1 — not fired (0 of 3), probe not fired** · next adjudication **Mon Dec 7, 00:15 UTC** (also the probe gate on the Dec 6 weekly close). Rendered Nov 18 (en/pt/es): see the Nov 18 `ANALYSIS-LOG.md` entry. **Interim check Nov 19** (no re-score, badge unchanged): see the Nov 19 entry. **Interim check Nov 21: the Jul 1 low broke** (Nov 20 low $57,778.35); counter-scenario voided — see the Nov 21 entry.
 
 Carry into the **Dec 14 check** *(as of the Dec 9 redesign)*: no trigger adjudication any more (§2b) — read only the Dec 13 weekly close against $44K (`BAND_FIRED[2]`, `CYCLE_LOW`); delete the `EVENTS` rows that have passed with their `ev` text (§2); re-date `hv_odds_n`/`hv_odds_v` from Gamma; `og.png` regenerated Dec 9 15:00 UTC (`now · −60%`, $50,555).
 

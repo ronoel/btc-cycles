@@ -23,6 +23,66 @@ thing you decided *not* to change** goes here.
 
 ---
 
+## 2026-12-26 (research pass) — BTC back at the average cost ($49.4K): valuation signals fade, 7 → 4 of 15 active; three of four past reclaims were followed by a lower low; Polymarket $40K 17% → 4%; plan unchanged
+
+Owner asked to update, review the analysis, check the calendar and give the recommendation. `an_asof`, `ev_asof` → Dec 26. **No band,
+allocation, gate, threshold, `st`, `BAND_FIRED` or `CYCLE_LOW` changed.** Market reads Dec 26 12:53 UTC. One sonnet subagent (press +
+calendar). Disclosure: the assistant is built by Anthropic, whose lock-up dates are calendar rows.
+
+**Gate (capitulation, 35%):** not readable yet; the week closes Dec 27, read Dec 28. Spot $49,253. Deribit put spread (43K/45K, 28DEC):
+P(< $44K) 0.7%. Daily closes: Dec 23 47,067.71, Dec 24 49,212.94, Dec 25 49,907.12 (H 50,704.68).
+
+**Measured directly:**
+- CoinMetrics Dec 25: RP $49,442, MVRV 1.009, NUPL +0.009, Z +0.015: **first close back over the Realized Price since Dec 4** (21 closes
+  under). Realized cap 30 d −6.74%. BGeometrics SOPR 0.990 / Puell 0.60 / STH-MVRV 0.811 end Dec 19 (`stale: onchain`).
+- Rendered: Approaching, 2 of 4 families, **4 of 15 active, 6 partial** (7 / 3 on Dec 23). Valuation stays lit at 2.5 of 4, with spot
+  $180 under RP: noise can switch it off, which would read as one family lit.
+- Hash ribbons gap −2.63% Dec 22 → **−3.75% Dec 25**, widest of the run. Retarget est. −6.8% ~Dec 27.
+- LTH supply 14,306,330 (Dec 25): −1,741,401 over 30 d, −2,552,773 from the Jul 24 peak; Dec 23 −85,914.
+- Coinbase premium raw −0.138 / −0.064 / −0.068% on Dec 23–25, 16 negative closes in a row; USDT-adjusted −0.021 / −0.005 / +0.007%.
+- Funding, last / 7-day %/8h: Binance USDT-M 0.0089 / 0.0066, COIN-M 0.0033 / 0.0048, Bybit linear −0.0083 / 0.0050, inverse
+  −0.0001 / 0.0047, OKX USDT −0.0011 / 0.0040, USD 0.0046 / 0.0058. DVOL 60.9 (65.8 Dec 23). F&G 15.
+- `etf` (Dec 24): d5 +0.02, d20 −2.51. Strategy KPI: 855,000 BTC, mNAV 1.027, 45.2 months. No new Treasury buyback since Dec 22.
+- Polymarket: ↓$40K **3.75**, ↑$55K 12.4; January +25bp **88.5**; recession by end-2027 30.
+- Deribit put spreads, P(< $40K / < $44K / > $50K / > $55K): Jan 29 14 / 25 / 48 / 25; Mar 26 25 / 33 / 48 / 34.
+
+**Does a reclaim of the Realized Price mean the low is in? Not on the record.** CoinMetrics daily closes, first close back at or over RP
+after each episode's first close under, against the lowest close to that point:
+
+| Episode | Back over RP | Bounce | Lowest close in the next 400 days |
+|---|---|---|---|
+| 2011 | day 11 | +30% | −56% under the earlier low |
+| 2014–15 | day 4 | +10% | −46% |
+| 2018–19 | day 134 | +54% | no lower low |
+| 2022 | day 35 | +17% | −17% |
+| 2026 | day 21 | +16% | open |
+
+The one reclaim that held came after 134 days; the three quick ones (4–35 days) failed. N = 4, first-reclaim definition fixed before the
+result was seen, windows as in `EPISODES`. Not a probability: options put ~1 in 3 on under $44K at the end of March.
+
+**Short-term call (registered, no edge claimed, no plan rule).** Binance daily close of **Jan 7, 2027** (8JAN27 put spreads, expiry 8 h
+later): **< $44K 15%, $44–48K 24%, $48–52K 31%, > $52K 30%.** Scored Jan 8. The Dec 17 call (Dec 31 close) runs on, scored Jan 1.
+
+**Subagent (secondary unless marked):** ETF Dec 23 +$19.8M, Dec 24 +$281.7M. Dec 25 Deribit expiry delivered at $49,697.15 (primary);
+notional $9.3–10.6B, max pain ~$60K: price did not go there. US–China truce extended Jan 10 → Jul 10, 2027 (Al Jazeera). Claims 181K;
+durable goods −1.6%; new home sales −11.1%. Coinbase deposit exploit Dec 25: company cash only, est. $80–86M, unconfirmed: under the
+$100M bar. Brent $90.80 Dec 24. No Strategy 8-K after Dec 21 (EDGAR). Not found: Strategy earnings date, new Fed remarks.
+
+**Calendar:** `deribit4` deleted; `retail_dec` (Jan 15, Census, primary) and `deribit_jan` (Jan 29, 84,326 BTC open) added; FOMC minutes
+Dec 30 now press-sourced (Newsquawk, search summary; not on the Fed page): 40 → 41 rows. Re-checked by the subagent: rows from Dec 30 to
+Feb 5; BLS, BEA, Census, Fed, ECB, BoJ at the publisher. ANT tranches secondary this time. Rows after Feb 5 stand on Dec 23.
+
+**Review.** Better: price, stocks, two ETF inflow days, the truce, odds of a new low before year-end. Not better: miners, long-term
+holders, US premium, a January hike ~88% priced. No supply or flow signal confirms the rebound. That supports holding the 65% bought,
+not chasing with the 35%, and not selling. Falsifiers: none fired.
+
+**Edited (en/pt/es):** `bs` `hash`, `lth`, `cbp`, `fund`/`puell` fallbacks; `mac` Fed, ETF, Recession, Trade, Geopolitics, Crypto shock,
+Strategy, Stocks; `hv_odds_*`; `EVENTS` + `ev`.
+**Checked:** `test_page.js` 73 passed; parity 122/122, no orphan events; headless Chrome render in EN, PT, ES. **Not done:** OG card,
+LTH/exchange wallet trace, CME odds at source.
+
+---
+
 ## 2026-12-23 (owner decision) — Realized-cap change replaces the exchange-reserve row; 20%-under-cost line on the price map
 
 Owner approved the three proposals of the research-pass entry below. Prospective from Dec 23, 2026; **no band, allocation, gate or

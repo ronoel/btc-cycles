@@ -23,6 +23,79 @@ thing you decided *not* to change** goes here.
 
 ---
 
+## 2026-12-31 (research pass + Dec 27 gate read) — Capitulation not fired ($49,282); BTC back over the average cost on a short squeeze; Mt. Gox moved 34,358 BTC; Fable second read: hold 65%, keep the 35% gate, end state for the 35% is an open gap; plan unchanged
+
+Owner asked to update data, news and calendar, re-analyse and give the new recommendation, with Fable analysing too. `an_asof`,
+`ev_asof` → Dec 31. **No band, allocation, gate, threshold, `st`, `BAND_FIRED` or `CYCLE_LOW` changed.** Market reads Dec 31
+03:55–04:15 UTC. One sonnet subagent (press + calendar), one Fable `reviewer` (facts and rules only, conclusion withheld).
+Disclosure: the assistant is built by Anthropic, whose lock-up dates are calendar rows.
+
+**Gate (capitulation, 35%): not fired.** Binance weekly close Dec 21–27 **$49,282.20** > $44,000. Next print Jan 3 close
+(`cap_gate` rolled): Deribit 3JAN27 put spread 43K/45K gives ~1%. Daily closes Dec 28 49,024.36, Dec 29 48,074.98, Dec 30
+49,999.98; Dec 31 high 51,691.63, spot ~$51.2K.
+
+**Measured directly:**
+- CoinMetrics Dec 29: RP $49,303, MVRV 0.975, NUPL −0.026, Z −0.041. Closed back under RP Dec 26–29 after Dec 25; the Dec 30 close is
+  over it again. Realized cap 30 d −6.85%. BGeometrics SOPR 0.927 / Puell 0.534 / STH-MVRV 0.822 end Dec 23 (`stale: onchain`).
+- Rendered: Approaching, 2 of 4 families, **6 of 15 active, 4 partial**. NUPL and MVRV-Z still score the Dec 29 close: with a reading
+  over RP they leave ACTIVE and Valuation can go dark. That is the feed catching up, not news.
+- Hash ribbons gap −3.75% Dec 25 → −2.34% Dec 30. Retarget Dec 27 −5.94%; next est. +6.6% ~Jan 9, 30% into the epoch (weak estimate).
+- LTH supply 14,259,378 (Dec 30): −1,746,595 over 30 d, −2,599,725 from the Jul 24 peak, −46,952 since Dec 25.
+- Coinbase premium raw −0.102% on Dec 30, 21 negative closes in a row; USDT-adjusted +0.007%.
+- Funding 7-day %/8h: Binance 0.0060, COIN-M 0.0042, Bybit 0.0030, OKX 0.0029. Binance OI 111.4K → 119.0K BTC Dec 21–31. DVOL 58.4. F&G 19.
+- ETF (Farside, $M): Dec 28 +147.8, Dec 29 −12.7; Dec 30 +61.9 without IBIT. `etf` d20 −1.56 from −5.21 on Dec 15: **mostly roll-off** —
+  Dec 17–29 sums to +$66M. The next two rows to leave are −716 and −536, so d20 rises ~$1.25B with no buying at all.
+- Polymarket: year-end ↓$40K 0.05 (one day left, no information); January +25bp 88.5; recession by end-2027 29. **No 2027 price event
+  listed yet**: the verdict figure needs a new contract once this one resolves on Jan 1.
+- Deribit put spreads, P(< $40K / < $44K / > $50K / > $55K): Jan 29 8 / 17 / 57 / 31; Mar 26 20 / 28 / 53 / 38; Jun 25 28 / 35 / 51 / 40.
+- Chance of **any** weekly close < $44K, driftless lognormal at 55–65% IV, weekly steps: 21–27% by Jan 24, 53–58% by Mar 28, 67–72% by
+  Jun 27. Its terminal odds run above the options' (34–37% vs 28% in March), so it overstates.
+
+**Fable's read (summary):** direction undecidable; ~40% (30–50%) for a new low by Jun 30, 2027, judgement; ~45–55% that the gate fires by
+then. Hold the 65%; do not buy the 35% at $51K; do not sell. Waiting is a fair bet, not an edge. Real gap: the 35% has no end state.
+Idea: half of it after four weekly closes over the 155-day buyers' cost ($56.9K). It also flagged the d20 roll-off above.
+Checked here: its doubt on the $50,000 close (Binance 49,999.98, real) and the ETF sum (+$66M).
+
+**Test of that idea.** CoinMetrics daily closes; clock starts at the first close under RP after each ATH; N Sundays in a row over the
+line. The 155-day cost series is free only from Aug 2022, so a 155-day average of price stands in for it (same 2022 dates).
+
+| 4 weekly closes over | 2011 | 2015 | 2018 | 2022 |
+|---|---|---|---|---|
+| Realized Price | after the low | **before, then −54%** | after | **before, then −35%** |
+| 50-day average | after | **before, −53%** | after | **before, −35%** |
+| 155-day average | after, 2.99× low | after, 1.77× | after, 1.62× | after, 1.46× |
+
+The 155-day form never fired before the low in four episodes, but bought 46–199% over it and still saw later falls of 4–32%. N = 4, in-sample,
+proxy, twelve variants tried. It limits a total miss; it is not cheap. **Not adopted: it would bring back a buy-on-strength
+rule the owner retired on Dec 9, so it is an owner decision.**
+
+**Short-term call (registered, no edge claimed, no plan rule).** Binance daily close of **Jan 14, 2027** (15JAN27 put spreads, expiry 8 h
+later): **< $44K 10%, $44–48K 18%, $48–52K 28%, > $52K 44%.** Scored Jan 15. The Dec 17 call (Dec 31 close) is scored Jan 1, the
+Dec 26 call (Jan 7 close) Jan 8.
+
+**Subagent (secondary unless marked):** FOMC minutes Dec 30 (primary): "almost all participants judged that further increases in the target
+range for the federal funds rate would likely be appropriate". Dec 30–31 rise: short squeeze, ~$118M liquidated in 4 h, ~$110M shorts,
+no confirmed trigger. **Mt. Gox moved 34,358 BTC (~$1.66B) to new wallets on Dec 28** (CoinDesk), no sale seen. Strategy 8-K Dec 28
+(primary): no BTC bought or sold, USD Reserve $3.64B + cash $1.14B, $300.0M ATM, $242.6M STRC bought back. Coinbase loss $87.5M, company
+cash only. No hack > $100M, depeg or failure found (limited search). CLARITY dies with the 119th Congress. S&P 500 7,331.44 on Dec 30
+(FRED), third fall in a row.
+
+**Calendar:** `fomc_min3` deleted; `genius` (Jan 18, statute text at govinfo: 18 months after Jul 18, 2025, or earlier), `fomc_min4` (Feb 17,
+three-week rule) and `retail_jan` (Feb 17, Census) added: 41 → 43 rows. **Correction:** `ustr301` was titled a comment deadline; the Federal
+Register notice gives Jan 5 as the deadline to request to appear at the hearings. Re-checked by the subagent: Jan 5 – Feb 4 rows. Logged
+only, no publisher date: Strategy (~Feb 4), Coinbase (~Feb 11), Nvidia (~Feb 24) earnings; main ANT lock-up (~May 17).
+
+**Review.** Better: price over the average cost, ETF outflows stopped, miners' gap narrowing, long-term holders selling less. Not better: no net
+new ETF demand, US premium, a Fed still hiking, price under the 50-day ($53.6K) and recent buyers' cost ($56.9K). Hold 65%, keep 35% on
+the gate. Falsifiers: none fired; #1 (new ATH before Q1 2027) expires tonight unfired and its row needs an owner decision.
+
+**Edited (en/pt/es):** `bs` `hash`, `lth`, `cbp`, `fund`/`puell` fallbacks; `mac` Fed, ETF, Recession, Trade, Geopolitics, Crypto shock,
+Strategy, Stocks; `hv_odds_*`; `EVENTS` + `ev`.
+**Checked:** `test_page.js` 73 passed, `test_build_data.py` 13 OK; parity 122/122, no orphan events; headless Chrome render in EN, PT, ES.
+**Not done:** OG card, Mt. Gox/LTH wallet trace, CME odds at source, calendar rows after Feb 4 (stand on Dec 23).
+
+---
+
 ## 2026-12-26 (research pass) — BTC back at the average cost ($49.4K): valuation signals fade, 7 → 4 of 15 active; three of four past reclaims were followed by a lower low; Polymarket $40K 17% → 4%; plan unchanged
 
 Owner asked to update, review the analysis, check the calendar and give the recommendation. `an_asof`, `ev_asof` → Dec 26. **No band,

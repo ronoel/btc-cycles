@@ -23,7 +23,7 @@ for (; ; k++) { if (js[k] === '{') d++; else if (js[k] === '}' && --d === 0) bre
 const ctx = { console };
 vm.createContext(ctx);
 vm.runInContext('var ' + js.slice(li + 6, k + 1) + ';var lang="en";var dailyK=[];var etfData=null;', ctx);
-const need = ['t', 'fmt', 'tf', '$', 'isoD', 'LAD_BANDS', 'ETF_BAR', 'PM', 'etfSt', 'verdictAction', 'pmClampY', 'ATH', 'CYCLE_LOW', 'cycleLow', 'isWeeklyClose', 'fD', 'locOf', 'LOC', 'BAND_FIRED', 'bandFired', 'LAD_ALLOC', 'planBought', 'nextRead', 'nextAction', 'FAL', 'falDist', 'ocOldest', 'RPH', 'RP_BREAK', 'rpAt', 'rpLive', 'rpProj', 'rpRange', 'rpAxes', 'BS_FAM', 'RULE'];
+const need = ['t', 'fmt', 'tf', '$', 'isoD', 'LAD_BANDS', 'ETF_BAR', 'PM', 'etfSt', 'verdictAction', 'pmClampY', 'ATH', 'CYCLE_LOW', 'cycleLow', 'isWeeklyClose', 'fD', 'locOf', 'LOC', 'BAND_FIRED', 'bandFired', 'EXIT', 'exitRun', 'LAD_ALLOC', 'planBought', 'nextRead', 'nextAction', 'FAL', 'falDist', 'ocOldest', 'RPH', 'RP_BREAK', 'rpAt', 'rpLive', 'rpProj', 'rpRange', 'rpAxes', 'BS_FAM', 'RULE'];
 let missing = [];
 for (const n of need) { try { vm.runInContext(grab(n).replace(/^(const|let) /, 'var '), ctx) } catch (e) { missing.push(n) } }
 
@@ -113,18 +113,40 @@ run('BAND_FIRED=' + SHIPPED_BF);
   ok(run('nextAction(74000,' + wed + ').i') === 0 && run('nextAction(74000,' + wed + ').pct') === 23, 'nothing fired: the probe is next, 23% below $74K'); }
 run('BAND_FIRED=' + SHIPPED_BF);
 
+// Exit from the wait (owner, Dec 31, 2026): without it the last tranche never bought in a recovery. Four completed
+// weekly closes in a row above $56,900 from Jan 3, 2027; one at or under it restarts the count; earlier closes never count.
+{ const W = 7 * 864e5, s0 = Date.UTC(2027, 0, 3), set = (cl, from) => run('dailyK=' + JSON.stringify(cl.map((c, j) => ({ ts: from + j * W, close: c, low: c }))));
+  run('var realNow2=Date.now;Date.now=()=>' + (s0 + 20 * W));
+  set([57000, 57000, 57000], s0);
+  ok(run('exitRun().c') === 3 && run('bandFired(2)') === null, 'three closes over the exit level do not buy');
+  set([57000, 57000, 57000, 56900, 57000, 57000, 57000], s0);
+  ok(run('exitRun().c') === 3 && run('bandFired(2)') === null, 'a close at the level restarts the count');
+  set([57000, 57000, 57000, 57000, 50000], s0);
+  ok(run('bandFired(2)') === '2027-01-24' && run('planBought()') === 100 && run('nextAction(60000)') === null, 'the fourth close buys the last tranche, latched');
+  ok(run('bandFired(0)') === '2027-01-31' || run('bandFired(0)') === '2026-12-06', 'the exit does not touch the probe');
+  set([60000, 60000, 60000, 60000, 60000], s0 - 5 * W);
+  ok(run('exitRun().c') === 0 && run('bandFired(2)') === null, 'closes before Jan 3, 2027 do not count');
+  set([57000, 57000, 57000, 57000, 43000], s0);
+  ok(run('bandFired(2)') === '2027-01-24', 'the earlier of the two gates dates the purchase');
+  set([57000, 57000, 43000, 57000], s0);
+  ok(run('bandFired(2)') === '2027-01-17', 'the $44K gate still buys on its own');
+  set([57000, 57000, 57000, 57000], s0);
+  run('Date.now=()=>' + (s0 + 3 * W + 12 * 3600e3));
+  ok(run('exitRun().c') === 3 && run('bandFired(2)') === null, 'an open Sunday candle does not complete the run');
+  run('Date.now=realNow2;dailyK=[]'); }
+for (const g of ['en', 'pt', 'es'])
+  ok(run('L.' + g + '.fal.length') === 4 && run('L.' + g + '.fal_d.length') === 4 && /56[.,]9/.test(run('L.' + g + '.lad[2].c')), g + ': four falsifiers, exit rule in the plan');
 // Falsifier tripwires: each distance measures one leg (price, week, count) of the falsifier at the same index of `fal`.
 { const d = run('falDist({p:48710,w:61,act:7,low:40832.87})');
   ok(d.length === run('t("fal").length'), 'one distance per falsifier: ' + d.length);
-  ok(d[0].v === 159 && !d[0].hit, 'new high is +159% from $48,710: ' + d[0].v);
-  ok(d[1].v === 85 && !d[1].hit, '$90K is +85%: ' + d[1].v);
-  ok(d[2].v === 9 && !d[2].hit, 'week 70 is 9 weeks from week 61: ' + d[2].v);
-  ok(d[3].v === 38 && !d[3].hit, '$30K is 38% below: ' + d[3].v);
-  ok(d[4].v === 7 && d[4].hit === false, 'signal count passes through and never reads as reached');
+  ok(d[0].v === 85 && !d[0].hit, '$90K is +85%: ' + d[0].v);
+  ok(d[1].v === 9 && !d[1].hit, 'week 70 is 9 weeks from week 61: ' + d[1].v);
+  ok(d[2].v === 38 && !d[2].hit, '$30K is 38% below: ' + d[2].v);
+  ok(d[3].v === 7 && d[3].hit === false, 'signal count passes through and never reads as reached');
   ok(d.every(x => x.m >= 0 && x.m <= 1), 'meters stay within 0..1');
   const h = run('falDist({p:127000,w:71,act:0,low:29000})');
-  ok(h[0].hit && h[1].hit && h[2].hit && h[3].hit && h.every(x => x.m >= 0 && x.m <= 1), 'reached levels are flagged and meters clamp');
-  ok(run('falDist({p:48710,w:61,act:7,low:29500})')[3].hit, 'a cycle low under $30K counts even after a bounce'); }
+  ok(h[0].hit && h[1].hit && h[2].hit && h.every(x => x.m >= 0 && x.m <= 1), 'reached levels are flagged and meters clamp');
+  ok(run('falDist({p:48710,w:61,act:7,low:29500})')[2].hit, 'a cycle low under $30K counts even after a bounce'); }
 
 // The on-chain stale badge names the oldest reading (Dec 7, 2026: CoinMetrics fills four series to Dec 6 while
 // SOPR/Puell/STH stay at Nov 30 — the badge read the realized-price date and would have said Dec 6).

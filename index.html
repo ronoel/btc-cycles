@@ -316,7 +316,7 @@ so:"Live",
 sx:"Offline — last saved: <b>{0}</b>",
 sn:"No connection, no saved data.",
 rr:"auto-refresh 60s",
-ftr1:"Built from public data: Binance, Coinbase, Farside, FRED, BGeometrics, alternative.me and Polymarket. Historical pattern matching, not financial advice.",
+ftr1:"Built from public data: Binance, Coinbase, Farside, FRED, BGeometrics, alternative.me, Deribit and Polymarket. Historical pattern matching, not financial advice.",
 ftr2:"Last update:",
 ftr_don:"Support this free report:",
 ftr_cp:"copy",
@@ -345,7 +345,7 @@ bs_part:"Partial",
 bs_off:"Not yet",
 bs:[{"k":"rp","n":"Price below the average cost of all coins","th":"Spot < Realized Price","r":"—","tip":"Realized Price: the average on-chain cost of every coin. Every past bottom closed more than 20% below it (the line on the price map)."},{"k":"nupl","n":"NUPL below zero","th":"NUPL < 0","r":"—","tip":"Unrealized profit of all holders. Below zero the average holder is at a loss — where the 2015, 2018 and 2022 bottoms formed."},{"k":"mvrv","n":"MVRV Z-score below zero","th":"Z &lt; 0 (partial &lt; 0.5)","r":"—","tip":"Market value against realized value, in standard deviations. Past bottoms printed below zero."},{"k":"sopr","n":"SOPR below 1 for weeks","th":"< 1 for weeks","r":"—","tip":"Above 1, coins move at a profit. Weeks below 1 mean holders are selling at a loss."},{"k":"fund","n":"Funding deeply negative","th":"7d avg < −0.005%/8h","st":"off","r":"Fallback, Dec 31: +0.006%/8h 7-day average.","tip":"What futures longs pay shorts. Deeply negative for a week means the crowd is short — a washed-out market."},{"k":"ma200w","n":"Price at or below the 200-week average","th":"≤ 200W MA","r":"—","tip":"Past bottoms formed at or below it. This cycle first closed a week below it on Jun 22–28, 2026 ($59,577), and has closed below it again since the week of Nov 9–15."},{"k":"dd55","n":"Fall deeper than −55%","th":"≤ −55% from ATH","r":"—","tip":"Distance from the $126,296 peak."},{"k":"puell","n":"Puell Multiple in the bottom zone","th":"< 0.5","st":"off","r":"Fallback, Dec 23: 0.53.","tip":"Miner revenue against its yearly average. Below 0.5 means deep miner stress."},{"k":"hash","n":"Hash Ribbons buy cross","th":"30d hashrate MA &gt; 60d after capitulation","st":"part","r":"<b>Down since Nov 24:</b> the 30-day average is 2.3% under the 60-day (Dec 30), closing in from 3.8% on Dec 25 (BGeometrics). Difficulty fell 5.9% on Dec 27; the next retarget is est. +6.6% ~Jan 9 (mempool.space).","tip":"Miner stress. The buy signal is the 30-day average crossing back above the 60-day after a capitulation; a long up-run says nothing by itself."},{"k":"lth","n":"Long-term holders accumulating","th":"LTH supply rising","st":"off","r":"14,259,378 BTC on Dec 30, 2.60M under the Jul 24 peak and −1.75M over 30 days; the selling has slowed to −47K since Dec 25. Turns partial when the 30-day change is positive.","tip":"Coins held for more than 155 days. Rising supply means coins are moving to holders who rarely sell into weakness."},{"k":"rcap","n":"Money leaving: realized cap falling","th":"30-day change &lt; −3% (partial &lt; 0)","r":"—","tip":"Realized cap values each coin at the price it last moved. A fast fall means holders are selling at large losses. It fell more than 3% in 30 days around all four past bottoms; it marks the zone, not the day."},{"k":"sthmvrv","n":"Recent buyers deep underwater","th":"≤ 0.80 (below 1.00 = at a loss)","st":"off","r":"Fallback, Nov 3: 1.03.","tip":"Price against the cost of coins bought in the last 155 days — the group that capitulates. Under 1 they are at a loss; past bottoms went under 0.80 (0.84 in Nov 2022)."},{"k":"cbp","n":"Coinbase premium positive","th":"Sustained &gt; 0","st":"off","r":"Negative on every close since Dec 10: 21 in a row through Dec 30 (−0.102% that day); the only positive close since Sep 4 was Dec 9 (+0.012%).","tip":"Coinbase price minus Binance price. Positive and sustained means US buyers are leading."},{"k":"fed","n":"Macro liquidity turning","th":"3 of 3 (partial: 2 of 3)","r":"—","tip":"One row for the macro backdrop: money supply accelerating, the dollar below its 200-day, the real 10-year below its 200-day. Past bottoms formed with at least two turning."},{"k":"etf","n":"ETF flows turning after outflows","th":"4-week net &gt; +$1.5B","r":"—","tip":"US spot ETF net flows over 20 sessions (Farside). Active above +$1.5B, partial when positive."}],
 lad_t:"Buy plan",
-lad:[{"t":"Probe","b":"$52K–57K","c":"A weekly close below $57K (Sunday’s close, read Monday)"},{"t":"Core","b":"$44K–50K","c":"A weekly close below $50K (price then under the Realized Price: NUPL and MVRV-Z below zero)"},{"t":"Capitulation","b":"$38K–44K","c":"A weekly close below $44K; gate open since the Oct 29 Binance theft"},{"t":"Reserved","b":"&lt; $35K","c":"Only for a forced sale by a leveraged corporate treasury"}],
+lad:[{"t":"Probe","b":"$52K–57K","c":"A weekly close below $57K (Sunday’s close, read Monday)"},{"t":"Core","b":"$44K–50K","c":"A weekly close below $50K (price then under the Realized Price: NUPL and MVRV-Z below zero)"},{"t":"Capitulation","b":"$38K–44K","c":"A weekly close below $44K, or four weekly closes in a row above $56.9K (counted from Jan 3, 2027), whichever comes first"},{"t":"Reserved","b":"&lt; $35K","c":"Only for a forced sale by a leveraged corporate treasury"}],
 mac_t:"Macro backdrop",
 mac_head:"Headwind",
 mac_tail:"Tailwind",
@@ -370,7 +370,7 @@ ev:{
 "cpi_apr":["April CPI (BLS)","Inflation input for the June dot plot."],
 "ppi_apr":["April PPI (BLS)","Producer-price pass-through of the oil shock."],
 "ant_lock5":["Anthropic: last early lock-up tranche, up to 353M shares","More stock free to sell; tests appetite for AI stocks."],
-"wk70":["Week 70: falsifier #3 deadline","Lower lows after it with no three-family reading: the cycle clock failed."],
+"wk70":["Week 70: cycle-clock deadline","Lower lows after it with no three-family reading: the cycle clock failed."],
 "genius":["GENIUS Act takes effect (US stablecoin law)","Stablecoin issuers come under federal rules; several are still only proposed."],
 "fomc_min4":["FOMC minutes (Jan 26–27 meeting)","How far the Fed intends to go after January."],
 "retail_jan":["January retail sales (Census)","First read of 2027 consumer demand."],
@@ -402,7 +402,7 @@ fam_unlit:"not lit",
 fam_v:"{0} of {1} active · {2} partial",
 fal_t:"What would prove this wrong",
 fal_lead:"A checklist like this can only say “not yet” or “buy”. These conditions, fixed in advance, are the ones that say “wrong”.",
-fal:["A new all-time high before Q1 2027: there was no bear-market bottom to buy.","Price holds above ~$90K for eight weeks with fewer than three families lit: the low was in, and shallower than modelled.","Week 70 (Feb 2027) passes with lower lows and no three-family reading: the cycle clock has stopped working.","A low under $30K: the thesis that institutions dampen the cycle is backwards.","A confirmed bottom with fewer than 8 of the 15 signals ever active: the thresholds belong to an old regime and must be rebuilt."],
+fal:["Price holds above ~$90K for eight weeks with fewer than three families lit: the low was in, and shallower than modelled.","Week 70 (Feb 2027) passes with lower lows and no three-family reading: the cycle clock has stopped working.","A low under $30K: the thesis that institutions dampen the cycle is backwards.","A confirmed bottom with fewer than 8 of the 15 signals ever active: the thresholds belong to an old regime and must be rebuilt."],
 h1t:"Bitcoin cycle bottom",
 ftr_src:"Method, thresholds and the dated record of every reading",
 hv_l:"Bottom checklist",
@@ -425,13 +425,14 @@ pm_200w:"200-week average",
 pm_low:"Cycle low, {0}",
 pm_rp:"Average cost of all coins",
 pm_ath:"Peak $126,296, Oct 6, 2025",
-hv_odds:"Prediction market",
-hv_odds_n:"&lt;1%",
-hv_odds_v:"for a low below $40K by year-end (Polymarket, Dec 31)",
+hv_odds:"Options market",
+hv_odds_n:"20%",
+hv_odds_v:"chance of a price below $40K on Mar 26 (Deribit, Dec 31)",
 hv_under:"Price is under the {0} zone, which buys at the next weekly close below {1}.",
 na_k:"Next buy",
 na_v:"{0}, {1}% of the plan",
 na_gate:"Weekly close under {0}",
+na_exit:"or {1} weekly closes in a row above {0} ({2} so far)",
 na_far:"{0}% below today",
 na_in:"Price is already under it",
 na_read:"Next read {0}",
@@ -444,7 +445,7 @@ pm_floor:"On-chain floor",
 pm_dep:"20% under average cost",
 lad_d:"How each tranche buys",
 bs_d:"All {0} signals: readings and thresholds",
-fal_d:["+{0}% to a new high","+{0}% to {1}","{0} weeks to week {1}","−{0}% to {1}","{0} of {1} signals active today"],
+fal_d:["+{0}% to {1}","{0} weeks to week {1}","−{0}% to {1}","{0} of {1} signals active today"],
 fal_hit:"level reached",
 mac_d:"The reading behind each factor",
 ev_c:{"mac":"Macro","cry":"Crypto","pol":"Policy","rep":"Buy plan"},
@@ -462,7 +463,7 @@ so:"Ao vivo",
 sx:"Offline \u2014 \u00faltimo pre\u00e7o: <b>{0}</b>",
 sn:"Sem conex\u00e3o e sem dados.",
 rr:"atualiza\u00e7\u00e3o a cada 60s",
-ftr1:"Feito com dados p\u00fablicos: Binance, Coinbase, Farside, FRED, BGeometrics, alternative.me e Polymarket. Compara\u00e7\u00e3o com padr\u00f5es hist\u00f3ricos, n\u00e3o \u00e9 recomenda\u00e7\u00e3o financeira.",
+ftr1:"Feito com dados p\u00fablicos: Binance, Coinbase, Farside, FRED, BGeometrics, alternative.me, Deribit e Polymarket. Compara\u00e7\u00e3o com padr\u00f5es hist\u00f3ricos, n\u00e3o \u00e9 recomenda\u00e7\u00e3o financeira.",
 ftr2:"\u00daltima atualiza\u00e7\u00e3o:",
 ftr_don:"Apoie este relat\u00f3rio gratuito:",
 ftr_cp:"copiar",
@@ -491,7 +492,7 @@ bs_part:"Parcial",
 bs_off:"Ainda n\u00e3o",
 bs:[{"k":"rp","n":"Pre\u00e7o abaixo do custo m\u00e9dio de todas as moedas","th":"Spot < Pre\u00e7o Realizado","r":"\u2014","tip":"Realized Price: o custo m\u00e9dio on-chain de cada moeda. Todos os fundos passados fecharam mais de 20% abaixo dele (a linha no mapa de pre\u00e7os)."},{"k":"nupl","n":"NUPL abaixo de zero","th":"NUPL < 0","r":"\u2014","tip":"Lucro n\u00e3o realizado de todos os detentores. Abaixo de zero, o detentor m\u00e9dio est\u00e1 no preju\u00edzo \u2014 onde se formaram os fundos de 2015, 2018 e 2022."},{"k":"mvrv","n":"MVRV Z-score abaixo de zero","th":"Z &lt; 0 (parcial &lt; 0.5)","r":"\u2014","tip":"Valor de mercado contra valor realizado, em desvios-padr\u00e3o. Os fundos passados marcaram abaixo de zero."},{"k":"sopr","n":"SOPR abaixo de 1 por semanas","th":"< 1 por semanas","r":"\u2014","tip":"Acima de 1, as moedas se movem com lucro. Semanas abaixo de 1 significam detentores vendendo no preju\u00edzo."},{"k":"fund","n":"Funding muito negativo","th":"m\u00e9dia 7d < \u22120,005%/8h","st":"off","r":"Dado de reserva, 31 dez: m\u00e9dia de 7 dias de +0,006%/8h.","tip":"O que as posi\u00e7\u00f5es compradas em futuros pagam \u00e0s vendidas. Muito negativo por uma semana significa que a multid\u00e3o est\u00e1 vendida \u2014 um mercado limpo."},{"k":"ma200w","n":"Pre\u00e7o na m\u00e9dia de 200 semanas ou abaixo dela","th":"\u2264 200W MA","r":"\u2014","tip":"Os fundos passados se formaram nela ou abaixo. Este ciclo fechou uma semana abaixo pela primeira vez em 22\u201328 jun, 2026 ($59,577), e voltou a fechar abaixo desde a semana de 9\u201315 nov."},{"k":"dd55","n":"Queda maior que \u221255%","th":"\u2264 \u221255% da ATH","r":"\u2014","tip":"Dist\u00e2ncia do topo de $126,296."},{"k":"puell","n":"Puell Multiple na zona de fundo","th":"< 0,5","st":"off","r":"Dado de reserva, 23 dez: 0,53.","tip":"Receita dos mineradores contra a m\u00e9dia do ano. Abaixo de 0,5 significa forte estresse dos mineradores."},{"k":"hash","n":"Cruzamento de compra do Hash Ribbons","th":"MA 30d do hashrate &gt; 60d ap\u00f3s capitula\u00e7\u00e3o","st":"part","r":"<b>Para baixo desde 24 nov:</b> a m\u00e9dia de 30 dias est\u00e1 2,3% abaixo da de 60 dias (30 dez), diminuindo desde os 3,8% de 25 dez (BGeometrics). A dificuldade caiu 5,9% em 27 dez; o pr\u00f3ximo ajuste \u00e9 est. em +6,6% ~9 jan (mempool.space).","tip":"Estresse dos mineradores. O sinal de compra \u00e9 a m\u00e9dia de 30 dias voltando a cruzar acima da de 60 dias depois de uma capitula\u00e7\u00e3o; uma longa sequ\u00eancia de alta n\u00e3o diz nada por si s\u00f3."},{"k":"lth","n":"Detentores de longo prazo acumulando","th":"Supply LTH subindo","st":"off","r":"14.259.378 BTC em 30 dez, 2,60M abaixo do pico de 24 jul e \u22121,75M em 30 dias; a venda desacelerou para \u221247K desde 25 dez. Vira parcial quando a varia\u00e7\u00e3o de 30 dias \u00e9 positiva.","tip":"Moedas paradas h\u00e1 mais de 155 dias. Oferta crescente significa moedas indo para detentores que raramente vendem na fraqueza."},{"k":"rcap","n":"Dinheiro saindo: capital realizado em queda","th":"Varia\u00e7\u00e3o de 30 dias &lt; \u22123% (parcial &lt; 0)","r":"\u2014","tip":"O capital realizado avalia cada moeda pelo pre\u00e7o em que se moveu pela \u00faltima vez. Uma queda r\u00e1pida significa vendas com grandes preju\u00edzos. Caiu mais de 3% em 30 dias perto dos quatro fundos passados; marca a regi\u00e3o, n\u00e3o o dia."},{"k":"sthmvrv","n":"Compradores recentes muito no preju\u00edzo","th":"\u2264 0.80 (abaixo de 1.00 = no preju\u00edzo)","st":"off","r":"Dado de reserva, 3 nov: 1,03.","tip":"Pre\u00e7o contra o custo das moedas compradas nos \u00faltimos 155 dias \u2014 o grupo que capitula. Abaixo de 1 est\u00e3o no preju\u00edzo; os fundos passados foram abaixo de 0,80 (0,84 em nov de 2022)."},{"k":"cbp","n":"Pr\u00eamio da Coinbase positivo","th":"Sustentado &gt; 0","st":"off","r":"Negativo em todos os fechamentos desde 10 dez: 21 seguidos at\u00e9 30 dez (\u22120,102% nesse dia); o \u00fanico fechamento positivo desde 4 set foi 9 dez (+0,012%).","tip":"Pre\u00e7o na Coinbase menos pre\u00e7o na Binance. Positivo e sustentado significa compradores dos EUA na lideran\u00e7a."},{"k":"fed","n":"Liquidez macro virando","th":"3 de 3 (parcial: 2 de 3)","r":"\u2014","tip":"Uma linha para o cen\u00e1rio macro: oferta de moeda acelerando, d\u00f3lar abaixo da m\u00e9dia de 200 dias, juro real de 10 anos abaixo da m\u00e9dia de 200 dias. Os fundos passados se formaram com pelo menos duas virando."},{"k":"etf","n":"Fluxo dos ETFs virando ap\u00f3s sa\u00eddas","th":"L\u00edquido de 4 semanas &gt; +$1.5B","r":"\u2014","tip":"Fluxo l\u00edquido dos ETFs spot dos EUA em 20 sess\u00f5es (Farside). Ativo acima de +$1,5B, parcial quando positivo."}],
 lad_t:"Plano de compra",
-lad:[{"t":"Sondagem","b":"$52K\u201357K","c":"Um fechamento semanal abaixo de $57K (fechamento de domingo, lido na segunda)"},{"t":"N\u00facleo","b":"$44K\u201350K","c":"Um fechamento semanal abaixo de $50K (pre\u00e7o ent\u00e3o abaixo do Realized Price: NUPL e MVRV-Z abaixo de zero)"},{"t":"Capitula\u00e7\u00e3o","b":"$38K\u201344K","c":"Um fechamento semanal abaixo de $44K; porta aberta desde o roubo da Binance em 29 out"},{"t":"Reservado","b":"&lt; $35K","c":"S\u00f3 para uma venda for\u00e7ada por uma tesouraria corporativa alavancada"}],
+lad:[{"t":"Sondagem","b":"$52K\u201357K","c":"Um fechamento semanal abaixo de $57K (fechamento de domingo, lido na segunda)"},{"t":"N\u00facleo","b":"$44K\u201350K","c":"Um fechamento semanal abaixo de $50K (pre\u00e7o ent\u00e3o abaixo do Realized Price: NUPL e MVRV-Z abaixo de zero)"},{"t":"Capitula\u00e7\u00e3o","b":"$38K\u201344K","c":"Um fechamento semanal abaixo de $44K, ou quatro fechamentos semanais seguidos acima de $56.9K (contados desde 3 jan 2027), o que vier primeiro"},{"t":"Reservado","b":"&lt; $35K","c":"S\u00f3 para uma venda for\u00e7ada por uma tesouraria corporativa alavancada"}],
 mac_t:"Cen\u00e1rio macro",
 mac_head:"Vento contra",
 mac_tail:"Vento a favor",
@@ -516,7 +517,7 @@ ev:{
 "cpi_apr":["CPI de abril (BLS)","Dado de infla\u00e7\u00e3o para o dot plot de junho."],
 "ppi_apr":["PPI de abril (BLS)","Repasse do choque do petr\u00f3leo aos pre\u00e7os ao produtor."],
 "ant_lock5":["Anthropic: \u00faltima parcela inicial de lock-up, at\u00e9 353M de a\u00e7\u00f5es","Mais a\u00e7\u00f5es liberadas para venda; testa o apetite por a\u00e7\u00f5es de IA."],
-"wk70":["Semana 70: prazo do falseador n\u00ba 3","M\u00ednimas mais baixas depois dela, sem tr\u00eas fam\u00edlias acesas: o rel\u00f3gio falhou."],
+"wk70":["Semana 70: prazo do rel\u00f3gio do ciclo","M\u00ednimas mais baixas depois dela, sem tr\u00eas fam\u00edlias acesas: o rel\u00f3gio falhou."],
 "genius":["Lei GENIUS entra em vigor (stablecoins nos EUA)","Emissores de stablecoin passam a ter regras federais; v\u00e1rias ainda s\u00e3o s\u00f3 propostas."],
 "fomc_min4":["Ata do FOMC (reuni\u00e3o de 26\u201327 jan)","At\u00e9 onde o Fed pretende ir depois de janeiro."],
 "retail_jan":["Vendas no varejo de janeiro (Census)","Primeira leitura do consumo em 2027."],
@@ -548,7 +549,7 @@ fam_unlit:"n\u00e3o acesa",
 fam_v:"{0} de {1} ativos \u00b7 {2} parcial",
 fal_t:"O que provaria que est\u00e1 errado",
 fal_lead:"Um checklist como este s\u00f3 consegue dizer \u201cainda n\u00e3o\u201d ou \u201ccompre\u201d. Estas condi\u00e7\u00f5es, fixadas de antem\u00e3o, s\u00e3o as que dizem \u201cerrado\u201d.",
-fal:["Uma nova m\u00e1xima hist\u00f3rica antes do 1\u00ba trimestre de 2027: n\u00e3o havia fundo de mercado em baixa para comprar.","O pre\u00e7o se mant\u00e9m acima de ~$90K por oito semanas com menos de tr\u00eas fam\u00edlias acesas: a m\u00ednima j\u00e1 tinha passado, e mais rasa do que o modelo.","A semana 70 (fev 2027) passa com m\u00ednimas mais baixas e sem leitura de tr\u00eas fam\u00edlias: o rel\u00f3gio do ciclo parou de funcionar.","Uma m\u00ednima abaixo de $30K: a tese de que as institui\u00e7\u00f5es amortecem o ciclo est\u00e1 invertida.","Um fundo confirmado com menos de 8 dos 15 sinais ativos em algum momento: os limites pertencem a um regime antigo e precisam ser refeitos."],
+fal:["O pre\u00e7o se mant\u00e9m acima de ~$90K por oito semanas com menos de tr\u00eas fam\u00edlias acesas: a m\u00ednima j\u00e1 tinha passado, e mais rasa do que o modelo.","A semana 70 (fev 2027) passa com m\u00ednimas mais baixas e sem leitura de tr\u00eas fam\u00edlias: o rel\u00f3gio do ciclo parou de funcionar.","Uma m\u00ednima abaixo de $30K: a tese de que as institui\u00e7\u00f5es amortecem o ciclo est\u00e1 invertida.","Um fundo confirmado com menos de 8 dos 15 sinais ativos em algum momento: os limites pertencem a um regime antigo e precisam ser refeitos."],
 h1t:"Fundo do ciclo do bitcoin",
 ftr_src:"M\u00e9todo, limites e o registro datado de cada leitura",
 hv_l:"Checklist do fundo",
@@ -571,13 +572,14 @@ pm_200w:"M\u00e9dia de 200 semanas",
 pm_low:"M\u00ednima do ciclo, {0}",
 pm_rp:"Custo m\u00e9dio de todas as moedas",
 pm_ath:"Topo $126,296, 6 out 2025",
-hv_odds:"Mercado de previs\u00f5es",
-hv_odds_n:"&lt;1%",
-hv_odds_v:"para uma m\u00ednima abaixo de $40K at\u00e9 o fim do ano (Polymarket, 31 dez)",
+hv_odds:"Mercado de op\u00e7\u00f5es",
+hv_odds_n:"20%",
+hv_odds_v:"de chance de pre\u00e7o abaixo de $40K em 26 mar (Deribit, 31 dez)",
 hv_under:"O pre\u00e7o est\u00e1 abaixo da zona {0}, que compra no pr\u00f3ximo fechamento semanal abaixo de {1}.",
 na_k:"Pr\u00f3xima compra",
 na_v:"{0}, {1}% do plano",
 na_gate:"Fechamento semanal abaixo de {0}",
+na_exit:"ou {1} fechamentos semanais seguidos acima de {0} ({2} at\u00e9 agora)",
 na_far:"{0}% abaixo de hoje",
 na_in:"O pre\u00e7o j\u00e1 est\u00e1 abaixo",
 na_read:"Pr\u00f3xima leitura {0}",
@@ -590,7 +592,7 @@ pm_floor:"Piso on-chain",
 pm_dep:"20% abaixo do custo m\u00e9dio",
 lad_d:"Como cada parcela compra",
 bs_d:"Os {0} sinais: leituras e gatilhos",
-fal_d:["+{0}% at\u00e9 uma nova m\u00e1xima","+{0}% at\u00e9 {1}","{0} semanas at\u00e9 a semana {1}","\u2212{0}% at\u00e9 {1}","{0} de {1} sinais ativos hoje"],
+fal_d:["+{0}% at\u00e9 {1}","{0} semanas at\u00e9 a semana {1}","\u2212{0}% at\u00e9 {1}","{0} de {1} sinais ativos hoje"],
 fal_hit:"n\u00edvel atingido",
 mac_d:"A leitura por tr\u00e1s de cada fator",
 ev_c:{"mac":"Macro","cry":"Cripto","pol":"Pol\u00edtica","rep":"Plano de compra"},
@@ -608,7 +610,7 @@ so:"En vivo",
 sx:"Sin conexi\u00f3n \u2014 \u00faltimo precio: <b>{0}</b>",
 sn:"Sin conexi\u00f3n ni datos.",
 rr:"actualizaci\u00f3n cada 60s",
-ftr1:"Hecho con datos p\u00fablicos: Binance, Coinbase, Farside, FRED, BGeometrics, alternative.me y Polymarket. Comparaci\u00f3n con patrones hist\u00f3ricos, no es asesor\u00eda financiera.",
+ftr1:"Hecho con datos p\u00fablicos: Binance, Coinbase, Farside, FRED, BGeometrics, alternative.me, Deribit y Polymarket. Comparaci\u00f3n con patrones hist\u00f3ricos, no es asesor\u00eda financiera.",
 ftr2:"\u00daltima actualizaci\u00f3n:",
 ftr_don:"Apoya este informe gratuito:",
 ftr_cp:"copiar",
@@ -637,7 +639,7 @@ bs_part:"Parcial",
 bs_off:"A\u00fan no",
 bs:[{"k":"rp","n":"Precio por debajo del costo promedio de todas las monedas","th":"Spot < Precio Realizado","r":"\u2014","tip":"Realized Price: el costo promedio on-chain de cada moneda. Todos los pisos pasados cerraron m\u00e1s de 20% por debajo (la l\u00ednea en el mapa de precios)."},{"k":"nupl","n":"NUPL por debajo de cero","th":"NUPL < 0","r":"\u2014","tip":"Ganancia no realizada de todos los tenedores. Por debajo de cero, el tenedor promedio est\u00e1 en p\u00e9rdida \u2014 donde se formaron los pisos de 2015, 2018 y 2022."},{"k":"mvrv","n":"MVRV Z-score por debajo de cero","th":"Z &lt; 0 (parcial &lt; 0.5)","r":"\u2014","tip":"Valor de mercado frente a valor realizado, en desviaciones est\u00e1ndar. Los pisos pasados marcaron por debajo de cero."},{"k":"sopr","n":"SOPR por debajo de 1 durante semanas","th":"< 1 por semanas","r":"\u2014","tip":"Por encima de 1, las monedas se mueven con ganancia. Semanas por debajo de 1 significan tenedores vendiendo con p\u00e9rdida."},{"k":"fund","n":"Funding muy negativo","th":"prom. 7d < \u22120.005%/8h","st":"off","r":"Dato de reserva, 31 dic: media de 7 d\u00edas de +0,006%/8h.","tip":"Lo que los largos de futuros pagan a los cortos. Muy negativo durante una semana significa que la multitud est\u00e1 corta \u2014 un mercado limpio."},{"k":"ma200w","n":"Precio en el promedio de 200 semanas o por debajo","th":"\u2264 200W MA","r":"\u2014","tip":"Los pisos pasados se formaron en \u00e9l o por debajo. Este ciclo cerr\u00f3 una semana por debajo por primera vez el 22\u201328 jun, 2026 ($59,577), y ha vuelto a cerrar por debajo desde la semana del 9\u201315 nov."},{"k":"dd55","n":"Ca\u00edda mayor a \u221255%","th":"\u2264 \u221255% del ATH","r":"\u2014","tip":"Distancia desde el m\u00e1ximo de $126,296."},{"k":"puell","n":"Puell Multiple en la zona de piso","th":"< 0.5","st":"off","r":"Dato de reserva, 23 dic: 0,53.","tip":"Ingresos de los mineros frente a su promedio anual. Por debajo de 0,5 significa fuerte estr\u00e9s minero."},{"k":"hash","n":"Cruce de compra de Hash Ribbons","th":"MA 30d del hashrate &gt; 60d tras capitulaci\u00f3n","st":"part","r":"<b>A la baja desde el 24 nov:</b> la media de 30 d\u00edas est\u00e1 2,3% por debajo de la de 60 d\u00edas (30 dic), acortando desde el 3,8% del 25 dic (BGeometrics). La dificultad cay\u00f3 5,9% el 27 dic; el pr\u00f3ximo ajuste se estima en +6,6% ~9 ene (mempool.space).","tip":"Estr\u00e9s de los mineros. La se\u00f1al de compra es el promedio de 30 d\u00edas volviendo a cruzar por encima del de 60 d\u00edas tras una capitulaci\u00f3n; una racha larga al alza no dice nada por s\u00ed sola."},{"k":"lth","n":"Tenedores de largo plazo acumulando","th":"Supply LTH subiendo","st":"off","r":"14.259.378 BTC el 30 dic, 2,60M por debajo del pico del 24 jul y \u22121,75M en 30 d\u00edas; la venta se fren\u00f3 a \u221247K desde el 25 dic. Pasa a parcial cuando la variaci\u00f3n de 30 d\u00edas es positiva.","tip":"Monedas quietas por m\u00e1s de 155 d\u00edas. Una oferta creciente significa monedas yendo a tenedores que rara vez venden en la debilidad."},{"k":"rcap","n":"Dinero que sale: capital realizado en ca\u00edda","th":"Cambio de 30 d\u00edas &lt; \u22123% (parcial &lt; 0)","r":"\u2014","tip":"El capital realizado valora cada moneda al precio en que se movi\u00f3 por \u00faltima vez. Una ca\u00edda r\u00e1pida significa ventas con grandes p\u00e9rdidas. Cay\u00f3 m\u00e1s de 3% en 30 d\u00edas cerca de los cuatro pisos pasados; marca la zona, no el d\u00eda."},{"k":"sthmvrv","n":"Compradores recientes muy en p\u00e9rdida","th":"\u2264 0.80 (por debajo de 1.00 = en p\u00e9rdida)","st":"off","r":"Dato de respaldo, 3 nov: 1,03.","tip":"Precio frente al costo de las monedas compradas en los \u00faltimos 155 d\u00edas \u2014 el grupo que capitula. Por debajo de 1 est\u00e1n en p\u00e9rdida; los pisos pasados bajaron de 0,80 (0,84 en nov de 2022)."},{"k":"cbp","n":"Prima de Coinbase positiva","th":"Sostenido &gt; 0","st":"off","r":"Negativa en todos los cierres desde el 10 dic: 21 seguidos hasta el 30 dic (\u22120,102% ese d\u00eda); el \u00fanico cierre positivo desde el 4 sep fue el 9 dic (+0,012%).","tip":"Precio en Coinbase menos precio en Binance. Positiva y sostenida significa que los compradores de EE. UU. lideran."},{"k":"fed","n":"Liquidez macro girando","th":"3 de 3 (parcial: 2 de 3)","r":"\u2014","tip":"Una fila para el contexto macro: oferta monetaria acelerando, d\u00f3lar por debajo de su media de 200 d\u00edas, tasa real a 10 a\u00f1os por debajo de su media de 200 d\u00edas. Los pisos pasados se formaron con al menos dos girando."},{"k":"etf","n":"Flujos de ETF girando tras salidas","th":"Neto de 4 semanas &gt; +$1.5B","r":"\u2014","tip":"Flujos netos de los ETF spot de EE. UU. en 20 sesiones (Farside). Activo por encima de +$1,5B, parcial cuando es positivo."}],
 lad_t:"Plan de compra",
-lad:[{"t":"Sondeo","b":"$52K\u201357K","c":"Un cierre semanal por debajo de $57K (cierre del domingo, le\u00eddo el lunes)"},{"t":"N\u00facleo","b":"$44K\u201350K","c":"Un cierre semanal por debajo de $50K (precio entonces bajo el Realized Price: NUPL y MVRV-Z por debajo de cero)"},{"t":"Capitulaci\u00f3n","b":"$38K\u201344K","c":"Un cierre semanal por debajo de $44K; compuerta abierta desde el robo a Binance del 29 oct"},{"t":"Reservado","b":"&lt; $35K","c":"Solo para una venta forzada de una tesorer\u00eda corporativa apalancada"}],
+lad:[{"t":"Sondeo","b":"$52K\u201357K","c":"Un cierre semanal por debajo de $57K (cierre del domingo, le\u00eddo el lunes)"},{"t":"N\u00facleo","b":"$44K\u201350K","c":"Un cierre semanal por debajo de $50K (precio entonces bajo el Realized Price: NUPL y MVRV-Z por debajo de cero)"},{"t":"Capitulaci\u00f3n","b":"$38K\u201344K","c":"Un cierre semanal por debajo de $44K, o cuatro cierres semanales seguidos por encima de $56.9K (contados desde el 3 ene 2027), lo que ocurra primero"},{"t":"Reservado","b":"&lt; $35K","c":"Solo para una venta forzada de una tesorer\u00eda corporativa apalancada"}],
 mac_t:"Contexto macro",
 mac_head:"Viento en contra",
 mac_tail:"Viento a favor",
@@ -662,7 +664,7 @@ ev:{
 "cpi_apr":["IPC de abril (BLS)","Dato de inflaci\u00f3n para el dot plot de junio."],
 "ppi_apr":["IPP de abril (BLS)","Traslado del shock del petr\u00f3leo a los precios al productor."],
 "ant_lock5":["Anthropic: \u00faltimo tramo inicial de lock-up, hasta 353M de acciones","M\u00e1s acciones liberadas para la venta; mide el apetito por acciones de IA."],
-"wk70":["Semana 70: plazo del falsador n.\u00ba 3","M\u00ednimos m\u00e1s bajos despu\u00e9s, sin tres familias encendidas: el reloj fall\u00f3."],
+"wk70":["Semana 70: plazo del reloj del ciclo","M\u00ednimos m\u00e1s bajos despu\u00e9s, sin tres familias encendidas: el reloj fall\u00f3."],
 "genius":["Entra en vigor la Ley GENIUS (stablecoins en EE.UU.)","Los emisores de stablecoins pasan a reglas federales; varias siguen en propuesta."],
 "fomc_min4":["Actas del FOMC (reuni\u00f3n del 26\u201327 ene)","Hasta d\u00f3nde piensa llegar la Fed despu\u00e9s de enero."],
 "retail_jan":["Ventas minoristas de enero (Census)","Primera lectura del consumo en 2027."],
@@ -694,7 +696,7 @@ fam_unlit:"apagada",
 fam_v:"{0} de {1} activas \u00b7 {2} parcial",
 fal_t:"Qu\u00e9 demostrar\u00eda que esto est\u00e1 mal",
 fal_lead:"Un checklist como este solo puede decir \u201ca\u00fan no\u201d o \u201ccompra\u201d. Estas condiciones, fijadas de antemano, son las que dicen \u201cerror\u201d.",
-fal:["Un nuevo m\u00e1ximo hist\u00f3rico antes del 1T de 2027: no hubo un piso de mercado bajista que comprar.","El precio se mantiene por encima de ~$90K durante ocho semanas con menos de tres familias encendidas: el m\u00ednimo ya hab\u00eda pasado, y menos profundo de lo modelado.","La semana 70 (feb 2027) pasa con m\u00ednimos m\u00e1s bajos y sin lectura de tres familias: el reloj del ciclo dej\u00f3 de funcionar.","Un m\u00ednimo por debajo de $30K: la tesis de que las instituciones amortiguan el ciclo est\u00e1 al rev\u00e9s.","Un piso confirmado con menos de 8 de las 15 se\u00f1ales activas alguna vez: los umbrales pertenecen a un r\u00e9gimen antiguo y hay que rehacerlos."],
+fal:["El precio se mantiene por encima de ~$90K durante ocho semanas con menos de tres familias encendidas: el m\u00ednimo ya hab\u00eda pasado, y menos profundo de lo modelado.","La semana 70 (feb 2027) pasa con m\u00ednimos m\u00e1s bajos y sin lectura de tres familias: el reloj del ciclo dej\u00f3 de funcionar.","Un m\u00ednimo por debajo de $30K: la tesis de que las instituciones amortiguan el ciclo est\u00e1 al rev\u00e9s.","Un piso confirmado con menos de 8 de las 15 se\u00f1ales activas alguna vez: los umbrales pertenecen a un r\u00e9gimen antiguo y hay que rehacerlos."],
 h1t:"Piso del ciclo de bitcoin",
 ftr_src:"M\u00e9todo, umbrales y el registro fechado de cada lectura",
 hv_l:"Checklist del piso",
@@ -717,13 +719,14 @@ pm_200w:"Promedio de 200 semanas",
 pm_low:"M\u00ednimo del ciclo, {0}",
 pm_rp:"Costo promedio de todas las monedas",
 pm_ath:"M\u00e1ximo $126,296, 6 oct 2025",
-hv_odds:"Mercado de predicciones",
-hv_odds_n:"&lt;1%",
-hv_odds_v:"para un m\u00ednimo por debajo de $40K antes de fin de a\u00f1o (Polymarket, 31 dic)",
+hv_odds:"Mercado de opciones",
+hv_odds_n:"20%",
+hv_odds_v:"de probabilidad de un precio bajo $40K el 26 mar (Deribit, 31 dic)",
 hv_under:"El precio est\u00e1 por debajo de la zona {0}, que compra en el pr\u00f3ximo cierre semanal por debajo de {1}.",
 na_k:"Pr\u00f3xima compra",
 na_v:"{0}, {1}% del plan",
 na_gate:"Cierre semanal bajo {0}",
+na_exit:"o {1} cierres semanales seguidos por encima de {0} ({2} hasta ahora)",
 na_far:"{0}% por debajo de hoy",
 na_in:"El precio ya est\u00e1 por debajo",
 na_read:"Pr\u00f3xima lectura {0}",
@@ -736,7 +739,7 @@ pm_floor:"Piso on-chain",
 pm_dep:"20% bajo el costo promedio",
 lad_d:"C\u00f3mo compra cada tramo",
 bs_d:"Las {0} se\u00f1ales: lecturas y umbrales",
-fal_d:["+{0}% hasta un nuevo m\u00e1ximo","+{0}% hasta {1}","{0} semanas hasta la semana {1}","\u2212{0}% hasta {1}","{0} de {1} se\u00f1ales activas hoy"],
+fal_d:["+{0}% hasta {1}","{0} semanas hasta la semana {1}","\u2212{0}% hasta {1}","{0} de {1} se\u00f1ales activas hoy"],
 fal_hit:"nivel alcanzado",
 mac_d:"La lectura detr\u00e1s de cada factor",
 ev_c:{"mac":"Macro","cry":"Cripto","pol":"Pol\u00edtica","rep":"Plan de compra"},
@@ -1244,8 +1247,13 @@ function renderPriceMap(c){
 // BAND_FIRED: ISO date of the weekly close that fired each band, typed at the Monday check — the offline fallback,
 // since dailyK is empty when Binance is unreachable. bandFired(i) returns that date (live or typed) or null.
 const BAND_FIRED=['2026-12-06','2026-12-06',null];
-function bandFired(i){const k=dailyK.find(k=>k.ts>=ATHD.getTime()&&isWeeklyClose(k)&&k.close<LAD_BANDS[i][1]);
-  return k?isoD(k.ts):BAND_FIRED[i]}
+function bandFired(i){const k=dailyK.find(k=>k.ts>=ATHD.getTime()&&isWeeklyClose(k)&&k.close<LAD_BANDS[i][1]),
+  d=[k&&isoD(k.ts),i===2?exitRun().d:null].filter(Boolean).sort()[0];return d||BAND_FIRED[i]}
+// Exit from the wait (owner, Dec 31, 2026): the last tranche also buys after EXIT.n completed weekly closes in a row
+// above EXIT.p, counted from EXIT.from and never backwards. The level is fixed: recent buyers' cost on adoption day.
+// c = the current run of closes (reset by one at or under the level), d = ISO date of the close that completed it.
+const EXIT={p:56900,n:4,from:'2027-01-03'};
+function exitRun(){let c=0,d=null;for(const k of dailyK)if(k.ts>=Date.parse(EXIT.from)&&isWeeklyClose(k)){c=k.close>EXIT.p?c+1:0;if(c===EXIT.n&&!d)d=isoD(k.ts)}return {c,d}}
 // Share of the plan already bought: the tranches whose gate has fired.
 function planBought(){return[0,1,2].reduce((s,i)=>s+(bandFired(i)?LAD_ALLOC[i]:0),0)}
 // The Monday (00:00 UTC) that reads the next weekly close: strictly after `now`, so on a Monday it is the next one.
@@ -1266,13 +1274,13 @@ function verdictAction(p){const B3=LAD_BANDS.slice(0,3),lad=t('lad'),band=B3.fin
     :below>=0?tf('hv_above',$(B3[below][1]),Math.round((1-B3[below][1]/p)*100))
     :under>=0?tf('hv_under',lad[under].t,$(B3[under][1])):p<B3[2][0]?t('hv_none'):t('na_done')}
 // Falsifier tripwires: the levels named in `fal` (same order) and how far today is from each. A distance measures
-// ONE leg of its falsifier (price, week or signal count), never the whole condition: #2 and #3 also need the family
-// count, #1 a date, #5 a confirmed bottom. A reached level is a prompt to adjudicate (MAINTENANCE §3), not a verdict.
+// ONE leg of its falsifier (price, week or signal count), never the whole condition: the $90K and week-70 ones also
+// need the family count, the last a confirmed bottom. A reached level is a prompt to adjudicate (MAINTENANCE §3), not
+// a verdict. The log numbers them #2-#5: #1 (a new high before Q1 2027) expired unfired on Dec 31, 2026.
 // o = {p: price, w: week after the ATH, act: signals active today, low: cycle low}. m = 0..1, closeness to the level.
 const FAL={hold:90000,week:70,low:30000,sig:8};
 function falDist(o){const up=x=>Math.round((x/o.p-1)*100),cl=v=>Math.max(0,Math.min(1,v));
-  return [{v:up(ATH),m:cl(o.p/ATH),hit:o.p>=ATH},
-    {v:up(FAL.hold),m:cl(o.p/FAL.hold),hit:o.p>=FAL.hold},
+  return [{v:up(FAL.hold),m:cl(o.p/FAL.hold),hit:o.p>=FAL.hold},
     {v:FAL.week-o.w,m:cl(o.w/FAL.week),hit:o.w>=FAL.week},
     {v:Math.round((1-FAL.low/o.p)*100),m:cl(FAL.low/o.p),hit:Math.min(o.p,o.low)<FAL.low},
     {v:o.act,m:cl(o.act/FAL.sig),hit:false}]}
@@ -1297,6 +1305,7 @@ function renderAnalysis(){
     +'<div class="na"><p class="v-act">'+verdictAction(lastPr)+'</p>'
     +(na?'<div class="na-next"><div class="na-k">'+t('na_k')+'</div><div class="na-v">'+tf('na_v',lad[na.i].t,na.alloc)+'</div>'
       +'<div class="na-chips"><span class="chip">'+tf('na_gate',$(na.gate))+'</span><span class="chip">'+(na.pct>0?tf('na_far',na.pct):t('na_in'))+'</span>'
+      +(na.i===2?'<span class="chip">'+tf('na_exit',$(EXIT.p),EXIT.n,exitRun().c)+'</span>':'')
       +'<span class="chip">'+tf('na_read',fD(na.read,{weekday:'short',month:'short',day:'numeric'}))+'</span></div></div>':'')
     +'<div class="plan"><div class="plan-bar" role="img" aria-label="'+tf('pl_b',bought)+'">'
     +[0,1,2].map(i=>{const f=bandFired(i);return '<div class="plan-seg '+(f?'done':'wait')+'" style="flex:'+LAD_ALLOC[i]+'" title="'+lad[i].t+'">'+(f?'✓ ':'')+LAD_ALLOC[i]+'%</div>'}).join('')
@@ -1322,13 +1331,13 @@ function renderAnalysis(){
     const f=BS_FAM[b.k],hd=f!==fprev?'<tr class="fam-r"><td colspan="4" class="fam-g">'+fnm[f]+'</td></tr>':'';fprev=f;
     return hd+'<tr><td>'+b.n+tip(b.tip)+(b.live?'<span class="live">LIVE</span>':'')+'</td><td class="rr">'+(b.live?b.live.v:b.r)+'</td><td data-l="'+bh[2]+'">'+b.th+'</td><td>'+stMark(b.st,lbl(b.st))+'</td></tr>'}).join('');
   // falsifiers: the claim, and how far today is from the level it names (one leg of the condition, see falDist)
-  const fd=falDist({p:lastPr,w,act:S.act,low:cycleLow().p}),ft=t('fal_d'),fa=[null,$(FAL.hold),FAL.week,$(FAL.low),rows.length];
+  const fd=falDist({p:lastPr,w,act:S.act,low:cycleLow().p}),ft=t('fal_d'),fa=[$(FAL.hold),FAL.week,$(FAL.low),rows.length];
   el('falT').innerHTML=t('fal_t');
   el('falLead').innerHTML=t('fal_lead');
   el('falBox').innerHTML=t('fal').map((x,i)=>{const d=fd[i],k=x.indexOf(': ');
     return '<li><div class="tq"><b>'+x.slice(0,k)+'</b><span>'+x.slice(k)+'</span></div><div><div class="tdv">'
       +(d.hit?stMark('part',t('fal_hit')):fmt(ft[i],d.v,fa[i]))+'</div>'
-      +(i===4?'<div class="gauge g15">'+rows.map((_,j)=>'<i class="'+(j<d.v?'fill':j<FAL.sig?'need':'')+'"></i>').join('')+'</div>'
+      +(i===3?'<div class="gauge g15">'+rows.map((_,j)=>'<i class="'+(j<d.v?'fill':j<FAL.sig?'need':'')+'"></i>').join('')+'</div>'
         :'<div class="meter"><i style="width:'+Math.round(d.m*100)+'%"></i></div>')+'</div></li>'}).join('');
   // macro: a chip per factor (effect + the short live figure), headwinds first; the one-line readings behind the disclosure
   el('macT').innerHTML=t('mac_t')+asof+stale('macro')+stale('etf');

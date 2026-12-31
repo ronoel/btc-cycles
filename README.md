@@ -11,12 +11,12 @@ A self-updating, single-file report on where Bitcoin stands in its four-year hal
 
 | Section | Data | Description |
 |---|---|---|
-| **Verdict** | live + research | Ordinal stage from the checklist (TOO EARLY → APPROACHING → BOTTOM ZONE → CONFIRMED), price, cycle clock, the prediction-market odds of a lower low, the plan's action at today's price, the next buy with its gate, distance and read date, and a bar of the plan bought vs waiting |
+| **Verdict** | live + research | Ordinal stage from the checklist (TOO EARLY → APPROACHING → BOTTOM ZONE → CONFIRMED), price, cycle clock, the options-market odds of a price below $40K, the plan's action at today's price, the next buy with its gate, distance and read date, and a bar of the plan bought vs waiting |
 | **Buy plan (price map)** | live | Log price scale with today's price, the rally peak, the short-term-holder cost basis, the 200-week MA, the cycle low, Realized Price and the on-chain floor, drawn against the probe / core / capitulation bands, each marked bought or waiting; the gate rules sit in a disclosure |
 | **Fall from the peak** | live | The post-ATH drawdown of all 4 cycles, with the projected bottom window and the buy bands |
 | **Under the average cost** | live + history | How deep and how long past bottoms (2011, 2015, 2018, 2022) closed under the Realized Price, each replayed from cycle 4's first close under it (Dec 4, 2026) and scaled to today's Realized Price against the buy bands and falsifiers, plus every run under it per bottom on one timeline; data from [`scripts/build_rp_episodes.py`](scripts/build_rp_episodes.py) |
 | **15-signal bottom checklist** | live + research | Four family gauges (ACTIVE / PARTIAL / NOT YET per signal); the 15 rows with readings and thresholds in a disclosure |
-| **Falsifiers** | live + research | Five pre-registered conditions that would prove the thesis wrong, each with a meter of how far today is from its level |
+| **Falsifiers** | live + research | Four pre-registered conditions that would prove the thesis wrong, each with a meter of how far today is from its level |
 | **Macro backdrop** | live + research | One chip per factor (headwind / mixed / tailwind), with the live figure where FRED and Farside provide one; one line of prose per factor in a disclosure |
 | **Upcoming events** | research | Timeline of the next five dated events; the full calendar with date sources (primary / press / derived) in a disclosure |
 | **Footer** | fixed | Where to buy in Brazil (three links), sources, donation |

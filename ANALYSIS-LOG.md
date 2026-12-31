@@ -23,6 +23,45 @@ thing you decided *not* to change** goes here.
 
 ---
 
+## 2026-12-31 (owner decisions) — the 35% gets an exit: four weekly closes over $56,900; falsifier #1 retired; verdict odds move to Deribit
+
+Owner asked for the recommendation to rest on numbers, then approved all three changes. Data: CoinMetrics daily closes and MVRV,
+Jan 2011 – Dec 30, 2026 ($49,853.65, MVRV 1.011).
+
+**Test.** Every day with a fall of 50%+ from the ATH and MVRV 0.90–1.15, by cycle; BTC bought relative to buying that day (1.00).
+Price levels are ratios to that day: −14% ($44K from $51,130), +11.3% ($56.9K).
+
+| Rule for the tranche | 2011 (143 d) | 2013–15 (187 d) | 2017–19 (42 d) | 2021–23 (159 d) | Mean of 4 |
+|---|---|---|---|---|---|
+| Only the −14% weekly close (the rule until today) | 0.34 | 1.01 | 0.26 | 1.01 | 0.66 |
+| −14%, else market after 90 days | 0.82 | 1.14 | 0.64 | 1.11 | 0.93 |
+| −14%, else market after 180 days | 0.66 | 1.13 | 0.65 | 1.14 | 0.90 |
+| **−14%, or 4 weekly closes over +11.3%** | 0.88 | 1.14 | 0.86 | 1.13 | **1.00** |
+| Same, but half of it (Fable's form) | 0.61 | 1.08 | 0.56 | 1.07 | 0.83 |
+| Half now, half at −14% | 0.67 | 1.01 | 0.63 | 1.00 | 0.83 |
+
+- The old rule never bought in 73 / 19 / 81 / 18% of those days. The exit **ties with buying now**, it does not beat it: it saves in long
+  falls (+13–14%) and costs in fast rebounds (−12–14%).
+- Not safe: the exit came first on 216 of 531 days, and on 14 of those it bought **before** the cycle low. Falls within a year of an exit
+  buy reached −35 to −77%.
+- In-sample, N = 4, overlapping days, one level and one count tried in this form; rules picked with the outcomes known.
+
+**Where this cycle stands.** Fall to the lowest close −66% (past −77 to −93%); 25 days under the Realized Price (134–304); lowest MVRV 0.83
+(0.42–0.75); 425 days from peak to low (163–406). Of ten earlier returns over the Realized Price after 14+ of 30 days under it, five fell
+14%+ on a weekly close within 180 days; only 2022 made a new low after its first return.
+
+**Break-even.** The $44K gate buys 16% more BTC than $51,130; a miss followed by a buy at $60K costs 15%, so waiting needs a ~48% chance of
+firing. Estimates: 53–58% by March (simulation, overstates), 45–55% by June (Fable, judgement). Close to a coin flip.
+
+**Changed.** (1) `EXIT` / `exitRun()`: the full 35% at the first weekly close < $44,000 or after four in a row > $56,900 from the Jan 3, 2027
+close. Supersedes the Nov 21 "no release rule"; a buy on strength again, for this tranche only. (2) Falsifier #1 (new high before Q1 2027)
+expired unfired, left the page; the others keep their numbers here. (3) `hv_odds_*`: Deribit P(< $40K at Mar 26, 2027) 20%, from the
+39K/42K put spread, because the Polymarket 2026 contract resolves Jan 1. The capitulation row lost its Oct 29 Binance-theft clause.
+Bands, allocation and the $44K gate are unchanged.
+
+**Rendered after the Dec 30 on-chain close** (BTC $51,004): stage Too early, 1 of 4 families, 4 of 15 active, 6 partial (was Approaching, 2 / 6 / 4
+this morning). NUPL and MVRV-Z left ACTIVE as price is back over the Realized Price. No plan rule reads the stage.
+
 ## 2026-12-31 (research pass + Dec 27 gate read) — Capitulation not fired ($49,282); BTC back over the average cost on a short squeeze; Mt. Gox moved 34,358 BTC; Fable second read: hold 65%, keep the 35% gate, end state for the 35% is an open gap; plan unchanged
 
 Owner asked to update data, news and calendar, re-analyse and give the new recommendation, with Fable analysing too. `an_asof`,
